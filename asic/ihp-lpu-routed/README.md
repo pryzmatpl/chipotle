@@ -9,11 +9,18 @@ Read `manifest.json` for the machine-readable version of everything below, and
 
 ```sh
 python3 verify-manifest.py
-# declared 11, verified 11, mismatch 0, missing 0
+# declared 16, verified 16, mismatch 0, missing 0
 ```
 
 **[`DIE.md`](DIE.md)** is the die document: what was built, what the pictures
 show, and — explicitly — what is **not** proven.
+
+**[`pdn/README.md`](pdn/README.md)** is the power-grid write-up: the defect
+this die shipped with, the **three silent causes** behind it, the fix, and
+the measurement that shows the fix works (74 violations → 0, both nets
+connected). It is the most transferable thing in this directory: every one of
+those causes fails *quietly*, and the error surfaces two steps later as a
+connectivity failure on a net, which reads like a floorplan problem.
 
 ## The pictures
 
@@ -38,6 +45,10 @@ All three are rendered from this run's own artefacts, and
 | `reports/detailed-routing.drc` | OpenROAD DRC report | 0 B (no violations) |
 | `reports/VPWR-grid-errors.rpt` | OpenROAD.GeneratePDN | 8,747 B (222 violations) |
 | `reports/final-metrics.json` | LibreLane final metrics | 10,824 B |
+| `pdn/pdn_cfg_ihp.fixed.tcl` | the corrected PDN script | the fix, in full |
+| `pdn/generatepdn-after-fix.log` | OpenROAD.GeneratePDN, after the fix | both nets connected, 0 violations |
+| `pdn/VPWR-grid-errors-after-fix.rpt` | OpenROAD.GeneratePDN, after the fix | 0 violations |
+| `pdn/VGND-grid-errors-after-fix.rpt` | OpenROAD.GeneratePDN, after the fix | 0 violations |
 
 The GDS is a real GDSII stream, not a stub: 191 structures, top cell
 `pryzm_lpu_top_ihp`, 22 distinct layers, 87,525 XY path records.
