@@ -64,14 +64,29 @@ From the flow's own metrics (`reports/final-metrics.json`):
 
 This is the part that matters. Nothing below is claimed as done.
 
-1. **The power grid is not connected.** `design__power_grid_violation__count`
-   is **74**, all on VPWR (VGND is 0). The SRAM macro carries its supply
-   bands on **Metal4** (LEF: `PIN VDD!` / `PIN VSS!` are `LAYER Metal4`),
-   while the core grid runs on TopMetal1/TopMetal2, and the macro's
-   Metal1/2/3 are OBS across its whole bbox — so no Metal4→TopMetal1 via can
-   be dropped inside it. `reports/VPWR-grid-errors.rpt` lists the 222
-   unconnected Metal4 shapes at the macro band X positions.
-   **LVS would fail on this.**
+1. **The power grid was not connected — and it now is.** The GDS in `gds/`
+   carries the defect: `design__power_grid_violation__count` was **74**, all
+   on VPWR (VGND 0), and OpenROAD's own check said
+   `[ERROR PSM-0069] Check connectivity failed on VPWR`.
+   **That defect is now fixed and measured**: the corrected PDN script
+   (`pdn/pdn_cfg_ihp.fixed.tcl`) makes the flow's own `GeneratePDN` step
+   report
+
+   ```
+   [INFO PSM-0040] All shapes on net VPWR are connected.
+   [INFO PSM-0040] All shapes on net VGND are connected.
+   ```
+
+   with **0** violations in `pdn/VPWR-grid-errors-after-fix.rpt` and
+   `pdn/VGND-grid-errors-after-fix.rpt`. The root causes were three silent
+   defects, and they are written up with the evidence in
+   **[`pdn/README.md`](pdn/README.md)** — the short one is that
+   `add_pdn_stripe` takes `-nets` (a list) and the script passed `-net`, which
+   the argument parser *ignores rather than refuses*, so every strap was built
+   carrying both nets at once.
+   **The GDS shipped here is still the pre-fix die** — the flow does not
+   complete past it (item 6) — so this directory carries *both* measurements
+   and the change is auditable.
 2. **No signoff has been run.** DRC (Magic and KLayout), LVS, XOR, IR-drop
    and the setup/hold/slew/cap checkers are all `not_run` — see the
    `notRun` list in `manifest.json`. A deck that reads `not_run` is not a pass.
@@ -79,6 +94,14 @@ This is the part that matters. Nothing below is claimed as done.
    There is no Magic GDS to XOR against the KLayout one, and no DFM report.
 4. `design__max_fanout_violation__count` is **1** — one net exceeds the
    configured fanout limit (10). Not repaired in this run.
+5. **The flow does not complete.** It stops at
+   `[ERROR GPL-0301] Utilization 100.796 % exceeds 100%`. This is
+   **pre-existing** — the same message is in the run's original `error.log`,
+   before any of the PDN work — and it is *why* this GDS is a routed layout
+   rather than a sign-off layout. In the failing pass the placement carried
+   47,878 movable instances where the design has 1,272 (642 in the original
+   clean pass). Closing it is a floorplan or netlist decision, not a toolchain
+   fix; it is recorded in `manifest.json` under `openBlockers`.
 
 ## 5. One honest note on how the GDS was obtained
 
@@ -89,10 +112,12 @@ flow*, because LibreLane writes `final/` only after the entire step loop ends.
 One failing optional report would therefore have blocked the GDS from ever
 being written, even though the routing and the stream-out were clean.
 
-Disabling the report does not repair the power grid — it removes a
-*measurement* of a defect that is still there, and still documented above and
-in `reports/VPWR-grid-errors.rpt`. The correct fix is a PDN redesign that
-reaches the macro's Metal4 bands; that work is **open**.
+Disabling the report did not repair the power grid — it removed a
+*measurement* of a defect that was still there, documented above and in
+`reports/VPWR-grid-errors.rpt`. **That repair is now done and measured** —
+see item 1 and `pdn/README.md` — so the report can be re-enabled on the next
+run instead of skipped. The `GPL-0301` blocker (item 5) is a separate,
+pre-existing defect and is still open.
 
 ## 6. Reproducing
 

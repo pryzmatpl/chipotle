@@ -1,0 +1,214 @@
++ define_corners nom_typ_1p20V_25C
+Reading timing models for corner nom_typ_1p20V_25C…
+Reading timing library for the 'nom_typ_1p20V_25C' corner at '/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib'…
++ read_liberty -corner nom_typ_1p20V_25C /pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib
+Reading timing library for the 'nom_typ_1p20V_25C' corner at '/pdk/ihp-sg13g2/libs.ref/sg13g2_io/lib/sg13g2_io_typ_1p2V_3p3V_25C.lib'…
++ read_liberty -corner nom_typ_1p20V_25C /pdk/ihp-sg13g2/libs.ref/sg13g2_io/lib/sg13g2_io_typ_1p2V_3p3V_25C.lib
+Reading timing library for the 'nom_typ_1p20V_25C' corner at '/pdk/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_256x32_c2_bm_bist_typ_1p20V_25C.lib'…
++ read_liberty -corner nom_typ_1p20V_25C /pdk/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_256x32_c2_bm_bist_typ_1p20V_25C.lib
+Reading explicitly-specified extra libs for nom_typ_1p20V_25C…
+Reading extra timing library for the 'nom_typ_1p20V_25C' corner at '/pdk/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_256x32_c2_bm_bist_typ_1p20V_25C.lib'…
++ read_liberty -corner nom_typ_1p20V_25C /pdk/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_256x32_c2_bm_bist_typ_1p20V_25C.lib
+[WARNING STA-1140] /pdk/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_256x32_c2_bm_bist_typ_1p20V_25C.lib line 20, library RM_IHPSG13_1P_256x32_c2_bm_bist_typ_1p20V_25C already exists.
+Reading extra timing library for the 'nom_typ_1p20V_25C' corner at '/pdk/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_256x32_c2_bm_bist_fast_1p32V_m55C.lib'…
++ read_liberty -corner nom_typ_1p20V_25C /pdk/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_256x32_c2_bm_bist_fast_1p32V_m55C.lib
+Reading extra timing library for the 'nom_typ_1p20V_25C' corner at '/pdk/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_256x32_c2_bm_bist_slow_1p08V_125C.lib'…
++ read_liberty -corner nom_typ_1p20V_25C /pdk/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_256x32_c2_bm_bist_slow_1p08V_125C.lib
+Reading OpenROAD database at '/workspace/lpu-asic-lane/runs/lpu-ihp-final/202-odb-cellfrequencytables/pryzm_lpu_top_ihp.odb'…
++ read_db /workspace/lpu-asic-lane/runs/lpu-ihp-final/202-odb-cellfrequencytables/pryzm_lpu_top_ihp.odb
++ read_current_sdc 
+Reading design constraints file at '/usr/local/lib/python3.12/dist-packages/librelane/scripts/base.sdc'…
++ read_sdc /usr/local/lib/python3.12/dist-packages/librelane/scripts/base.sdc
+[INFO] Using clock clk
+[INFO] Setting output delay to: 4.0
+[INFO] Setting input delay to: 4.0
+[INFO] Setting load to: 0.006
+[INFO] Setting clock uncertainty to: 0.25
+[INFO] Setting clock transition to: 0.15
+[INFO] Setting timing derate to: 5.0%
+%OL_CREATE_REPORT resolved.sdc
+###############################################################################
+# Created by write_sdc
+# Sat Dec 19 00:28:27 2026
+###############################################################################
+current_design pryzm_lpu_top_ihp
+###############################################################################
+# Timing Constraints
+###############################################################################
+create_clock -name clk -period 20.0000 [get_ports {clk}]
+set_clock_transition 0.1500 [get_clocks {clk}]
+set_clock_uncertainty 0.2500 clk
+set_propagated_clock [get_clocks {clk}]
+set_input_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {act_data[0]}]
+set_input_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {act_data[1]}]
+set_input_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {act_data[2]}]
+set_input_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {act_data[3]}]
+set_input_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {act_data[4]}]
+set_input_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {act_data[5]}]
+set_input_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {act_data[6]}]
+set_input_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {act_data[7]}]
+set_input_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {act_we}]
+set_input_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_ready}]
+set_input_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {rst_n}]
+set_input_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {start}]
+set_input_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {wgt_data[0]}]
+set_input_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {wgt_data[1]}]
+set_input_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {wgt_data[2]}]
+set_input_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {wgt_data[3]}]
+set_input_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {wgt_data[4]}]
+set_input_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {wgt_data[5]}]
+set_input_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {wgt_data[6]}]
+set_input_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {wgt_data[7]}]
+set_input_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {wgt_we}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {act_ready}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {done}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[0]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[10]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[11]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[12]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[13]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[14]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[15]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[16]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[17]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[18]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[19]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[1]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[20]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[21]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[22]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[23]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[24]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[25]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[26]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[27]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[28]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[29]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[2]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[30]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[31]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[3]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[4]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[5]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[6]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[7]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[8]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_data[9]}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {res_valid}]
+set_output_delay 4.0000 -clock [get_clocks {clk}] -add_delay [get_ports {wgt_ready}]
+###############################################################################
+# Environment
+###############################################################################
+set_load -pin_load 0.0060 [get_ports {act_ready}]
+set_load -pin_load 0.0060 [get_ports {done}]
+set_load -pin_load 0.0060 [get_ports {res_valid}]
+set_load -pin_load 0.0060 [get_ports {wgt_ready}]
+set_load -pin_load 0.0060 [get_ports {res_data[31]}]
+set_load -pin_load 0.0060 [get_ports {res_data[30]}]
+set_load -pin_load 0.0060 [get_ports {res_data[29]}]
+set_load -pin_load 0.0060 [get_ports {res_data[28]}]
+set_load -pin_load 0.0060 [get_ports {res_data[27]}]
+set_load -pin_load 0.0060 [get_ports {res_data[26]}]
+set_load -pin_load 0.0060 [get_ports {res_data[25]}]
+set_load -pin_load 0.0060 [get_ports {res_data[24]}]
+set_load -pin_load 0.0060 [get_ports {res_data[23]}]
+set_load -pin_load 0.0060 [get_ports {res_data[22]}]
+set_load -pin_load 0.0060 [get_ports {res_data[21]}]
+set_load -pin_load 0.0060 [get_ports {res_data[20]}]
+set_load -pin_load 0.0060 [get_ports {res_data[19]}]
+set_load -pin_load 0.0060 [get_ports {res_data[18]}]
+set_load -pin_load 0.0060 [get_ports {res_data[17]}]
+set_load -pin_load 0.0060 [get_ports {res_data[16]}]
+set_load -pin_load 0.0060 [get_ports {res_data[15]}]
+set_load -pin_load 0.0060 [get_ports {res_data[14]}]
+set_load -pin_load 0.0060 [get_ports {res_data[13]}]
+set_load -pin_load 0.0060 [get_ports {res_data[12]}]
+set_load -pin_load 0.0060 [get_ports {res_data[11]}]
+set_load -pin_load 0.0060 [get_ports {res_data[10]}]
+set_load -pin_load 0.0060 [get_ports {res_data[9]}]
+set_load -pin_load 0.0060 [get_ports {res_data[8]}]
+set_load -pin_load 0.0060 [get_ports {res_data[7]}]
+set_load -pin_load 0.0060 [get_ports {res_data[6]}]
+set_load -pin_load 0.0060 [get_ports {res_data[5]}]
+set_load -pin_load 0.0060 [get_ports {res_data[4]}]
+set_load -pin_load 0.0060 [get_ports {res_data[3]}]
+set_load -pin_load 0.0060 [get_ports {res_data[2]}]
+set_load -pin_load 0.0060 [get_ports {res_data[1]}]
+set_load -pin_load 0.0060 [get_ports {res_data[0]}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {act_we}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {clk}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {res_ready}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {rst_n}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {start}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {wgt_we}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {act_data[7]}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {act_data[6]}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {act_data[5]}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {act_data[4]}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {act_data[3]}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {act_data[2]}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {act_data[1]}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {act_data[0]}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {wgt_data[7]}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {wgt_data[6]}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {wgt_data[5]}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {wgt_data[4]}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {wgt_data[3]}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {wgt_data[2]}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {wgt_data[1]}]
+set_driving_cell -lib_cell sg13g2_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {wgt_data[0]}]
+set_timing_derate -early 0.9500
+set_timing_derate -late 1.0500
+###############################################################################
+# Design Rules
+###############################################################################
+set_max_fanout 10.0000 [current_design]
+%OL_END_REPORT
+[INFO] Setting global connections...
+u_weight_store matched with u_weight_store
+u_act_store matched with u_act_store
+[INFO ODB-0403] 0 connections made, 0 conflicts skipped.
+[INFO ODB-0403] 0 connections made, 0 conflicts skipped.
+PDN_MACRO_BAND_COUNT: power 36, ground 36
+PDN_MACRO_BAND_WIDTH: 2.810 um
+PDN_MACRO_XMIN: 100000 dbu
+[INFO PDN-0101] Using VPWR as power net for Core domain.
+[INFO PDN-0102] Using VGND as ground net for Core domain.
+PDN_MACRO_CELLS: RM_IHPSG13_1P_256x32_c2_bm_bist
+PDN_MACRO_VDD_STRAPS: 0 (the macro's own pg-pin bands ARE the metal)
+PDN_MACRO_GND_STRAPS: 0 (the macro's own pg-pin bands ARE the metal)
++ pdngen 
+[INFO PDN-0001] Inserting grid: stdcell_grid
+[INFO PDN-0001] Inserting grid: macro_grid - u_act_store
+[INFO PDN-0001] Inserting grid: macro_grid - u_weight_store
+[WARNING PDN-0110] No via inserted between Metal4 and Metal5 at (112.5100, 337.5800) - (112.6900, 339.7800) on VGND
+[WARNING PDN-0110] No via inserted between Metal4 and Metal5 at (112.5100, 413.1800) - (112.6900, 415.3800) on VGND
+[WARNING PDN-0195] Removing 5 via(s) between Metal4 and Metal5 at (374.7900 um, 376.4800 um) for VPWR
+[WARNING PDN-0110] No via inserted between Metal4 and Metal5 at (112.5100, 110.7800) - (112.6900, 112.9800) on VGND
+[WARNING PDN-0110] No via inserted between Metal4 and Metal5 at (112.5100, 186.3800) - (112.6900, 188.5800) on VGND
+[WARNING PDN-0195] Removing 5 via(s) between Metal4 and Metal5 at (374.7900 um, 149.6800 um) for VPWR
+[INFO PDN-0500] Runtime: 0.47s
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+u_weight_store matched with u_weight_store
+u_act_store matched with u_act_store
+[INFO ODB-0403] 0 connections made, 0 conflicts skipped.
+Updating metrics…
+Cell type report:                       Count        Area
+  Macro                                     2    98977.00
+  Fill cell                             46608   581188.61
+  Buffer                                   10       72.58
+  Clock buffer                             55     2088.37
+  Timing Repair Buffer                    581     8915.96
+  Inverter                                  7       38.10
+  Clock inverter                            2       10.89
+  Sequential cell                         162     7936.19
+  Multi-Input combinational cell          453     4877.11
+  Total                                 47880   704104.80
+Writing OpenROAD database to '/workspace/lpu-asic-lane/runs/lpu-ihp-final/206-openroad-generatepdn/pryzm_lpu_top_ihp.odb'…
+Writing netlist to '/workspace/lpu-asic-lane/runs/lpu-ihp-final/206-openroad-generatepdn/pryzm_lpu_top_ihp.nl.v'…
+Writing powered netlist to '/workspace/lpu-asic-lane/runs/lpu-ihp-final/206-openroad-generatepdn/pryzm_lpu_top_ihp.pnl.v'…
+Writing layout to '/workspace/lpu-asic-lane/runs/lpu-ihp-final/206-openroad-generatepdn/pryzm_lpu_top_ihp.def'…
+Writing timing constraints to '/workspace/lpu-asic-lane/runs/lpu-ihp-final/206-openroad-generatepdn/pryzm_lpu_top_ihp.sdc'…
+[INFO PSM-0040] All shapes on net VPWR are connected.
+[INFO PSM-0040] All shapes on net VGND are connected.

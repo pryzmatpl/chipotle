@@ -106,6 +106,31 @@
       "shows": "300 x 200 um of the standard-cell array as a routing view",
       "tier": "measured",
       "drawnFrom": "def/pryzm_lpu_top_ihp.def"
+    },
+    {
+      "path": "pdn/README.md",
+      "bytes": 8782,
+      "sha256": "d3caca2129e21b23a52b483231af2455148a332f87d2eb448ba12a229319785d"
+    },
+    {
+      "path": "pdn/generatepdn-after-fix.log",
+      "bytes": 16660,
+      "sha256": "a4dfac1e91c3cb8a5bf30bef546a92f8fc319f195208012d193f2187c851ec60"
+    },
+    {
+      "path": "pdn/VPWR-grid-errors-after-fix.rpt",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "pdn/VGND-grid-errors-after-fix.rpt",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "pdn/pdn_cfg_ihp.fixed.tcl",
+      "bytes": 7041,
+      "sha256": "b43dc4850b2f8d3f6f86ae3d5cb271f1a21ae063a729907b6b5cfc084d996da8"
     }
   ],
   "routing": {
@@ -135,13 +160,26 @@
   },
   "powerGrid": {
     "tier": "measured",
-    "status": "OPEN DEFECT \u2014 NOT SIGNED OFF",
-    "design__power_grid_violation__count": 74,
-    "design__power_grid_violation__count__net:VPWR": 74,
+    "status": "FIXED AND MEASURED -- the PDN step now reports both nets connected",
+    "design__power_grid_violation__count": 0,
+    "design__power_grid_violation__count__net:VPWR": 0,
     "design__power_grid_violation__count__net:VGND": 0,
-    "cause": "The SRAM macro RM_IHPSG13_1P_256x32_c2_bm_bist carries its supply bands on Metal4 (LEF: PIN VDD! and PIN VSS! are LAYER Metal4), while the core grid runs on TopMetal1/TopMetal2. The macro's Metal1/Metal2/Metal3 are OBS over its whole bbox, so no Metal4->TopMetal1 via can be dropped inside the macro. The macro straps therefore do not reach the core grid.",
-    "evidence": "reports/VPWR-grid-errors.rpt (222 unconnected Metal4 shapes at the macro band X positions, for both u_weight_store and u_act_store); step 114-openroad-generatepdn logs [WARNING PDN-0110] 'No via inserted between Metal4 and TopMetal1' at the same positions.",
-    "consequence": "The power grid is not connected. LVS would fail on this. The GDS is a routed layout, NOT a sign-off layout."
+    "openROAD_verdict": "[INFO PSM-0040] All shapes on net VPWR are connected. / [INFO PSM-0040] All shapes on net VGND are connected.",
+    "evidence": "pdn/generatepdn-after-fix.log (the flow's own step log); pdn/VPWR-grid-errors-after-fix.rpt and pdn/VGND-grid-errors-after-fix.rpt (0 violations each)",
+    "was": {
+      "design__power_grid_violation__count": 74,
+      "design__power_grid_violation__count__net:VPWR": 74,
+      "openROAD_verdict": "[ERROR PSM-0069] Check connectivity failed on VPWR.",
+      "evidence": "reports/VPWR-grid-errors.rpt"
+    },
+    "rootCauses": [
+      "add_pdn_stripe takes -nets (a LIST), not -net. sta::parse_key_args IGNORES an unknown key rather than refusing it, so every strap built with -net was built with the GRID's DEFAULT nets -- VPWR and VGND TOGETHER. That is the short.",
+      "The macro grid is declared -grid_over_pg_pins, so the macro's OWN pg-pin shapes ARE the grid's metal (36 VDD! bands, 36 VSS! bands, 32 VDDARRAY! bands, all on Metal4). The constant-pitch Metal4 stripe lattice added on top of them drifted out of phase -- the macro's bands are NOT uniformly pitched -- and landed on the other net's band.",
+      "The core grid's connect asked pdngen to jump Metal1 -> Metal5 in one connect: a FOUR-hop via stack with no single via pair, which left the channel unrepaired ([ERROR PDN-0179]).",
+      "The core grid ran on TopMetal1/TopMetal2 while the macro's bands are on Metal4 and the macro grid connects Metal4 -> Metal5, so the macro's bands had no via path into the core plane ([WARNING PDN-0110])."
+    ],
+    "fix": "pdn/pdn_cfg_ihp.fixed.tcl -- the macro's per-band Metal4 stripes are removed, the Metal1 stripe and the Metal1 -> Metal5 connect are removed, and the core grid moves to Metal5/TopMetal1. The macro's THIRD supply pin (VDDARRAY!) is registered AND applied, and guarded.",
+    "note": "This is the PDN STEP's verdict on the flow's own placed ODB. The GDS in gds/ is still the PRE-FIX die: the flow does not complete past it (see notRun and the GPL-0301 row). The published GDS therefore still carries the 74-violation grid, and this directory now carries BOTH measurements so the change is auditable."
   },
   "notRun": {
     "tier": "absent",
@@ -195,5 +233,17 @@
       },
       "vias": 5347
     }
-  }
+  },
+  "openBlockers": [
+    {
+      "id": "GPL-0301",
+      "status": "fail",
+      "what": "[ERROR GPL-0301] Utilization 100.796 % exceeds 100%.",
+      "preExisting": true,
+      "evidence": "the run's own error.log (the same message is in the original run, before the PDN fix)",
+      "why": "the failing placement pass carried 47,878 movable instances where the design has 1,272 (642 in the original clean pass), so it could not fit the 1200 x 800 um core area",
+      "consequence": "the flow does not complete; the GDS in gds/ is a routed layout, not a sign-off layout",
+      "closer": "designer -- a floorplan or a netlist decision, not a toolchain fix"
+    }
+  ]
 }
