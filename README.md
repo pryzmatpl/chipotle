@@ -122,10 +122,21 @@ This is the part that matters. Nothing below is claimed as done.
 1. **The ASIC lane is routed, not signed off.** The LPU top level
    (`pryzm_lpu_top_ihp`) was placed, routed and streamed to GDSII on IHP
    SG13G2 with **0 routing DRC violations** and 0 antenna violations — see
-   `asic/ihp-lpu-routed/`. What is missing is signoff: the power grid has
-   **74 open VPWR violations** (the SRAM macro's Metal4 supply bands never
-   reach the core grid), and DRC, LVS, XOR and IR-drop are all `not_run`.
-   The INT8 NPU die in `runs/` is a different design and is still only
+   `asic/ihp-lpu-routed/`. What is missing is signoff.
+
+   The **power grid was the open defect and it is now closed and measured**:
+   74 VPWR violations → **0**, with OpenROAD's own check reporting
+   `[INFO PSM-0040] All shapes on net VPWR/VGND are connected`. The cause
+   was three *silent* defects, and the write-up with the evidence is in
+   [`asic/ihp-lpu-routed/pdn/README.md`](asic/ihp-lpu-routed/pdn/README.md) —
+   the short one is that `add_pdn_stripe` takes `-nets` (a list) and the
+   script passed `-net`, which the argument parser *ignores rather than
+   refuses*, so every strap was built carrying both nets at once.
+
+   Still open: the GDS in that directory is the **pre-fix** die, because the
+   flow still stops at a pre-existing `[ERROR GPL-0301] Utilization 100.796 %`
+   before it re-streams; DRC, LVS, XOR and IR-drop are all `not_run`. The
+   INT8 NPU die in `runs/` is a different design and is still only
    floorplanned.
 2. **0 of 10 release gates are closed.** The design's tape-out verdict is
    BLOCKED and the manufacturing package is REFUSED.
