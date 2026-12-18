@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "pryzm.lpu-ihp-routed/v1",
+  "design": "pryzm_lpu_top_ihp",
+  "pdk": "ihp-sg13g2",
+  "standardCellLibrary": "sg13g2_stdcell",
+  "note": "This is the FIRST routed GDS for the PRYZM LPU on IHP SG13G2. Every number below was measured by the LibreLane 3 classic flow in the container photonip/openlane2:ihp-v3.0.0.dev23-klayout (LibreLane v3.1.0.dev8), and every artefact named here is the file the tool produced. A field with tier 'absent' means the flow did not run that check; it is NOT a pass.",
+  "tierVocabulary": [
+    "measured",
+    "modelled",
+    "derived",
+    "absent"
+  ],
+  "flow": {
+    "driver": "/workspace/lpu-asic-lane/run-asic-lanes.sh",
+    "image": "photonip/openlane2:ihp-v3.0.0.dev23-klayout",
+    "imageDigest": "sha256:7dd03d96ad67dd41a476e1f188201a777bdd7f11e8de3beb080264418a10716b",
+    "librelaneVersion": "v3.1.0.dev8",
+    "pdkRoot": "/workspace/.volare/.photonip-openlane2-root-pryzm (hard-linked clone carrying the OpenLane-2-named config; the provisioned PDK is left byte-identical)",
+    "runTag": "lpu-ihp-final",
+    "stepsExecuted": 205,
+    "runDirectory": "runs/lpu-ihp-final"
+  },
+  "artefacts": [
+    {
+      "path": "gds/pryzm_lpu_top_ihp.gds",
+      "bytes": 4229344,
+      "sha256": "2902dcff39ef68cb866fa21c97e9a0cc3e5585dc8dc88876bcbe7e62b4c252f4",
+      "producer": "KLayout.StreamOut (LibreLane step 205-klayout-streamout)",
+      "tier": "measured",
+      "gdsStructure": {
+        "libraryName": "LIB",
+        "structures": 191,
+        "topCell": "pryzm_lpu_top_ihp",
+        "distinctLayers": 22,
+        "xyPathRecords": 87525
+      }
+    },
+    {
+      "path": "def/pryzm_lpu_top_ihp.def",
+      "bytes": 2057940,
+      "producer": "OpenROAD.DetailedRouting (step 137-openroad-detailedrouting)",
+      "tier": "measured"
+    },
+    {
+      "path": "def/final.def",
+      "bytes": 5865014,
+      "producer": "OpenROAD.FillInsertion (step 145-openroad-fillinsertion), copied into final/",
+      "tier": "measured"
+    },
+    {
+      "path": "reports/detailed-routing.drc",
+      "bytes": 0,
+      "producer": "OpenROAD.DetailedRouting DRC report",
+      "tier": "measured",
+      "meaning": "Empty file = zero routing DRC violations. The flow's own metric route__drc_errors = 0."
+    },
+    {
+      "path": "reports/detailed-routing.drc.lyrdb",
+      "bytes": 247,
+      "producer": "OpenROAD.DetailedRouting",
+      "tier": "measured"
+    },
+    {
+      "path": "reports/final-metrics.json",
+      "bytes": 10824,
+      "producer": "LibreLane final metrics snapshot",
+      "tier": "measured"
+    },
+    {
+      "path": "reports/VPWR-grid-errors.rpt",
+      "bytes": 8747,
+      "producer": "OpenROAD.GeneratePDN (step 99-openroad-generatepdn)",
+      "tier": "measured",
+      "meaning": "222 'Unconnected shape' violations on Metal4 at the SRAM macro supply-band X positions. This is an OPEN power-grid defect, not a pass."
+    },
+    {
+      "path": "reports/VGND-grid-errors.rpt",
+      "bytes": 1,
+      "producer": "OpenROAD.GeneratePDN",
+      "tier": "measured",
+      "meaning": "Empty: zero VGND grid errors."
+    }
+  ],
+  "routing": {
+    "tier": "measured",
+    "route__drc_errors": 0,
+    "route__drc_errors_per_iteration": [240, 45, 71, 2, 2, 0],
+    "design__violations": 0,
+    "route__net": 1354,
+    "route__vias": 5401,
+    "route__wirelength": 46568,
+    "route__antenna_violation__count": 0,
+    "antenna__violating__nets": 0,
+    "antenna__violating__pins": 0,
+    "design__max_slew_violation__count": 0,
+    "design__max_cap_violation__count": 0,
+    "design__max_fanout_violation__count": 1,
+    "clock__skew__worst_setup": 0.28499314825840977,
+    "clock__skew__worst_hold": -0.34379475239749896,
+    "power__total": 0.00177395
+  },
+  "powerGrid": {
+    "tier": "measured",
+    "status": "OPEN DEFECT — NOT SIGNED OFF",
+    "design__power_grid_violation__count": 74,
+    "design__power_grid_violation__count__net:VPWR": 74,
+    "design__power_grid_violation__count__net:VGND": 0,
+    "cause": "The SRAM macro RM_IHPSG13_1P_256x32_c2_bm_bist carries its supply bands on Metal4 (LEF: PIN VDD! and PIN VSS! are LAYER Metal4), while the core grid runs on TopMetal1/TopMetal2. The macro's Metal1/Metal2/Metal3 are OBS over its whole bbox, so no Metal4->TopMetal1 via can be dropped inside the macro. The macro straps therefore do not reach the core grid.",
+    "evidence": "reports/VPWR-grid-errors.rpt (222 unconnected Metal4 shapes at the macro band X positions, for both u_weight_store and u_act_store); step 114-openroad-generatepdn logs [WARNING PDN-0110] 'No via inserted between Metal4 and TopMetal1' at the same positions.",
+    "consequence": "The power grid is not connected. LVS would fail on this. The GDS is a routed layout, NOT a sign-off layout."
+  },
+  "notRun": {
+    "tier": "absent",
+    "checks": [
+      "OpenROAD.IRDropReport",
+      "Magic.StreamOut",
+      "KLayout.Render",
+      "Magic.WriteLEF",
+      "KLayout.XOR",
+      "Checker.XOR",
+      "Magic.DRC",
+      "KLayout.DRC",
+      "Checker.MagicDRC",
+      "Checker.KLayoutDRC",
+      "Magic.SpiceExtraction",
+      "Checker.IllegalOverlap",
+      "Netgen.LVS",
+      "Checker.LVS",
+      "Yosys.EQY",
+      "Checker.SetupViolations",
+      "Checker.HoldViolations",
+      "Checker.MaxSlewViolations",
+      "Checker.MaxCapViolations",
+      "Misc.ReportManufacturability"
+    ],
+    "reason": "The flow was stopped at KLayout.StreamOut (the GDS producer). OpenROAD.IRDropReport was additionally disabled because its [PSM-0069] 'Check connectivity failed on VPWR' failure is fatal to the whole flow — LibreLane writes final/ only after the step loop ends, so one failing optional report would otherwise block the GDS from ever being written. A check that reads not_run is not a pass."
+  },
+  "verdict": "routed-not-signed-off",
+  "verdictMeaning": "The design is placed, routed and streamed to GDSII with zero routing DRC violations and zero antenna violations. It is NOT taped out: the power grid has 74 open VPWR violations, and no DRC/LVS/XOR/IR-drop signoff has been run."
+}

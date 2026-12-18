@@ -129,8 +129,10 @@ under the gitignored `runs/` tree is cited by path and marked untracked
 - The FPGA build ran on the board; the **single-tile functional check
   disagrees with the host** (RESULT 196 vs expected 140) and no inference is
   claimed.
-- The IHP ASIC lane reached timing and power but **stopped at step 79** with
-  **1342 deferred PSM power-grid violations**; no GDS, no DRC, no LVS.
+- The IHP ASIC lane now reaches a **routed GDS** on the LPU top level
+  (`asic/ihp-lpu-routed/`): 0 routing DRC violations, 0 antenna violations,
+  205 flow steps. It still has **74 open VPWR power-grid violations** and no
+  DRC/LVS/XOR/IR-drop signoff — those decks read `not_run`, which is not a pass.
 - No signoff deck ran for the LPU; `not_run` is not a pass.
 
 ## Ticket

@@ -1,0 +1,222 @@
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (104.2600, 100.0000) - (107.0700, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (104.2600, 300.0000) - (107.0700, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (115.5000, 100.0000) - (118.3100, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (115.5000, 300.0000) - (118.3100, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (126.7400, 100.0000) - (129.5500, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (126.7400, 300.0000) - (129.5500, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (137.9800, 100.0000) - (140.7900, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (137.9800, 300.0000) - (140.7900, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (149.2200, 100.0000) - (152.0300, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (149.2200, 300.0000) - (152.0300, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (160.4600, 100.0000) - (163.2700, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (160.4600, 300.0000) - (163.2700, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (171.7000, 100.0000) - (174.5100, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (171.7000, 300.0000) - (174.5100, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (182.9400, 100.0000) - (185.7500, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (182.9400, 300.0000) - (185.7500, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (194.1800, 100.0000) - (196.9900, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (194.1800, 300.0000) - (196.9900, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (205.4200, 100.0000) - (208.2300, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (205.4200, 300.0000) - (208.2300, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (216.6600, 100.0000) - (219.4700, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (216.6600, 300.0000) - (219.4700, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (227.9000, 100.0000) - (230.7100, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (227.9000, 300.0000) - (230.7100, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (239.1400, 100.0000) - (241.9500, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (239.1400, 300.0000) - (241.9500, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (250.3800, 100.0000) - (253.1900, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (250.3800, 300.0000) - (253.1900, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (261.6200, 100.0000) - (264.4300, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (261.6200, 300.0000) - (264.4300, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (272.8600, 100.0000) - (275.6700, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (272.8600, 300.0000) - (275.6700, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (294.0400, 100.0000) - (296.8500, 218.7800) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (294.0400, 300.0000) - (296.8500, 418.7800) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (304.3400, 100.0000) - (307.1500, 218.7800) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (304.3400, 300.0000) - (307.1500, 418.7800) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (309.4900, 100.0000) - (312.3000, 218.7800) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (309.4900, 300.0000) - (312.3000, 418.7800) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (319.7900, 100.0000) - (322.6000, 218.7800) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (319.7900, 300.0000) - (322.6000, 418.7800) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (340.9700, 100.0000) - (343.7800, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (340.9700, 300.0000) - (343.7800, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (352.2100, 100.0000) - (355.0200, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (352.2100, 300.0000) - (355.0200, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (363.4500, 100.0000) - (366.2600, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (363.4500, 300.0000) - (366.2600, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (374.6900, 100.0000) - (377.5000, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (374.6900, 300.0000) - (377.5000, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (385.9300, 100.0000) - (388.7400, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (385.9300, 300.0000) - (388.7400, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (397.1700, 100.0000) - (399.9800, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (397.1700, 300.0000) - (399.9800, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (408.4100, 100.0000) - (411.2200, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (408.4100, 300.0000) - (411.2200, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (419.6500, 100.0000) - (422.4600, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (419.6500, 300.0000) - (422.4600, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (430.8900, 100.0000) - (433.7000, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (430.8900, 300.0000) - (433.7000, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (442.1300, 100.0000) - (444.9400, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (442.1300, 300.0000) - (444.9400, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (453.3700, 100.0000) - (456.1800, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (453.3700, 300.0000) - (456.1800, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (464.6100, 100.0000) - (467.4200, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (464.6100, 300.0000) - (467.4200, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (475.8500, 100.0000) - (478.6600, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (475.8500, 300.0000) - (478.6600, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (487.0900, 100.0000) - (489.9000, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (487.0900, 300.0000) - (489.9000, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (498.3300, 100.0000) - (501.1400, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (498.3300, 300.0000) - (501.1400, 338.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (509.5700, 100.0000) - (512.3800, 138.8250) on Layer Metal4
+violation type: Unconnected shape
+	srcs: net:VPWR
+	bbox = (509.5700, 300.0000) - (512.3800, 338.8250) on Layer Metal4
+violation type: Unconnected instance
+	srcs: inst:u_act_store
+	bbox = (100.0000, 300.0000) - (516.6400, 418.7800) on Layer -
+violation type: Unconnected instance
+	srcs: inst:u_weight_store
+	bbox = (100.0000, 100.0000) - (516.6400, 218.7800) on Layer -

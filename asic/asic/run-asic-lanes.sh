@@ -85,6 +85,11 @@ set -uo pipefail
 
 DESIGN_DIR="${1:-}"
 WHICH="${2:-both}"
+# Extra LibreLane CLI flags for the IHP lane, e.g.
+#   LPU_LANE_ARGS="--skip OpenROAD.IRDropReport --to KLayout.StreamOut"
+# They are appended to the librelane invocation, so the launcher stays
+# the single entry point for the lane.
+LPU_LANE_ARGS="${LPU_LANE_ARGS:-}"
 
 if [ -z "$DESIGN_DIR" ]; then
   echo "usage: $0 <design-dir> [ihp|sky130|both]" >&2
@@ -146,7 +151,7 @@ run_lane() {
     -p "$pdk" \
     -s "$scl" \
     --run-tag "$tag" \
-    "$cfg"
+    "$cfg" $LPU_LANE_ARGS
   echo "### lane $pdk exit: $?"
 }
 

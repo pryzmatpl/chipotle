@@ -8,7 +8,7 @@ architecture:
 | lane | what it is | state |
 |---|---|---|
 | **`fpga/`** — *chipotle* | a weight-stationary INT8 systolic GEMM engine, **proven bit-exact on real silicon** on an ALINX AX7010 (Zynq-7000 `xc7z010`) over JTAG | **measured on hardware** |
-| **`asic/`** — *PRYZM LPU* | the same engine as an ASIC in IHP SG13G2 130 nm, plus a time-multiplexed top and the deterministic INT8 NPU die | **synthesised and floorplanned; place-and-route did not complete** |
+| **`asic/`** — *PRYZM LPU* | the same engine as an ASIC in IHP SG13G2 130 nm, plus a time-multiplexed top and the deterministic INT8 NPU die | **placed and routed; GDS streamed with 0 routing DRC violations — not signed off** |
 | **`runs/int8npu-fit-canonical/`** | the canonical overnight NPU run — 89 digest-verified artefacts, the partition ledger, the budget model | **executed; 0 of 10 release gates closed** |
 
 Everything below is stated with its tier and its boundary. Nothing is claimed
@@ -119,10 +119,14 @@ human, not a tool).
 
 This is the part that matters. Nothing below is claimed as done.
 
-1. **The ASIC lane is not placed, routed or signed off.** It is designed,
-   floorplanned and synthesised. The whole-die place-and-route was refused by
-   the flow's own budget model, and the flow said why. The **partitioned**
-   route is what survives the budget — that is the run in `runs/`.
+1. **The ASIC lane is routed, not signed off.** The LPU top level
+   (`pryzm_lpu_top_ihp`) was placed, routed and streamed to GDSII on IHP
+   SG13G2 with **0 routing DRC violations** and 0 antenna violations — see
+   `asic/ihp-lpu-routed/`. What is missing is signoff: the power grid has
+   **74 open VPWR violations** (the SRAM macro's Metal4 supply bands never
+   reach the core grid), and DRC, LVS, XOR and IR-drop are all `not_run`.
+   The INT8 NPU die in `runs/` is a different design and is still only
+   floorplanned.
 2. **0 of 10 release gates are closed.** The design's tape-out verdict is
    BLOCKED and the manufacturing package is REFUSED.
 3. **The chips are locally verified, not tape-out ready.** Gates
@@ -162,6 +166,7 @@ fpga/                     the chipotle FPGA project (Apache-2.0)
 
 asic/                     the PRYZM LPU ASIC lane
   asic/rtl/               the LPU block: the MAC, the scheduler, the IHP and sky130 tops
+  ihp-lpu-routed/         the routed GDS + its evidence: manifest, DEF, DRC, power-grid report
   golden/                 the golden vectors (activations, weights, expected outputs)
   synth/                  the yosys scripts
   logs/                   the overnight run's logs and the measured verdict
