@@ -1,0 +1,452 @@
+{
+  "schemaVersion": "photonip.device-manifest/v1",
+  "deviceId": "photonip.granit.npu-fit",
+  "verdict": "blocked",
+  "artefacts": [
+    {
+      "path": "preflight.json",
+      "bytes": 4795,
+      "sha256": "b8744a299c1a98292945bf45ff837dc11f3e3b488a1bf438ad4486d15397609e"
+    },
+    {
+      "path": "device.json",
+      "bytes": 166674,
+      "sha256": "b2afeacdfe7b9bf468cd245978a0e8082fdb7992a96cb1a2081f2e187e1da6b7"
+    },
+    {
+      "path": "wiring.json",
+      "bytes": 87076,
+      "sha256": "dd92d92194784b41f11dba57ad7053be1ebf86695963706ff3939679b60f63b2"
+    },
+    {
+      "path": "floorplan.json",
+      "bytes": 4188,
+      "sha256": "35b2b17a0e288024d4d4324482b1dd3fbd81c4515f9e8942612c4185f32578c6"
+    },
+    {
+      "path": "blueprint.svg",
+      "bytes": 32448,
+      "sha256": "7031b43055397a4df379a926fd072b275612687bc9b7d61e44049e97d00cbc81"
+    },
+    {
+      "path": "index.html",
+      "bytes": 47608,
+      "sha256": "b8a5eb408ad54dfe037c937fabdb38efd1dfacd393474aef9350a751e9f7a45d"
+    },
+    {
+      "path": "layout.gds",
+      "bytes": 18972,
+      "sha256": "1a59b94cc07aa59888431321d4d02f0962d20287f03d66b260ee9e29104f7526"
+    },
+    {
+      "path": "gds/photonip_granit_npu_fit.gds",
+      "bytes": 18972,
+      "sha256": "1a59b94cc07aa59888431321d4d02f0962d20287f03d66b260ee9e29104f7526"
+    },
+    {
+      "path": "lef/photonip_granit_npu_fit.lef",
+      "bytes": 13913,
+      "sha256": "69815a5a03551107bf5ed0c3016adf9c31e8ad7fa2eaa2d22787e37aff4815b5"
+    },
+    {
+      "path": "def/photonip_granit_npu_fit.def",
+      "bytes": 12509,
+      "sha256": "c3ed1c9790921d5711276363a1d97f1b33b08037f422e2f6ee4d34c61ba3ab02"
+    },
+    {
+      "path": "scene.json",
+      "bytes": 64213,
+      "sha256": "881cd7d547efbd6b4428e0515e4ba040a909165105ff366fcc7bd0646662cfdb"
+    },
+    {
+      "path": "drc-report.json",
+      "bytes": 1220,
+      "sha256": "3833c9d5fb67056f6c865d8258204f72d142483d5a322ebebda4f37c8424fe07"
+    },
+    {
+      "path": "bench-report.json",
+      "bytes": 1735,
+      "sha256": "a0b17fe6e1a94925939945e32cd5034315fc905ae228d1a2fea2d4ec6964326a"
+    },
+    {
+      "path": "simulation.json",
+      "bytes": 1032,
+      "sha256": "d3a04c54c9efec141b805e2fed50aea12cf9e5d884d5d2e02b4e0165eb4ee375"
+    },
+    {
+      "path": "bench/program.hex",
+      "bytes": 945,
+      "sha256": "2f0e7f0b423c058d747e307d0ab36a4f0dd26cc30f5b11edc131d9ef83eaafe6"
+    },
+    {
+      "path": "bench/program.asm",
+      "bytes": 3852,
+      "sha256": "545bb541d12b5b92a936fbcc5e01d90efa212f7f9350bb3752c8cbff7c8f82c5"
+    },
+    {
+      "path": "bench/vectors.json",
+      "bytes": 36878,
+      "sha256": "6a8bb7539f33c30ee55c5e0b1bb2e027479d0854969cbe8c9d9292b2daa01e7e"
+    },
+    {
+      "path": "bench/vectors.svh",
+      "bytes": 93814,
+      "sha256": "f4290678f1b9998bc495441a9dc0e233b50e236323c54cff8a5fb26219d2463e"
+    },
+    {
+      "path": "readiness.json",
+      "bytes": 1017,
+      "sha256": "8e5cef58a97dadd46707ad156c2a51b3f4fac6350dc5b41f2029d24011822b85"
+    },
+    {
+      "path": "rtl/photonip_granit_npu_fit_pkg.sv",
+      "bytes": 1232,
+      "sha256": "87045d0356d83fb014cc50a57a69127efd3b8fee02fd8aaf2e7c091018086cd9"
+    },
+    {
+      "path": "rtl/photonip_granit_npu_fit_constants.svh",
+      "bytes": 1414,
+      "sha256": "78718157b3247da1a6a8da46bcb4fb4baaf657d93501d50a2a2b09bb88bbb8af"
+    },
+    {
+      "path": "rtl/photonip_granit_npu_fit_axi_if.sv",
+      "bytes": 1295,
+      "sha256": "07ea127684f63351bbb229b5dbab7eb7e97ae4b21f2b7d26d9a4f2c35727cbc1"
+    },
+    {
+      "path": "rtl/photonip_granit_npu_fit_crossbar.sv",
+      "bytes": 13791,
+      "sha256": "cfd7ceb076a07e8cfe6c181dd1d23c18b240efecbddfafa11f6a2f72c94323c1"
+    },
+    {
+      "path": "rtl/photonip_granit_npu_fit_axi_memory.sv",
+      "bytes": 4202,
+      "sha256": "144cea8754836183e8351f11cd3a9765d4bed3070686dcde2c50da5b05e7618f"
+    },
+    {
+      "path": "rtl/photonip_granit_npu_fit_axi_regfile.sv",
+      "bytes": 2919,
+      "sha256": "28e0acbe355e019b09575d6282e156d7dcdf9dfb6784774790507eb24a3a39dd"
+    },
+    {
+      "path": "rtl/photonip_granit_npu_fit_npu_flat.sv",
+      "bytes": 26819,
+      "sha256": "54f970063f41d72fab730b80562e31e53cef98ed99f6d0ec26b87fbefa658e34"
+    },
+    {
+      "path": "rtl/photonip_granit_npu_fit_npu.sv",
+      "bytes": 4016,
+      "sha256": "753b9e8f1dcc745f23c1a617d217660a3100e03f00f0f2818bd2c8ae4f6c596c"
+    },
+    {
+      "path": "rtl/photonip_granit_npu_fit_rv64im_wrapper.sv",
+      "bytes": 2388,
+      "sha256": "81f9f57456ed0c3530a642cfef4ee0941858210d089af378f0aa019cf996843b"
+    },
+    {
+      "path": "rtl/photonip_granit_npu_fit.sv",
+      "bytes": 11548,
+      "sha256": "f3dbe197afd236d658accd5b309b77601bfaa5fa2b138930848ba2cd535871c1"
+    },
+    {
+      "path": "bench/tb_photonip_granit_npu_fit.sv",
+      "bytes": 4819,
+      "sha256": "51aa5c94e655b53a8eca73538bdb353678ccda3ea084263e189d7fd3fd8bc7bb"
+    },
+    {
+      "path": "constraints/photonip_granit_npu_fit.sdc",
+      "bytes": 1590,
+      "sha256": "246360c6f7d3ddf4ca90aa0f3897a78350317919ceeb455e80b0295fc7d5b7c5"
+    },
+    {
+      "path": "flow/openlane.json",
+      "bytes": 1289,
+      "sha256": "a9935e36162e64ad6f65b92718b09f8a3cd71a1511424306d8363826f7258955"
+    },
+    {
+      "path": "flow/openlane-npu.json",
+      "bytes": 923,
+      "sha256": "67944daced85b426b425e720404a5575742bf3ad178f3b13fc89d25b365c0492"
+    },
+    {
+      "path": "ip-manifest.json",
+      "bytes": 1172,
+      "sha256": "bde4787681eb72cafd4fc89a87e3e067204b55638613339022986b91453d1a97"
+    },
+    {
+      "path": "rtl/README.md",
+      "bytes": 2663,
+      "sha256": "ace67486d295a12471485fabc9856bde4526f110b16cfccdc316d528e003e5dd"
+    },
+    {
+      "path": "rtl/rv64_core.sv",
+      "bytes": 25671,
+      "sha256": "d1d6c4119991a1a394f748f0cf334799bc5533804ae0e0368b7d86646b4c1ae2"
+    },
+    {
+      "path": "rtl/rv64_m_unit.sv",
+      "bytes": 6034,
+      "sha256": "7cfed44a9b32244c8a2b32d171584df14f85a188b3340c85ab13df29939c47a4"
+    },
+    {
+      "path": "bench/tb_rv64_core.sv",
+      "bytes": 8068,
+      "sha256": "80f9ce23abbf7fac498872b6fb8ed8ec70db970a0501f51f200faab3f4326272"
+    },
+    {
+      "path": "harden/hardening-plan.json",
+      "bytes": 40882,
+      "sha256": "31be4746d167a042d7f0343f4064e1af9379a3a7ed63b89529d51c772bebe2e5"
+    },
+    {
+      "path": "harden/README.md",
+      "bytes": 3137,
+      "sha256": "4d523420d6e8b1ab850fc6fdcde7b69200ed1b8b8fb84098f1d41b9d541f4970"
+    },
+    {
+      "path": "harden/constraints/top.sdc",
+      "bytes": 1590,
+      "sha256": "246360c6f7d3ddf4ca90aa0f3897a78350317919ceeb455e80b0295fc7d5b7c5"
+    },
+    {
+      "path": "harden/rtl/photonip_axi_crossbar_flat.sv",
+      "bytes": 12094,
+      "sha256": "e151a47f4f0958751ca7424f120fbe6fef451fcfaac8037d1fcccf03784101df"
+    },
+    {
+      "path": "harden/rtl/photonip_ddr_ctrl.sv",
+      "bytes": 20673,
+      "sha256": "58e9043b842d99491e4c66acd12f6d7545ca0f7d5896ab51553135948e645da5"
+    },
+    {
+      "path": "harden/rtl/photonip_axi_sram_32k.sv",
+      "bytes": 8416,
+      "sha256": "9f8d64dabd9256227b5b9632637fbd719a741984ce0ef5918617238131f1af84"
+    },
+    {
+      "path": "harden/rtl/photonip_npu_sram_32k.sv",
+      "bytes": 1585,
+      "sha256": "fa05dc31d3f723988a939305fde6de9c27f3f22d3d36f29a71a26cd9b5874257"
+    },
+    {
+      "path": "harden/rtl/photonip_axi_regfile_flat.sv",
+      "bytes": 2575,
+      "sha256": "bf6f64646a912d711f6b4c3cad86a0328bfcef096b46a12273882aadd1a21f24"
+    },
+    {
+      "path": "harden/rtl/photonip_boot_rom_1k.sv",
+      "bytes": 2571,
+      "sha256": "806fed98a69fdf1aea4eacfe23fc7bfdca16b431f9f9f22c62d864900a226f13"
+    },
+    {
+      "path": "harden/rtl/rv64_core.sv",
+      "bytes": 25671,
+      "sha256": "d1d6c4119991a1a394f748f0cf334799bc5533804ae0e0368b7d86646b4c1ae2"
+    },
+    {
+      "path": "harden/rtl/rv64_m_unit.sv",
+      "bytes": 6034,
+      "sha256": "7cfed44a9b32244c8a2b32d171584df14f85a188b3340c85ab13df29939c47a4"
+    },
+    {
+      "path": "harden/rtl/photonip_granit_npu_fit_flat.sv",
+      "bytes": 12152,
+      "sha256": "21d7d2afe21e920dd3c5dfa9f88812333d57675c3227ba4dade25f580f2c1bc5"
+    },
+    {
+      "path": "harden/rtl/photonip_granit_npu_fit_npu_flat.sv",
+      "bytes": 26819,
+      "sha256": "54f970063f41d72fab730b80562e31e53cef98ed99f6d0ec26b87fbefa658e34"
+    },
+    {
+      "path": "harden/synth.sh",
+      "bytes": 9879,
+      "sha256": "bafb8933e3b2571fe8f7e428447e5de89221b0dab226857f8d202fefff96683d"
+    },
+    {
+      "path": "harden/place.tcl",
+      "bytes": 29799,
+      "sha256": "f94c779666c3808ec1ff5942242dbc81c84e24053dff191d688648fb4da55eab"
+    },
+    {
+      "path": "harden/route.tcl",
+      "bytes": 276,
+      "sha256": "f259e571c8ba7c5f91cf5a1987175e097b72f2a670c5dac28757b449ed8d5294"
+    },
+    {
+      "path": "harden/detail.tcl",
+      "bytes": 2015,
+      "sha256": "8d7625f8eb7d279b9535af6570c4766fd8d6fc7810c4c1555954f77ecc361db2"
+    },
+    {
+      "path": "harden/finish.tcl",
+      "bytes": 793,
+      "sha256": "d83c5fdcda2d11a3e3dfff9117cb0c64e3af79014035a01b1c94f3a6a2593716"
+    },
+    {
+      "path": "harden/signoff_sta.tcl",
+      "bytes": 2204,
+      "sha256": "0bb3cb912ef113fce790d735c4a2b39bdacba9acb39a204121300915fc95cf9f"
+    },
+    {
+      "path": "harden/measure_area.py",
+      "bytes": 6396,
+      "sha256": "b9f7c9532d9aba9ae4d39de2c40752f04ba57974c7d9152bb59ca0efe0987616"
+    },
+    {
+      "path": "harden/pdn.tcl",
+      "bytes": 33107,
+      "sha256": "5c3a1b4d0c6017a1c1b01f0fe038696ba30ea562dca17ca038376871a313bceb"
+    },
+    {
+      "path": "harden/pdn_pad_bands.tcl",
+      "bytes": 16007,
+      "sha256": "8e016a51fb688f54ed7e0593594ed0e96ff00880904acf116c5e6d2e151acbb3"
+    },
+    {
+      "path": "harden/padframe.py",
+      "bytes": 66055,
+      "sha256": "207946e719a9da3349ea517de9d512fe6c85dcefaa1434a574484a6e98d21829"
+    },
+    {
+      "path": "harden/budget.py",
+      "bytes": 17734,
+      "sha256": "4a5682bb09369d2f24e64c4e0851e0649672ed283be9e98ca0fdec8be3d56cc1"
+    },
+    {
+      "path": "harden/split-netlist.py",
+      "bytes": 26911,
+      "sha256": "7ebf4cbe37c9873c339010a72a1c0942bdf5cf73ca8b9217bfaf7b8b07538d3a"
+    },
+    {
+      "path": "harden/write-stitch-manifest.py",
+      "bytes": 1517,
+      "sha256": "9ccd85a5cefa9ebc2f0b957af906adf6f4967ffde1d6a0ce21a8923ef32410f4"
+    },
+    {
+      "path": "harden/cut-blocks.py",
+      "bytes": 31212,
+      "sha256": "5d116e510faeb8d4fba91bea01f5c9d158497fa0c64455717f35fcfa267228ef"
+    },
+    {
+      "path": "harden/cut_names.py",
+      "bytes": 2034,
+      "sha256": "c0aca13410a815793c257823ec0c2085600fbaa348b1f9150820317d97ff3cff"
+    },
+    {
+      "path": "harden/assemble-netlist.py",
+      "bytes": 13664,
+      "sha256": "259519a61f4f6699493973abdacced6189de07fd35e968713a32debeb3c285df"
+    },
+    {
+      "path": "harden/cell-owners.py",
+      "bytes": 10755,
+      "sha256": "8f72c4edba0d74d5fe077c152d980df60dc38f1e3738faa08960186a3b8a0f9b"
+    },
+    {
+      "path": "harden/scan-shell-vars.py",
+      "bytes": 3362,
+      "sha256": "1c96362768c261db3666cc409c69ac86cd7f5283a741329dbd5bce0b043dd8fe"
+    },
+    {
+      "path": "harden/ir-em.tcl",
+      "bytes": 14424,
+      "sha256": "f2b9cff4ecd66f11a7010396c3ba512b558ea89d968aba251534fd561c1caf0c"
+    },
+    {
+      "path": "harden/ir-em-report.py",
+      "bytes": 36919,
+      "sha256": "02e1a7782cb1c72f936901cb84415276ce54c37e0ec06c2c91cf1a41accc6bb2"
+    },
+    {
+      "path": "harden/assemble.py",
+      "bytes": 7094,
+      "sha256": "c0ad2f4d4c37124c0fe77b5cec909f6b36db746d4457f54565bbcd44e03d20c2"
+    },
+    {
+      "path": "harden/def2gds.py",
+      "bytes": 9982,
+      "sha256": "3805dc2cc26631cd1e7080db24779c0a803b040b8266b34931071d2ecb1c275c"
+    },
+    {
+      "path": "harden/fix_tie_nets.py",
+      "bytes": 921,
+      "sha256": "570d75283f611928103b27f153c4b11113f456f661b8cd01b92e10147da81bdf"
+    },
+    {
+      "path": "harden/fix-netlist.py",
+      "bytes": 2901,
+      "sha256": "50239647ca2dcc0f10bcdb45e3f7f17f0eb879870456ff74628e516a265f6c64"
+    },
+    {
+      "path": "harden/reclassify_nets.py",
+      "bytes": 899,
+      "sha256": "a30c4bed437375bbf59dd0d85cbc7c7d43a750f16be70d7dde2cf76cf42d6152"
+    },
+    {
+      "path": "harden/report.py",
+      "bytes": 11615,
+      "sha256": "e979932f127fe0250bc8a391085494defebf35a41a6816ccf8e8d3d84555e31e"
+    },
+    {
+      "path": "harden/verify_toolchain.py",
+      "bytes": 4234,
+      "sha256": "83871d4bee9438afffd26833c43bcbf2991ea653e0cfc250154cc856007f3af9"
+    },
+    {
+      "path": "harden/run.sh",
+      "bytes": 46325,
+      "sha256": "0c7e832791fefdc8485b547c76fe9eda159b6839e46c7d1aaf36a5ecea75d361"
+    },
+    {
+      "path": "harden/partition-plan.json",
+      "bytes": 10461,
+      "sha256": "807b6cfd550641cb2cdd8617d13c2b88c9b621fd14bfb65294e1f329c9ad769a"
+    },
+    {
+      "path": "harden/partitions/partition-plan.tcl",
+      "bytes": 29554,
+      "sha256": "bdb1f0144e10bb4c6baebee812d10913a705eff62bd16fad3c23c49af5567750"
+    },
+    {
+      "path": "harden/partitions/partition-p0_0.place.tcl",
+      "bytes": 15264,
+      "sha256": "7781ac8eb51c5e662b5cf5ab98783a96117effc1c78debd6b197d96b0f42db65"
+    },
+    {
+      "path": "harden/partitions/partition-p0_0.route.tcl",
+      "bytes": 307,
+      "sha256": "2a62227d34d13774e12e4f13b85483b52d5cc8d0f08d09844b8fae6242c4a608"
+    },
+    {
+      "path": "harden/partitions/partition-p0_0.detail.tcl",
+      "bytes": 296,
+      "sha256": "38677fff72b4aa3d63f87ef33c475900a4e1f6cd143b53e0a19584cffc9f1284"
+    },
+    {
+      "path": "harden/partitions/partition-p1_0.place.tcl",
+      "bytes": 14909,
+      "sha256": "f3b25d16c32b956b168f5ac8aed9dd5ee7de0b2b5cbb6d9f46ca8e69ff8b02f9"
+    },
+    {
+      "path": "harden/partitions/partition-p1_0.route.tcl",
+      "bytes": 307,
+      "sha256": "c3f6405e396318a3e4243e838d5b35f9b80e6bd3defe6a1c4f44d07e77e07327"
+    },
+    {
+      "path": "harden/partitions/partition-p1_0.detail.tcl",
+      "bytes": 296,
+      "sha256": "e44ff5372b35f5d0fa2eeb1bbad3d9ab114485bbab3d09ce9e3b668fb61ea7eb"
+    },
+    {
+      "path": "harden/partitions/stitch.tcl",
+      "bytes": 6289,
+      "sha256": "61b86c982c6e2c4a97c3351b3ec7be08f735dd1d6c6e616404baed05ced1c3b9"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6072,
+      "sha256": "3c371edc3e35ba4cabf4f6c645c9e568ed3585a2a1f98cf217fcb871b24dafd2"
+    }
+  ]
+}
