@@ -1,0 +1,329 @@
+{
+  "schemaVersion": "photonip.lpu-evidence/v1",
+  "design": "pryzm-lpu",
+  "subjects": ["pryzm-lpu", "cordic-top", "lpu-asic-probe", "pryzm-lpu-asic"],
+  "note": "Every claim carries its artefact, its producing tool and its tier. The `subject` field says WHICH design the number is about: a `measured` number says a tool ran, it does not say for the LPU. `boundary` is never synthesised (rule R-A4); null means the artefact stated none.",
+  "tierVocabulary": ["measured", "modelled", "derived", "absent"],
+  "claims": [
+    {
+      "id": "L-1",
+      "value": "SLICE_LUTX 7544/17600",
+      "tier": "measured",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/runs/pryzm-lpu/fpga/nextpnr.log:62",
+      "tool": "nextpnr-xilinx 15176c33",
+      "evaluatedBy": "measured",
+      "boundary": "the LPU block's FPGA utilisation on xc7z010clg400-1 at a 50 MHz constraint"
+    },
+    {
+      "id": "L-2",
+      "value": "SLICE_FFX 5725/35200",
+      "tier": "measured",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/runs/pryzm-lpu/fpga/nextpnr.log:63",
+      "tool": "nextpnr-xilinx 15176c33",
+      "evaluatedBy": "measured",
+      "boundary": "the LPU block's FPGA utilisation on xc7z010clg400-1"
+    },
+    {
+      "id": "L-3",
+      "value": "DSP48E1 64/80",
+      "tier": "measured",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/runs/pryzm-lpu/fpga/nextpnr.log:66",
+      "tool": "nextpnr-xilinx 15176c33",
+      "evaluatedBy": "measured",
+      "boundary": "80% of the device's DSP48E1 is the binding resource"
+    },
+    {
+      "id": "L-4",
+      "value": "RAMB36E1 8/60",
+      "tier": "measured",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/runs/pryzm-lpu/fpga/nextpnr.log:103",
+      "tool": "nextpnr-xilinx 15176c33",
+      "evaluatedBy": "measured",
+      "boundary": "the LPU block's block-RAM use on xc7z010clg400-1"
+    },
+    {
+      "id": "L-5",
+      "value": "RAMB18E1 0/120",
+      "tier": "measured",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/runs/pryzm-lpu/fpga/nextpnr.log:102",
+      "tool": "nextpnr-xilinx 15176c33",
+      "evaluatedBy": "measured",
+      "boundary": "the LPU block uses no RAMB18E1 primitives"
+    },
+    {
+      "id": "L-6",
+      "value": "fmax u_lpu.clk 108.57 MHz",
+      "tier": "measured",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/runs/pryzm-lpu/fpga/nextpnr.log:1319",
+      "tool": "nextpnr-xilinx 15176c33",
+      "evaluatedBy": "measured",
+      "boundary": "at a 50.00 MHz constraint; not a timing signoff"
+    },
+    {
+      "id": "L-7",
+      "value": "Load SRAM: 100.00%, isc_done 1",
+      "tier": "measured",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/runs/pryzm-lpu/fpga/program.log:13",
+      "tool": "openFPGALoader v1.2.0",
+      "evaluatedBy": "measured",
+      "boundary": "the bitstream was programmed into the FPGA, not into QSPI flash"
+    },
+    {
+      "id": "L-8",
+      "value": "IDCODE 0x3722093",
+      "tier": "measured",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/runs/pryzm-lpu/fpga/idcode.log:7",
+      "tool": "openFPGALoader --detect",
+      "evaluatedBy": "measured",
+      "boundary": "the JTAG chain identity of xc7z010clg400-1"
+    },
+    {
+      "id": "L-9",
+      "value": "ID = 0x505a4c50",
+      "tier": "measured",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/runs/pryzm-lpu/fpga/register-read.log:2",
+      "tool": "JTAG master",
+      "evaluatedBy": "measured",
+      "boundary": "the ID register reads PZLP; the other registers read 0"
+    },
+    {
+      "id": "L-10",
+      "value": "RESULT 0x000000c4 = 196",
+      "tier": "measured",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/runs/pryzm-lpu/fpga/functional.log:32",
+      "tool": "JTAG master",
+      "evaluatedBy": "measured",
+      "boundary": "one 8x8 tile element (0,0); it does NOT agree with the host value"
+    },
+    {
+      "id": "L-11",
+      "value": "expected dot product 140",
+      "tier": "measured",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/runs/pryzm-lpu/fpga/functional.log:35",
+      "tool": "host computation",
+      "evaluatedBy": "measured",
+      "boundary": "the host-computed reference for m=0,n=0; the measured RESULT is 196"
+    },
+    {
+      "id": "L-12",
+      "value": "+14.497414346013672 ns",
+      "tier": "measured",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/docs/design/pryzm-lpu-asic-lanes.md:227",
+      "tool": "OpenROAD 26Q4-3689-gd8cef75187-dirty",
+      "evaluatedBy": "measured",
+      "boundary": "setup WNS at the modelled 20 ns target, not a fmax claim"
+    },
+    {
+      "id": "L-13",
+      "value": "1.371904e-03 W",
+      "tier": "measured",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/docs/design/pryzm-lpu-asic-lanes.md:228",
+      "tool": "OpenROAD 26Q4-3689-gd8cef75187-dirty",
+      "evaluatedBy": "measured",
+      "boundary": "internal 1.156e-03, switching 2.158e-04, leakage 4.006e-07; a pre-GDS estimate"
+    },
+    {
+      "id": "L-14",
+      "value": "CLOCK_PERIOD 20.0 ns (50 MHz)",
+      "tier": "modelled",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/docs/design/pryzm-lpu-asic-lanes.md:232",
+      "tool": "declared config",
+      "evaluatedBy": "analytic",
+      "boundary": "a declared first-run choice, not a measured constraint"
+    },
+    {
+      "id": "L-15",
+      "value": "DIE_AREA 1200 x 800 um",
+      "tier": "modelled",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/docs/design/pryzm-lpu-asic-lanes.md:236",
+      "tool": "declared config",
+      "evaluatedBy": "analytic",
+      "boundary": "a declared floorplan, not a measured die"
+    },
+    {
+      "id": "L-16",
+      "value": "2 x RM_IHPSG13_1P_256x32_c2_bm_bist",
+      "tier": "measured",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/docs/design/pryzm-lpu-asic-lanes.md:223",
+      "tool": "yosys 0.71",
+      "evaluatedBy": "measured",
+      "boundary": "the SRAM macro instances in the IHP synthesis netlist"
+    },
+    {
+      "id": "L-17",
+      "value": "1342 deferred PSM violations",
+      "tier": "measured",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/docs/design/pryzm-lpu-asic-lanes.md:259",
+      "tool": "OpenROAD PSM",
+      "evaluatedBy": "measured",
+      "boundary": "1001 x PSM-0043 shorts and PSM-0069 on both nets; the power grid is NOT closed"
+    },
+    {
+      "id": "L-18",
+      "value": "stop at step 79, RSZ-0060",
+      "tier": "measured",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/docs/design/pryzm-lpu-asic-lanes.md:242",
+      "tool": "OpenROAD ResizerTimingPostCTS",
+      "evaluatedBy": "measured",
+      "boundary": "max buffer count reached; no GDS, no DRC, no LVS"
+    },
+    {
+      "id": "L-19",
+      "value": "SLICE_LUTX 2067/17600",
+      "tier": "measured",
+      "subject": "cordic-top",
+      "artefact": "runs/lpu-fpga-probe/fpga-jtag/build/nextpnr.log:62",
+      "tool": "nextpnr-xilinx 15176c33",
+      "evaluatedBy": "measured",
+      "boundary": "the CORDIC build's utilisation; says nothing about the LPU's resource use"
+    },
+    {
+      "id": "L-20",
+      "value": "DSP48E1 0/80",
+      "tier": "measured",
+      "subject": "cordic-top",
+      "artefact": "runs/lpu-fpga-probe/fpga-jtag/build/nextpnr.log:65",
+      "tool": "nextpnr-xilinx 15176c33",
+      "evaluatedBy": "measured",
+      "boundary": "zero DSP48E1 is the arithmetic signature of a CORDIC, not a systolic array"
+    },
+    {
+      "id": "L-21",
+      "value": "+3.75487 ns",
+      "tier": "measured",
+      "subject": "lpu-asic-probe",
+      "artefact": "runs/lpu-asic-probe/runs/lpu-asic-probe/40-openroad-stamidpnr-3/or_metrics_out.json:12",
+      "tool": "OpenROAD",
+      "evaluatedBy": "measured",
+      "boundary": "the 6-line 8-bit lane probe's setup WNS, not the LPU's"
+    },
+    {
+      "id": "L-22",
+      "value": "+0.344954 ns",
+      "tier": "measured",
+      "subject": "lpu-asic-probe",
+      "artefact": "runs/lpu-asic-probe/runs/lpu-asic-probe/40-openroad-stamidpnr-3/or_metrics_out.json:11",
+      "tool": "OpenROAD",
+      "evaluatedBy": "measured",
+      "boundary": "the lane probe's hold WNS, not the LPU's"
+    },
+    {
+      "id": "L-23",
+      "value": "219 rules, 0 violations",
+      "tier": "measured",
+      "subject": "lpu-asic-probe",
+      "artefact": "runs/lpu-asic-probe/runs/lpu-asic-probe/60-klayout-drc/reports/drc_violations.klayout.json:1",
+      "tool": "KLayout",
+      "evaluatedBy": "measured",
+      "boundary": "the lane probe's KLayout DRC, not the LPU's"
+    },
+    {
+      "id": "L-24",
+      "value": "0 violating nets, 0 violating pins",
+      "tier": "measured",
+      "subject": "lpu-asic-probe",
+      "artefact": "runs/lpu-asic-probe/runs/lpu-asic-probe/37-openroad-checkantennas/or_metrics_out.json:2",
+      "tool": "OpenROAD checkantennas",
+      "evaluatedBy": "measured",
+      "boundary": "the lane probe's antenna check, not the LPU's"
+    },
+    {
+      "id": "L-25",
+      "value": "Circuits match uniquely.",
+      "tier": "measured",
+      "subject": "lpu-asic-probe",
+      "artefact": "runs/lpu-asic-probe/runs/lpu-asic-probe/65-netgen-lvs/reports/lvs.netgen.rpt:1",
+      "tool": "netgen",
+      "evaluatedBy": "measured",
+      "boundary": "netgen schematic-vs-layout; distinct from the XOR check below"
+    },
+    {
+      "id": "L-26",
+      "value": "1 XOR differences found. - deferred",
+      "tier": "measured",
+      "subject": "lpu-asic-probe",
+      "artefact": "runs/lpu-asic-probe/runs/lpu-asic-probe/error.log:1",
+      "tool": "OpenLane",
+      "evaluatedBy": "measured",
+      "boundary": "the Magic-vs-KLayout streamout comparison; NOT clean, must not be merged with L-25"
+    },
+    {
+      "id": "L-27",
+      "value": "JSON parse error at line 20 column 327",
+      "tier": "measured",
+      "subject": "pryzm-lpu-asic",
+      "artefact": "runs/pryzm-lpu-asic/ol-ihp.log:1",
+      "tool": "OpenLane",
+      "evaluatedBy": "measured",
+      "boundary": "the LPU's own ASIC attempt aborted at config parse and never synthesised"
+    },
+    {
+      "id": "L-28",
+      "value": "404 quantised tile files",
+      "tier": "measured",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/runs/pryzm-lpu/quant/determinism.json:1",
+      "tool": "photonip-lpu-quantizer 1.0.0",
+      "evaluatedBy": "measured",
+      "boundary": "392 L0 tiles and 8 L1 tiles, plus 4 top-level payload files"
+    },
+    {
+      "id": "L-29",
+      "value": "identical: true, 0 differing files",
+      "tier": "measured",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/runs/pryzm-lpu/quant/determinism.json:1",
+      "tool": "photonip-lpu-quantizer 1.0.0",
+      "evaluatedBy": "measured",
+      "boundary": "two consecutive runs produce byte-identical outputs"
+    },
+    {
+      "id": "L-30",
+      "value": "L0 MAE 0.000825",
+      "tier": "measured",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/runs/pryzm-lpu/quant/payload/quantisation-report.json:1",
+      "tool": "photonip-lpu-quantizer 1.0.0",
+      "evaluatedBy": "measured",
+      "boundary": "the quantisation error of the trained MNIST MLP, not a hardware measurement"
+    },
+    {
+      "id": "L-31",
+      "value": "L1 MAE 0.001956",
+      "tier": "derived",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/runs/pryzm-lpu/quant/payload/quantisation-report.json:1",
+      "tool": "photonip-lpu-quantizer 1.0.0",
+      "evaluatedBy": "analytic",
+      "boundary": "derived from the quantised model's error metrics; the artefact marks it derived"
+    },
+    {
+      "id": "L-32",
+      "value": "0 of 10 release gates closed",
+      "tier": "absent",
+      "subject": "pryzm-lpu",
+      "artefact": "packages/photonip/docs/design/pryzm-lpu-microarchitecture-spec.md:973",
+      "tool": "none - no gate evaluated",
+      "evaluatedBy": "analytic",
+      "boundary": "no gate is closed; the design-verdict machinery has no LPU input to evaluate"
+    }
+  ]
+}

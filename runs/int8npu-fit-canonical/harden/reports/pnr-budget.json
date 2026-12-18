@@ -1,0 +1,53 @@
+{
+  "availableCores": 24,
+  "availableMemoryMb": 38438,
+  "boundary": {
+    "availableCores": 24,
+    "availableMemoryMb": 38438,
+    "basis": "calibrated",
+    "cellCount": 94,
+    "dieAreaMm2": 0.8309999000000001,
+    "estimatedMemoryMb": 2593,
+    "estimatedPeakStageSeconds": 1169,
+    "estimatedSeconds": 1772,
+    "fits": true,
+    "netCount": 118,
+    "scaling": "area \u00d70.6 (quadratic in the routing term), cells \u00d70.0, nets \u00d70.0, from a 1.44 mm\u00b2 / 50163-cell calibration"
+  },
+  "boundaryCrossings": 47,
+  "boundaryMemoryMb": 256,
+  "boundarySeconds": 62,
+  "cellCountBasis": "estimated from the die area at the deck's cell density",
+  "concurrency": 6,
+  "concurrencyDecision": "concurrency 6 of 6 partition(s): memory allows 10 (38438 MB / 3618 MB per partition), cores allow 24 (24 cores / 1 thread(s) per partition); peak memory 21964 MB",
+  "fits": true,
+  "gridColumns": 2,
+  "gridRows": 3,
+  "partitionHeightMm": 0.983333,
+  "partitionWidthMm": 1.34,
+  "partitions": 6,
+  "peakMemoryMb": 21964,
+  "perPartition": {
+    "availableCores": 24,
+    "availableMemoryMb": 38438,
+    "basis": "calibrated",
+    "cellCount": 25788,
+    "dieAreaMm2": 1.31766622,
+    "estimatedMemoryMb": 3618,
+    "estimatedPeakStageSeconds": 2939,
+    "estimatedSeconds": 4511,
+    "fits": true,
+    "netCount": 32234,
+    "scaling": "area \u00d70.9 (quadratic in the routing term), cells \u00d70.5, nets \u00d70.5, from a 1.44 mm\u00b2 / 50163-cell calibration"
+  },
+  "reason": null,
+  "recordedAvailableMemoryMb": 38557,
+  "threadsPerPartition": 1,
+  "totalSeconds": 27128,
+  "wholeDie": {
+    "estimatedMemoryMb": 56951,
+    "estimatedSeconds": 215139,
+    "fits": false,
+    "reason": "the flow is predicted to need about 56951 MB and the machine has 38438 MB; a 11.1 mm2 die with 154725 cells is over this machine's budget"
+  }
+}

@@ -1,0 +1,70 @@
+# PRYZM LPU — FPGA-backend synthesis (verification run V3).
+#
+# The criterion this run proves (the IR §5.1 and §5.3):
+#   * `check -assert` passes;
+#   * the inferred array is the ONLY memory in the design — exactly one
+#     memory cell, which the BRAM inference then maps to `RAMB36E1`;
+#   * the `stat` cell list shows ONLY `RAMB18E1`/`RAMB36E1` and no
+#     `RM_IHPSG13_1P_*` INSTANCE — the "select cleanly by parameter" half.
+#
+# WHY THE MEMORY ASSERTION IS NOT `t:$mem`
+#
+# The IR §5.3 names `select -assert-none t:$mem` as the check for "no
+# behavioural memory LEFT".  MEASURED: after `synth`, that assertion is
+# VACUOUS — `memory_map` has already converted every memory into
+# `$memrd`/`$memwr_v2` and then into BRAMs or flip-flops, so a `t:$mem`
+# selection matches ZERO objects on EVERY design, including one that holds
+# an unpacked array.  The negative control proves it: the same assertion
+# PASSES on a module with a live `logic [7:0] mem [0:15]`.
+#
+# So the memory is checked where it can be seen, in TWO places:
+#
+#   1. Right after `proc` — where the memory cells still exist — the
+#      design must hold EXACTLY ONE MEMORY (two cells: a read port and a
+#      write port).  Not zero: the FPGA backend is the one that carries the
+#      array.  Not many: one array, one memory.
+#      `select -assert-count 2` is the yosys form that counts.
+#   2. After `synth_xilinx` — no `t:$mem` survives (the inference consumed
+#      it) and no macro INSTANCE exists (this is the FPGA backend).
+#
+# The reference configuration (DEPTH=8192, DATA_W=32) maps to 8 RAMB36E1 —
+# 8 of the device's 60 blocks, 13% of its BRAM (the IR §4.3).  The MAC's
+# 8x8 tile maps to 64 DSP48E1, one per INT8 multiply (the IR §4.2).
+#
+# The run is executed on the HOST, where yosys 0.71+220 lives:
+#   ssh -F /dev/null -i ~/.ssh/jaisiu_host_ed25519 -o IdentitiesOnly=yes \
+#       piotro@host.docker.internal \
+#       'export PATH=/home/piotro/jtag-work/oss/oss-cad-suite/bin:$PATH; \
+#        yosys -p "script pryzm_lpu_xc7.ys"'
+
+read_verilog -sv -lib pryzm_lpu_ihp_sram_shadow.v
+read_verilog -sv pryzm_lpu_mac.sv
+read_verilog -sv pryzm_lpu_sram.sv
+read_verilog -sv pryzm_lpu_block.sv
+
+hierarchy -check -top pryzm_lpu_block -chparam BACKEND 1
+check -assert
+
+# ── the discriminating memory assertion ──
+# At this point the array is still a memory cell.  There must be exactly
+# ONE MEMORY — the FPGA backend's array — and it must be the whole of the
+# design's memory.
+#
+# The count is 2 CELLS, not 1: yosys represents one memory with a READ
+# port (`$memrd`) and a WRITE port (`$memwr_v2`), so a single `logic
+# [31:0] mem [0:8191]` selects two cells.  (MEASURED — the assertion with
+# the count at 1 fails with "selection contains 2 elements instead of the
+# asserted 1".)  The invariant this asserts is "exactly one memory, and
+# nothing else": the count is what makes a second, leaked array fail.
+proc
+opt_clean
+select -assert-count 2 t:$mem t:$mem_v2 t:$memrd t:$memwr_v2
+# And no macro instance: this is the FPGA backend.
+select -assert-none t:RM_IHPSG13_1P_8192x32_c4
+
+synth_xilinx -family xc7 -top pryzm_lpu_block
+opt -full
+select -assert-none t:$mem
+select -assert-none t:RM_IHPSG13_1P_8192x32_c4
+check -assert
+stat

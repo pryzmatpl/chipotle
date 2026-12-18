@@ -1,0 +1,89 @@
+{
+  "DESIGN_NAME": "pryzm_lpu_top_ihp",
+  "PDK": "ihp-sg13g2",
+  "STD_CELL_LIBRARY": "sg13g2_stdcell",
+  "VERILOG_FILES": [
+    "dir::rtl/ihp_sram_256x32_blackbox.sv",
+    "dir::rtl/pryzm_lpu_mac_asic.sv",
+    "dir::rtl/pryzm_lpu_top_ihp.sv"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20.0,
+  "FP_SIZING": "absolute",
+  "DIE_AREA": "0 0 1200 800",
+  "CORE_AREA": "60 60 1140 740",
+  "PL_TARGET_DENSITY": 0.45,
+  "SYNTH_STRATEGY": "AREA 0",
+  "MACROS": {
+    "RM_IHPSG13_1P_256x32_c2_bm_bist": {
+      "gds": [
+        "pdk_dir::libs.ref/sg13g2_sram/gds/RM_IHPSG13_1P_256x32_c2_bm_bist.gds"
+      ],
+      "lef": [
+        "pdk_dir::libs.ref/sg13g2_sram/lef/RM_IHPSG13_1P_256x32_c2_bm_bist.lef"
+      ],
+      "lib": {
+        "nom_*": [
+          "pdk_dir::libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_256x32_c2_bm_bist_typ_1p20V_25C.lib"
+        ],
+        "min_*": [
+          "pdk_dir::libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_256x32_c2_bm_bist_fast_1p32V_m55C.lib"
+        ],
+        "max_*": [
+          "pdk_dir::libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_256x32_c2_bm_bist_slow_1p08V_125C.lib"
+        ]
+      },
+      "instances": {
+        "u_weight_store": {
+          "location": [
+            100.0,
+            100.0
+          ],
+          "orientation": "N"
+        },
+        "u_act_store": {
+          "location": [
+            100.0,
+            300.0
+          ],
+          "orientation": "N"
+        }
+      }
+    }
+  },
+  "PDN_MACRO_CONNECTIONS": [
+    "u_weight_store VPWR VGND VDD! VSS!",
+    "u_act_store VPWR VGND VDD! VSS!"
+  ],
+  "PDN_CFG": "dir::pdn_cfg_ihp.tcl",
+  "EXTRA_LEFS": [
+    "pdk_dir::libs.ref/sg13g2_sram/lef/RM_IHPSG13_1P_256x32_c2_bm_bist.lef"
+  ],
+  "EXTRA_GDS": [
+    "pdk_dir::libs.ref/sg13g2_sram/gds/RM_IHPSG13_1P_256x32_c2_bm_bist.gds"
+  ],
+  "EXTRA_LIBS": [
+    "pdk_dir::libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_256x32_c2_bm_bist_typ_1p20V_25C.lib",
+    "pdk_dir::libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_256x32_c2_bm_bist_fast_1p32V_m55C.lib",
+    "pdk_dir::libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_256x32_c2_bm_bist_slow_1p08V_125C.lib"
+  ],
+  "RUN_HEURISTIC": false,
+  "FP_PDN_ENABLE_RAILS": 1,
+  "FP_PDN_MULTILAYER": 1,
+  "FP_PDN_VERTICAL_LAYER": "Metal5",
+  "FP_PDN_HORIZONTAL_LAYER": "TopMetal1",
+  "FP_PDN_VWIDTH": 2.2,
+  "FP_PDN_VSPACING": 4.0,
+  "FP_PDN_VPITCH": 30,
+  "FP_PDN_VOFFSET": 13.6,
+  "FP_PDN_HWIDTH": 2.2,
+  "FP_PDN_HSPACING": 4.0,
+  "FP_PDN_HPITCH": 30,
+  "FP_PDN_HOFFSET": 13.6,
+  "FP_PDN_CORE_RING": 1,
+  "_note_die": "DIE_AREA 1200 x 800 um. The two SRAM macros are 416.64 x 118.78 um each (MEASURED: libs.ref/sg13g2_sram/lef/RM_IHPSG13_1P_256x32_c2_bm_bist.lef, 'SIZE 416.64 BY 118.78'). Stacked vertically they need 416.64 x 237.56 um, which leaves 783 x 562 um of core area for the 32-lane MAC datapath and its registers. The die area is a MODELLLED floorplan, not a measured one: it is sized from the measured macro dimensions plus the area the yosys-only sweep measured for the MAC array.",
+  "_note_verilog_model": "The SRAM macro is declared THREE times over, on purpose, and each copy has a different job. (1) `rtl/ihp_sram_256x32_blackbox.sv` is a hand-written BLACK-BOX shadow in `VERILOG_FILES` only: the flow's FIRST step is verilator's lint, which needs the macro MODULE to be visible, and the PDK's own verilog model cannot serve because its `specify` block uses the seven-argument $setuphold(...) form that yosys 0.71 rejects ('syntax error, unexpected \\',\\''). The shadow declares the ports and nothing else, so no behavioural memory can leak into the build. (2) The flow reads the macro's ports from the LIBERTY view in MACROS.lib/EXTRA_LIBS and yosys GENERATES its own blackbox stub (runs/<tag>/tmp/<hash>.bb.v), so the shadow is deliberately NOT in `EXTRA_VERILOG_MODELS` \u2014 MEASURED: listing it there made verilator's MODDUP check fire ('Duplicate declaration of module') because the macro was declared twice. (3) The macro's TIMING comes from the three LIBERTY corners (typ/fast/slow), which is what synthesis and STA use.",
+  "_note_clock": "CLOCK_PERIOD 20.0 ns (50 MHz) is a MODELLED first-run choice, not a measured constraint. The specification's ASIC target is not clock-bound yet (pryzm-lpu-microarchitecture-spec.md section 8.2, 'LPU's area, fmax, power: absent'). The MEASURED consequence is reported as the setup/hold slack at this period.",
+  "_note_image": "Image: photonip/openlane2:ihp-v3.0.0.dev23-klayout, entry point `librelane` (LibreLane v3.1.0.dev8). It is the repository's own signoff image: it carries KLayout 0.30.12+ with a working Ruby interpreter plus yosys, openroad, magic and netgen on the same PATH, which the IHP DRC/LVS decks need.",
+  "_note_pdn_layers": "MEASURED (this unit): with FP_PDN_VERTICAL_LAYER/FP_PDN_HORIZONTAL_LAYER = Metal2/Metal3 the macro grid produced NO shapes and pdngen failed with [PDN-0233]: the IHP SRAM macro supply bands are on Metal4 and its OBS block covers Metal1/Metal2/Metal3 over its whole bbox, so the macro grid via path landed inside the obstruction. The core grid is therefore on Metal5/TopMetal1 (above the macro bands) and the macro own bands are served by a Metal4 grid whose stripes are aligned to the macro INTERLEAVED power/ground lattice: two stripes, one per net, each with an explicit net. MEASURED on the full flow: the macro grid generates and pdngen completes (no PDN-0232/0233). The run STILL reports 1001 x PSM-0043 shorts because the macro bands are NOT uniformly pitched (21.18/10.30/5.15 um gaps at macro-x 172-241 um); that residual is DESIGNER-closable by placing the stripes at the measured band x-positions."
+}

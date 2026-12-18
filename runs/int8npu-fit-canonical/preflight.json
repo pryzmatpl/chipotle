@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "photonip.preflight/v1",
+  "ok": true,
+  "generatedAt": "2026-12-17T22:33:36.769Z",
+  "request": {
+    "prompt": "a RISC-V inference SoC compatible with the Granit LMX profile",
+    "workKind": "device",
+    "target": null,
+    "profileId": "photonip.int8npu-fit.lp",
+    "profileResolution": {
+      "kind": "explicit",
+      "profileId": "photonip.int8npu-fit.lp"
+    },
+    "workKindResolution": {
+      "kind": "resolved",
+      "workKind": "device",
+      "target": null,
+      "matchedOn": [
+        "\\b(?:soc|risc-?v|die|tape[-\\s]?out)\\b",
+        "\\bgranit\\b|\\bxr64\\b|\\baud16\\b|\\bpic64\\b"
+      ]
+    }
+  },
+  "provider": {
+    "adapterId": "ihp-sg13g2",
+    "displayName": "IHP SG13G2 (130 nm SiGe:C BiCMOS, open PDK)",
+    "deckId": "ihp-sg13g2",
+    "missingCapabilities": [],
+    "substitution": null,
+    "pdkAbsent": false
+  },
+  "checks": [
+    {
+      "id": "P1.workkind",
+      "title": "the request names one kind of work",
+      "state": "pass",
+      "detail": "a full device (die, RTL, place-and-route, audit)",
+      "evidence": [
+        "work kind: device",
+        "matched on: \\b(?:soc|risc-?v|die|tape[-\\s]?out)\\b",
+        "matched on: \\bgranit\\b|\\bxr64\\b|\\baud16\\b|\\bpic64\\b"
+      ]
+    },
+    {
+      "id": "P1.profile",
+      "title": "the request names one device profile",
+      "state": "pass",
+      "detail": "profile `photonip.int8npu-fit.lp` was named explicitly and exists in the registry",
+      "evidence": [
+        "device profile: photonip.int8npu-fit.lp"
+      ]
+    },
+    {
+      "id": "P2.provider",
+      "title": "the run binds to a registered provider",
+      "state": "pass",
+      "detail": "`ihp-sg13g2` is registered and declares every capability the flow needs",
+      "evidence": [
+        "adapter: ihp-sg13g2",
+        "deck: ihp-sg13g2"
+      ]
+    },
+    {
+      "id": "P3.toolchain",
+      "title": "this host carries the flow's tools",
+      "state": "warn",
+      "detail": "missing from PATH: openroad, yosys, klayout — nothing that needs them can run",
+      "remedy": "install them, or run the flow in the container image (scripts/ensure-openlane.sh) — a missing tool is `blocked`, not a design failure",
+      "evidence": [
+        "docker: found",
+        "openroad: missing",
+        "yosys: missing",
+        "klayout: missing"
+      ]
+    },
+    {
+      "id": "P3.pdk",
+      "title": "the provider's PDK tree is present",
+      "state": "pass",
+      "detail": "`ihp-sg13g2` PDK tree found at /workspace/IHP-Open-PDK/ihp-sg13g2",
+      "evidence": [
+        "PDK root: /workspace/IHP-Open-PDK/ihp-sg13g2"
+      ]
+    },
+    {
+      "id": "P4.ceiling",
+      "title": "the honest readiness ceiling is stated",
+      "state": "pass",
+      "detail": "this run can reach at most `audited`; tape-out readiness needs E.package + G-R1-SIGNOFF",
+      "evidence": [
+        "gate A: closable — hierarchy freeze is produced by the hardening flow",
+        "gate B: closable — density is measured in-process and judged against the provider's own rule",
+        "gate C: closable — antenna and via checks ride in the deck log",
+        "gate D: closable — the foundry decks can run",
+        "gate E: not closable — package closure requires G-R1-SIGNOFF: an upstream SignoffRecord and an accountable human. This tool cannot produce one.",
+        "gate F: closable — the board's own checks re-derive from the run directory's board document and its reports"
+      ]
+    }
+  ],
+  "gatePlan": [
+    {
+      "gate": "A",
+      "closable": true,
+      "reason": "hierarchy freeze is produced by the hardening flow"
+    },
+    {
+      "gate": "B",
+      "closable": true,
+      "reason": "density is measured in-process and judged against the provider's own rule"
+    },
+    {
+      "gate": "C",
+      "closable": true,
+      "reason": "antenna and via checks ride in the deck log"
+    },
+    {
+      "gate": "D",
+      "closable": true,
+      "reason": "the foundry decks can run"
+    },
+    {
+      "gate": "E",
+      "closable": false,
+      "reason": "package closure requires G-R1-SIGNOFF: an upstream SignoffRecord and an accountable human. This tool cannot produce one."
+    },
+    {
+      "gate": "F",
+      "closable": true,
+      "reason": "the board's own checks re-derive from the run directory's board document and its reports"
+    }
+  ],
+  "readiness": {
+    "verdict": "audited",
+    "blockingReason": "gate E cannot close without a signed human release; no run this tool produces is tape-out ready",
+    "humanGates": [
+      "E.package",
+      "G-R1-SIGNOFF"
+    ]
+  },
+  "nextCommand": "photonip device --out <dir> --profile photonip.int8npu-fit.lp",
+  "assumptions": [],
+  "digest": "sha256:a42d629b93aa7ec5efb8db3df95405a433bb7d6363365fa5e82e83ea43020378"
+}

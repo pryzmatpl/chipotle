@@ -1,0 +1,57 @@
+=== iverilog ===
+Icarus Verilog version 14.0 (devel) (s20260301-1468-g72ed42f74-dirty)
+
+
+=== 1/2 the core testbench ===
+vvp exit: 0
+=== tb_chipotle_core: LANES=4 DEPTH=8 ===
+  ok: loaded real-model vectors from build/vec/
+  ok: ID = 0x43485054
+  ok: CFG = 0x000c0804 (lanes=4 depth=8 wave=12 cycles)
+  ok: weight checksum = 0x0000000a
+    [wave] counter 0 -> 1 after 12 waits
+  ok: lane 0 = 607
+  ok: lane 1 = 3415
+  ok: lane 2 = 1242
+  ok: lane 3 = -5492
+  --- wave 2 of 8 ---
+    [wave] counter 1 -> 2 after 12 waits
+  --- wave 3 of 8 ---
+    [wave] counter 2 -> 3 after 12 waits
+  --- wave 4 of 8 ---
+    [wave] counter 3 -> 4 after 12 waits
+  --- wave 5 of 8 ---
+    [wave] counter 4 -> 5 after 12 waits
+  --- wave 6 of 8 ---
+    [wave] counter 5 -> 6 after 12 waits
+  --- wave 7 of 8 ---
+    [wave] counter 6 -> 7 after 12 waits
+  --- wave 8 of 8 ---
+    [wave] counter 7 -> 8 after 12 waits
+  ok: lane 0 after 8 waves = -7990
+  ok: lane 1 after 8 waves = -7319
+  ok: lane 2 after 8 waves = 4660
+  ok: lane 3 after 8 waves = 1868
+  ok: ZERO_ACC cleared the accumulators
+=== 12 checks, 0 errors ===
+TB PASS
+tb/tb_chipotle_core.v:311: $finish called at 3297 (1s)
+
+=== 2/2 the scan-path testbench ===
+vvp exit: 0
+=== tb_chipotle_scan ===
+  ok: reg0 = 0xa5a50000
+  ok: reg1 = 0x12345678
+  ok: the write reached the core (addr 0x1, data 0xdeadbeef)
+=== 3 checks, 0 errors ===
+TB PASS
+tb/tb_chipotle_scan.v:253: $finish called at 44195 (1s)
+
+=== logs ===
+total 16
+drwxr-xr-x 2 piotro piotro  4096 Dec 16 14:39 .
+drwxr-xr-x 4 piotro piotro  4096 Dec 16 14:40 ..
+-rw-r--r-- 1 piotro piotro     0 Dec 16 14:40 tb_core.compile.log
+-rw-r--r-- 1 piotro piotro  1034 Dec 16 14:40 tb_core.run.log
+-rw-r--r-- 1 piotro piotro     0 Dec 16 14:40 tb_scan.compile.log
+-rw-r--r-- 1 piotro plugdev  225 Dec 16 14:40 tb_scan.run.log

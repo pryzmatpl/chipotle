@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4.470 3.600" width="1400" height="1128" role="img" aria-label="PhotonIP INT8 NPU — 32x32 INT8 systolic accelerator die, sized to fit one router blueprint">
+<style>
+    .paper { fill: #faf9f7; }
+    .die { fill: #f1ede6; stroke: #14120f; stroke-width: 0.008; }
+    .core { fill: none; stroke: #6b6560; stroke-width: 0.004; stroke-dasharray: 0.02 0.012; }
+    .block { stroke: #14120f; stroke-width: 0.004; }
+    .block-label { font-family: ui-monospace, monospace; fill: #fffcf8; text-anchor: middle; dominant-baseline: middle; paint-order: stroke; stroke: #14120f; stroke-width: 0.006; }
+    .pad { fill: #d4b24a; stroke: #14120f; stroke-width: 0.003; }
+    .wire { fill: none; stroke-width: 0.005; opacity: 0.82; pointer-events: none; }
+    .grid { stroke: #d4b24a; stroke-width: 0.003; opacity: 0.45; }
+    .title { font-family: Georgia, serif; fill: #14120f; }
+    .subtitle { font-family: ui-monospace, monospace; fill: #6b6560; }
+    .legend { font-family: ui-monospace, monospace; fill: #14120f; }
+    .legend-small { font-family: ui-monospace, monospace; fill: #6b6560; }
+    .scale { stroke: #14120f; stroke-width: 0.006; }
+    .scale-label { font-family: ui-monospace, monospace; fill: #6b6560; }
+  </style>
+<rect class="paper" x="0" y="0" width="4.470000000000001" height="3.6000000000000005"/>
+<text class="title" font-size="0.085" x="0.06" y="0.135">PhotonIP INT8 NPU — 32x32 INT8 systolic accelerator die, sized to fit one router</text>
+<text class="subtitle" font-size="0.034" x="0.06" y="0.21">photonip.granit.npu-fit · RV64IM + Zicsr · 600 MHz · 3.2 × 3.2 mm · 15 blocks · 61 wires</text>
+<g transform="translate(0 0.34)">
+<rect class="die" x="0" y="0" width="3.2000000000000006" height="3.2000000000000006" rx="0.02"/>
+<rect class="core" x="0.26400000000000007" y="0.2639999999999998" width="2.6720000000000006" height="2.6720000000000006"/>
+<line class="grid" x1="0.26400000000000007" y1="2.786" x2="2.936000000000001" y2="2.786"/>
+<line class="grid" x1="0.26400000000000007" y1="2.486" x2="2.936000000000001" y2="2.486"/>
+<line class="grid" x1="0.26400000000000007" y1="2.186" x2="2.936000000000001" y2="2.186"/>
+<line class="grid" x1="0.26400000000000007" y1="1.886" x2="2.936000000000001" y2="1.886"/>
+<line class="grid" x1="0.26400000000000007" y1="1.586" x2="2.936000000000001" y2="1.586"/>
+<line class="grid" x1="0.26400000000000007" y1="1.286" x2="2.936000000000001" y2="1.286"/>
+<line class="grid" x1="0.26400000000000007" y1="0.986" x2="2.936000000000001" y2="0.986"/>
+<line class="grid" x1="0.26400000000000007" y1="0.686" x2="2.936000000000001" y2="0.686"/>
+<line class="grid" x1="0.26400000000000007" y1="0.386" x2="2.936000000000001" y2="0.386"/>
+<line class="grid" x1="0.414" y1="2.9360000000000004" x2="0.414" y2="0.2639999999999998"/>
+<line class="grid" x1="0.714" y1="2.9360000000000004" x2="0.714" y2="0.2639999999999998"/>
+<line class="grid" x1="1.014" y1="2.9360000000000004" x2="1.014" y2="0.2639999999999998"/>
+<line class="grid" x1="1.314" y1="2.9360000000000004" x2="1.314" y2="0.2639999999999998"/>
+<line class="grid" x1="1.614" y1="2.9360000000000004" x2="1.614" y2="0.2639999999999998"/>
+<line class="grid" x1="1.914" y1="2.9360000000000004" x2="1.914" y2="0.2639999999999998"/>
+<line class="grid" x1="2.214" y1="2.9360000000000004" x2="2.214" y2="0.2639999999999998"/>
+<line class="grid" x1="2.514" y1="2.9360000000000004" x2="2.514" y2="0.2639999999999998"/>
+<line class="grid" x1="2.814" y1="2.9360000000000004" x2="2.814" y2="0.2639999999999998"/>
+<g class="block" data-block="cpu"><rect class="block" x="1.883" y="1.946" width="0.990" height="0.990" fill="#3d5a80" fill-opacity="0.78"><title>RV64 application core complex (1 hart) — RV64IM + Zicsr application core with a 64-bit AXI4-Lite master, an MMU-less flat address space and a RISC-V Debug 0.13 abstract-command port. Machine mode only.</title></rect>
+<text class="block-label" x="2.378" y="2.441" font-size="0.055">cpu</text>
+</g>
+<g class="block" data-block="interconnect"><rect class="block" x="1.078" y="1.311" width="0.439" height="0.365" fill="#6b6560" fill-opacity="0.78"><title>AXI4-Lite interconnect — Crossbar connecting the core, the NPU, the security engine and the peripheral controllers onto one 64-bit AXI4-Lite fabric.</title></rect>
+<text class="block-label" x="1.298" y="1.494" font-size="0.031">interconnect</text>
+</g>
+<g class="block" data-block="sram"><rect class="block" x="0.264" y="1.273" width="0.347" height="0.404" fill="#2f5d3a" fill-opacity="0.78"><title>System SRAM 32 KiB — Single-port SRAM macro array for weights, activations, stacks and the runtime. The area is the area the SG13G2 macros occupy, read from their LEFs.</title></rect>
+<text class="block-label" x="0.438" y="1.475" font-size="0.025">sram</text>
+</g>
+<g class="block" data-block="rom"><rect class="block" x="2.481" y="1.360" width="0.443" height="0.316" fill="#2f5d3a" fill-opacity="0.78"><title>Boot ROM 32 KiB — Boot ROM holding the reset vector and the first-stage bootloader.</title></rect>
+<text class="block-label" x="2.702" y="1.519" font-size="0.032">rom</text>
+</g>
+<g class="block" data-block="npu"><rect class="block" x="0.264" y="0.929" width="0.285" height="0.285" fill="#3d5a80" fill-opacity="0.78"><title>INT8 systolic NPU 32×32 — Dense INT8 GEMM array with 1024 MACs and a 32 KiB local tile buffer.</title></rect>
+<text class="block-label" x="0.406" y="1.071" font-size="0.022">npu</text>
+</g>
+<g class="block" data-block="npu_sram"><rect class="block" x="0.671" y="1.273" width="0.347" height="0.404" fill="#2f5d3a" fill-opacity="0.78"><title>NPU tile buffer 32 KiB — The NPU's local weight and activation tile buffer.</title></rect>
+<text class="block-label" x="0.845" y="1.475" font-size="0.025">npu_sram</text>
+</g>
+<g class="block" data-block="ddr"><rect class="block" x="0.264" y="1.737" width="1.559" height="1.199" fill="#a8451c" fill-opacity="0.78"><title>DDR4/LPDDR4 controller (1 bus) — DDR-class memory controller with a DFI interface and a PHY. The controller is an architectural placeholder: the flow has no analogue PHY, so the claim is the controller's interface, not a signalling one.</title></rect>
+<text class="block-label" x="1.043" y="2.336" font-size="0.055">ddr</text>
+</g>
+<g class="block" data-block="gpio"><rect class="block" x="2.279" y="1.107" width="0.138" height="0.106" fill="#a8451c" fill-opacity="0.78"><title>GPIO bank (15 pins) — General-purpose I/O bank with configurable direction and pull states.</title></rect>
+</g>
+<g class="block" data-block="uart"><rect class="block" x="0.609" y="0.957" width="0.333" height="0.256" fill="#a8451c" fill-opacity="0.78"><title>UART (1 instance) — Asynchronous serial controller with a 16-byte FIFO and a baud-rate generator.</title></rect>
+<text class="block-label" x="0.775" y="1.085" font-size="0.024">uart</text>
+</g>
+<g class="block" data-block="spi"><rect class="block" x="1.002" y="0.978" width="0.306" height="0.235" fill="#a8451c" fill-opacity="0.78"><title>SPI controller (1 instance) — Serial peripheral interface controller with up to four chip selects.</title></rect>
+<text class="block-label" x="1.155" y="1.095" font-size="0.022">spi</text>
+</g>
+<g class="block" data-block="watchdog"><rect class="block" x="1.672" y="1.017" width="0.255" height="0.196" fill="#6b6560" fill-opacity="0.78"><title>Watchdog timer — Windowed watchdog that resets the system when it is not serviced.</title></rect>
+</g>
+<g class="block" data-block="plic"><rect class="block" x="1.577" y="1.349" width="0.426" height="0.328" fill="#6b6560" fill-opacity="0.78"><title>Platform-level interrupt controller (16 sources) — Interrupt controller with one context per hart and a configurable priority. Its size scales with the number of interrupt sources it arbitrates.</title></rect>
+<text class="block-label" x="1.790" y="1.513" font-size="0.030">plic</text>
+</g>
+<g class="block" data-block="timer"><rect class="block" x="1.987" y="1.035" width="0.231" height="0.178" fill="#6b6560" fill-opacity="0.78"><title>Timer and watchdog — General-purpose timer, real-time clock and a watchdog.</title></rect>
+</g>
+<g class="block" data-block="clock"><rect class="block" x="1.368" y="0.991" width="0.245" height="0.222" fill="#6b6560" fill-opacity="0.78"><title>Clock and reset controller — Oscillator, PLL and reset synchroniser for every declared clock domain.</title></rect>
+</g>
+<g class="block" data-block="debug"><rect class="block" x="2.063" y="1.352" width="0.357" height="0.325" fill="#6b6560" fill-opacity="0.78"><title>RISC-V Debug port — Debug transport module with an abstract-command register set.</title></rect>
+<text class="block-label" x="2.242" y="1.514" font-size="0.026">debug</text>
+</g>
+<polyline class="wire" stroke="#3d5a80" points="2.378,2.441 1.850,2.441 1.850,1.494 1.298,1.494"><title>cpu master path onto the fabric (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="1.298,1.494 1.850,1.494 1.850,2.441 2.378,2.441"><title>AXI4-Lite from the fabric to cpu (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="0.438,1.475 0.880,1.475 0.880,1.494 1.298,1.494"><title>sram master path onto the fabric (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="1.298,1.494 0.880,1.494 0.880,1.475 0.438,1.475"><title>AXI4-Lite from the fabric to sram (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="2.702,1.519 2.012,1.519 2.012,1.494 1.298,1.494"><title>rom master path onto the fabric (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="1.298,1.494 2.012,1.494 2.012,1.519 2.702,1.519"><title>AXI4-Lite from the fabric to rom (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="0.406,1.071 0.864,1.071 0.864,1.494 1.298,1.494"><title>npu master path onto the fabric (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="1.298,1.494 0.864,1.494 0.864,1.071 0.406,1.071"><title>AXI4-Lite from the fabric to npu (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="0.845,1.475 1.083,1.475 1.083,1.494 1.298,1.494"><title>npu_sram master path onto the fabric (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="1.298,1.494 1.083,1.494 1.083,1.475 0.845,1.475"><title>AXI4-Lite from the fabric to npu_sram (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="1.043,2.336 1.183,2.336 1.183,1.494 1.298,1.494"><title>ddr master path onto the fabric (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="1.298,1.494 1.183,1.494 1.183,2.336 1.043,2.336"><title>AXI4-Lite from the fabric to ddr (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="2.348,1.160 1.835,1.160 1.835,1.494 1.298,1.494"><title>gpio master path onto the fabric (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="1.298,1.494 1.835,1.494 1.835,1.160 2.348,1.160"><title>AXI4-Lite from the fabric to gpio (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="0.775,1.085 1.048,1.085 1.048,1.494 1.298,1.494"><title>uart master path onto the fabric (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="1.298,1.494 1.048,1.494 1.048,1.085 0.775,1.085"><title>AXI4-Lite from the fabric to uart (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="1.155,1.095 1.238,1.095 1.238,1.494 1.298,1.494"><title>spi master path onto the fabric (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="1.298,1.494 1.238,1.494 1.238,1.095 1.155,1.095"><title>AXI4-Lite from the fabric to spi (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="1.800,1.115 1.561,1.115 1.561,1.494 1.298,1.494"><title>watchdog master path onto the fabric (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="1.298,1.494 1.561,1.494 1.561,1.115 1.800,1.115"><title>AXI4-Lite from the fabric to watchdog (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="1.790,1.513 1.556,1.513 1.556,1.494 1.298,1.494"><title>plic master path onto the fabric (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="1.298,1.494 1.556,1.494 1.556,1.513 1.790,1.513"><title>AXI4-Lite from the fabric to plic (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="2.103,1.124 1.712,1.124 1.712,1.494 1.298,1.494"><title>timer master path onto the fabric (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="1.298,1.494 1.712,1.494 1.712,1.124 2.103,1.124"><title>AXI4-Lite from the fabric to timer (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="1.490,1.102 1.406,1.102 1.406,1.494 1.298,1.494"><title>clock master path onto the fabric (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="1.298,1.494 1.406,1.494 1.406,1.102 1.490,1.102"><title>AXI4-Lite from the fabric to clock (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="2.242,1.514 1.782,1.514 1.782,1.494 1.298,1.494"><title>debug master path onto the fabric (metal5)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="1.298,1.494 1.782,1.494 1.782,1.514 2.242,1.514"><title>AXI4-Lite from the fabric to debug (metal5)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="1.490,1.102 1.922,1.102 1.922,2.441 2.378,2.441"><title>Clock to cpu (metal3)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="1.490,1.102 1.922,1.102 1.922,2.441 2.378,2.441"><title>Reset to cpu (metal3)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="1.490,1.102 1.382,1.102 1.382,1.494 1.298,1.494"><title>Clock to interconnect (metal3)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="1.490,1.102 1.382,1.102 1.382,1.494 1.298,1.494"><title>Reset to interconnect (metal3)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="1.490,1.102 0.952,1.102 0.952,1.475 0.438,1.475"><title>Clock to sram (metal3)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="1.490,1.102 0.952,1.102 0.952,1.475 0.438,1.475"><title>Reset to sram (metal3)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="1.490,1.102 2.084,1.102 2.084,1.519 2.702,1.519"><title>Clock to rom (metal3)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="1.490,1.102 2.084,1.102 2.084,1.519 2.702,1.519"><title>Reset to rom (metal3)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="1.490,1.102 0.936,1.102 0.936,1.071 0.406,1.071"><title>Clock to npu (metal3)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="1.490,1.102 0.936,1.102 0.936,1.071 0.406,1.071"><title>Reset to npu (metal3)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="1.490,1.102 1.155,1.102 1.155,1.475 0.845,1.475"><title>Clock to npu_sram (metal3)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="1.490,1.102 1.155,1.102 1.155,1.475 0.845,1.475"><title>Reset to npu_sram (metal3)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="1.490,1.102 1.255,1.102 1.255,2.336 1.043,2.336"><title>Clock to ddr (metal3)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="1.490,1.102 1.255,1.102 1.255,2.336 1.043,2.336"><title>Reset to ddr (metal3)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="1.490,1.102 1.907,1.102 1.907,1.160 2.348,1.160"><title>Clock to gpio (metal3)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="1.490,1.102 1.907,1.102 1.907,1.160 2.348,1.160"><title>Reset to gpio (metal3)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="1.490,1.102 1.121,1.102 1.121,1.085 0.775,1.085"><title>Clock to uart (metal3)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="1.490,1.102 1.121,1.102 1.121,1.085 0.775,1.085"><title>Reset to uart (metal3)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="1.490,1.102 1.310,1.102 1.310,1.095 1.155,1.095"><title>Clock to spi (metal3)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="1.490,1.102 1.310,1.102 1.310,1.095 1.155,1.095"><title>Reset to spi (metal3)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="1.490,1.102 1.633,1.102 1.633,1.115 1.800,1.115"><title>Clock to watchdog (metal3)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="1.490,1.102 1.633,1.102 1.633,1.115 1.800,1.115"><title>Reset to watchdog (metal3)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="1.490,1.102 1.628,1.102 1.628,1.513 1.790,1.513"><title>Clock to plic (metal3)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="1.490,1.102 1.628,1.102 1.628,1.513 1.790,1.513"><title>Reset to plic (metal3)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="1.490,1.102 1.784,1.102 1.784,1.124 2.103,1.124"><title>Clock to timer (metal3)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="1.490,1.102 1.784,1.102 1.784,1.124 2.103,1.124"><title>Reset to timer (metal3)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="1.490,1.102 1.854,1.102 1.854,1.514 2.242,1.514"><title>Clock to debug (metal3)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="1.490,1.102 1.854,1.102 1.854,1.514 2.242,1.514"><title>Reset to debug (metal3)</title></polyline>
+<polyline class="wire" stroke="#8f6fbf" points="0.406,1.071 0.626,1.071 0.626,1.475 0.845,1.475"><title>NPU tile-buffer port to the tile buffer (metal4)</title></polyline>
+<polyline class="wire" stroke="#a8451c" points="0.775,1.085 1.283,1.085 1.283,1.513 1.790,1.513"><title>uart interrupt (metal4)</title></polyline>
+<polyline class="wire" stroke="#a8451c" points="1.155,1.095 1.472,1.095 1.472,1.513 1.790,1.513"><title>spi interrupt (metal4)</title></polyline>
+<polyline class="wire" stroke="#a8451c" points="1.800,1.115 1.795,1.115 1.795,1.513 1.790,1.513"><title>watchdog interrupt (metal4)</title></polyline>
+<polyline class="wire" stroke="#a8451c" points="2.103,1.124 1.947,1.124 1.947,1.513 1.790,1.513"><title>timer interrupt (metal4)</title></polyline>
+<rect class="pad" x="0.217" y="0.217" width="0.08" height="0.08"><title>gpio (signal, north)</title></rect>
+<rect class="pad" x="0.467" y="0.217" width="0.08" height="0.08"><title>gpio (signal, north)</title></rect>
+<rect class="pad" x="0.717" y="0.217" width="0.08" height="0.08"><title>gpio (signal, north)</title></rect>
+<rect class="pad" x="0.967" y="0.217" width="0.08" height="0.08"><title>gpio (signal, north)</title></rect>
+<rect class="pad" x="1.217" y="0.217" width="0.08" height="0.08"><title>vdd_core (power, north)</title></rect>
+<rect class="pad" x="1.467" y="0.217" width="0.08" height="0.08"><title>gpio (signal, north)</title></rect>
+<rect class="pad" x="1.717" y="0.217" width="0.08" height="0.08"><title>gpio (signal, north)</title></rect>
+<rect class="pad" x="1.967" y="0.217" width="0.08" height="0.08"><title>gpio (signal, north)</title></rect>
+<rect class="pad" x="2.217" y="0.217" width="0.08" height="0.08"><title>gpio (signal, north)</title></rect>
+<rect class="pad" x="2.467" y="0.217" width="0.08" height="0.08"><title>vss_core (ground, north)</title></rect>
+<rect class="pad" x="2.717" y="0.217" width="0.08" height="0.08"><title>gpio (signal, north)</title></rect>
+<rect class="pad" x="2.903" y="2.903" width="0.08" height="0.08"><title>gpio (signal, east)</title></rect>
+<rect class="pad" x="2.903" y="2.653" width="0.08" height="0.08"><title>gpio (signal, east)</title></rect>
+<rect class="pad" x="2.903" y="2.403" width="0.08" height="0.08"><title>gpio (signal, east)</title></rect>
+<rect class="pad" x="2.903" y="2.153" width="0.08" height="0.08"><title>vss_core (ground, east)</title></rect>
+<rect class="pad" x="2.903" y="1.903" width="0.08" height="0.08"><title>gpio (signal, east)</title></rect>
+<rect class="pad" x="2.903" y="1.653" width="0.08" height="0.08"><title>gpio (signal, east)</title></rect>
+<rect class="pad" x="2.903" y="1.403" width="0.08" height="0.08"><title>gpio (signal, east)</title></rect>
+<rect class="pad" x="2.903" y="1.153" width="0.08" height="0.08"><title>ddr_dq0 (signal, east)</title></rect>
+<rect class="pad" x="2.903" y="0.903" width="0.08" height="0.08"><title>vdd_core (power, east)</title></rect>
+<rect class="pad" x="2.903" y="0.653" width="0.08" height="0.08"><title>ddr_dq0 (signal, east)</title></rect>
+<rect class="pad" x="2.903" y="0.403" width="0.08" height="0.08"><title>ddr_dq0 (signal, east)</title></rect>
+<rect class="pad" x="0.217" y="2.903" width="0.08" height="0.08"><title>ddr_dq0 (signal, south)</title></rect>
+<rect class="pad" x="0.467" y="2.903" width="0.08" height="0.08"><title>ddr_dq0 (signal, south)</title></rect>
+<rect class="pad" x="0.717" y="2.903" width="0.08" height="0.08"><title>vdd_core (power, south)</title></rect>
+<rect class="pad" x="0.967" y="2.903" width="0.08" height="0.08"><title>ddr_dq0 (signal, south)</title></rect>
+<rect class="pad" x="1.217" y="2.903" width="0.08" height="0.08"><title>ddr_dq0 (signal, south)</title></rect>
+<rect class="pad" x="1.467" y="2.903" width="0.08" height="0.08"><title>ddr_dq0 (signal, south)</title></rect>
+<rect class="pad" x="1.717" y="2.903" width="0.08" height="0.08"><title>ddr_dq0 (signal, south)</title></rect>
+<rect class="pad" x="1.967" y="2.903" width="0.08" height="0.08"><title>vss_core (ground, south)</title></rect>
+<rect class="pad" x="2.217" y="2.903" width="0.08" height="0.08"><title>ddr_dq0 (signal, south)</title></rect>
+<rect class="pad" x="2.467" y="2.903" width="0.08" height="0.08"><title>ddr_dq0 (signal, south)</title></rect>
+<rect class="pad" x="2.717" y="2.903" width="0.08" height="0.08"><title>ddr_dq0 (signal, south)</title></rect>
+<rect class="pad" x="0.217" y="2.903" width="0.08" height="0.08"><title>ddr_dq0 (signal, west)</title></rect>
+<rect class="pad" x="0.217" y="2.653" width="0.08" height="0.08"><title>vss_core (ground, west)</title></rect>
+<rect class="pad" x="0.217" y="2.403" width="0.08" height="0.08"><title>ddr_dq0 (signal, west)</title></rect>
+<rect class="pad" x="0.217" y="2.153" width="0.08" height="0.08"><title>ddr_dq0 (signal, west)</title></rect>
+<rect class="pad" x="0.217" y="1.903" width="0.08" height="0.08"><title>ddr_dq0 (signal, west)</title></rect>
+<rect class="pad" x="0.217" y="1.653" width="0.08" height="0.08"><title>ddr_dq0 (signal, west)</title></rect>
+<rect class="pad" x="0.217" y="1.403" width="0.08" height="0.08"><title>vdd_core (power, west)</title></rect>
+<rect class="pad" x="0.217" y="1.153" width="0.08" height="0.08"><title>ddr_dq0 (signal, west)</title></rect>
+<rect class="pad" x="0.217" y="0.903" width="0.08" height="0.08"><title>ddr_dq0 (signal, west)</title></rect>
+<rect class="pad" x="0.217" y="0.653" width="0.08" height="0.08"><title>ddr_dq0 (signal, west)</title></rect>
+<rect class="pad" x="0.217" y="0.403" width="0.08" height="0.08"><title>ddr_dq0 (signal, west)</title></rect>
+<rect class="pad" x="0.217" y="0.337" width="0.08" height="0.08"><title>vss_core (ground, north)</title></rect>
+<rect class="pad" x="0.467" y="0.337" width="0.08" height="0.08"><title>ddr_dq0 (signal, north)</title></rect>
+<rect class="pad" x="0.717" y="0.337" width="0.08" height="0.08"><title>ddr_dq0 (signal, north)</title></rect>
+<rect class="pad" x="0.967" y="0.337" width="0.08" height="0.08"><title>ddr_dq0 (signal, north)</title></rect>
+<rect class="pad" x="1.217" y="0.337" width="0.08" height="0.08"><title>ddr_dq0 (signal, north)</title></rect>
+<rect class="pad" x="1.467" y="0.337" width="0.08" height="0.08"><title>vdd_core (power, north)</title></rect>
+<rect class="pad" x="1.717" y="0.337" width="0.08" height="0.08"><title>ddr_dq0 (signal, north)</title></rect>
+<rect class="pad" x="1.967" y="0.337" width="0.08" height="0.08"><title>ddr_dq0 (signal, north)</title></rect>
+<rect class="pad" x="2.217" y="0.337" width="0.08" height="0.08"><title>ddr_dq0 (signal, north)</title></rect>
+<rect class="pad" x="2.467" y="0.337" width="0.08" height="0.08"><title>ddr_dq0 (signal, north)</title></rect>
+<rect class="pad" x="2.717" y="0.337" width="0.08" height="0.08"><title>vss_core (ground, north)</title></rect>
+<rect class="pad" x="2.783" y="2.903" width="0.08" height="0.08"><title>ddr_dq0 (signal, east)</title></rect>
+<rect class="pad" x="2.783" y="2.653" width="0.08" height="0.08"><title>ddr_dq0 (signal, east)</title></rect>
+<rect class="pad" x="2.783" y="2.403" width="0.08" height="0.08"><title>ddr_dq0 (signal, east)</title></rect>
+<rect class="pad" x="2.783" y="2.153" width="0.08" height="0.08"><title>ddr_clk0 (clock, east)</title></rect>
+<rect class="pad" x="2.783" y="1.903" width="0.08" height="0.08"><title>vss_core (ground, east)</title></rect>
+<rect class="pad" x="2.783" y="1.653" width="0.08" height="0.08"><title>ddr_cke0 (signal, east)</title></rect>
+<rect class="pad" x="2.783" y="1.403" width="0.08" height="0.08"><title>ddr_cs0 (signal, east)</title></rect>
+<rect class="pad" x="2.783" y="1.153" width="0.08" height="0.08"><title>irq (signal, east)</title></rect>
+<rect class="pad" x="2.783" y="0.903" width="0.08" height="0.08"><title>irq (signal, east)</title></rect>
+<rect class="pad" x="2.783" y="0.653" width="0.08" height="0.08"><title>vdd_core (power, east)</title></rect>
+<rect class="pad" x="2.783" y="0.403" width="0.08" height="0.08"><title>irq (signal, east)</title></rect>
+<rect class="pad" x="0.217" y="2.783" width="0.08" height="0.08"><title>irq (signal, south)</title></rect>
+<rect class="pad" x="0.467" y="2.783" width="0.08" height="0.08"><title>irq (signal, south)</title></rect>
+<rect class="pad" x="0.717" y="2.783" width="0.08" height="0.08"><title>irq (signal, south)</title></rect>
+<rect class="pad" x="0.967" y="2.783" width="0.08" height="0.08"><title>vdd_core (power, south)</title></rect>
+<rect class="pad" x="1.217" y="2.783" width="0.08" height="0.08"><title>irq (signal, south)</title></rect>
+<rect class="pad" x="1.467" y="2.783" width="0.08" height="0.08"><title>irq (signal, south)</title></rect>
+<rect class="pad" x="1.717" y="2.783" width="0.08" height="0.08"><title>irq (signal, south)</title></rect>
+<rect class="pad" x="1.967" y="2.783" width="0.08" height="0.08"><title>irq (signal, south)</title></rect>
+<rect class="pad" x="2.217" y="2.783" width="0.08" height="0.08"><title>vss_core (ground, south)</title></rect>
+<rect class="pad" x="2.467" y="2.783" width="0.08" height="0.08"><title>irq (signal, south)</title></rect>
+<rect class="pad" x="2.717" y="2.783" width="0.08" height="0.08"><title>irq (signal, south)</title></rect>
+<rect class="pad" x="0.337" y="2.903" width="0.08" height="0.08"><title>irq (signal, west)</title></rect>
+<rect class="pad" x="0.337" y="2.653" width="0.08" height="0.08"><title>irq (signal, west)</title></rect>
+<rect class="pad" x="0.337" y="2.403" width="0.08" height="0.08"><title>vss_core (ground, west)</title></rect>
+<rect class="pad" x="0.337" y="2.153" width="0.08" height="0.08"><title>irq (signal, west)</title></rect>
+<rect class="pad" x="0.337" y="1.903" width="0.08" height="0.08"><title>irq (signal, west)</title></rect>
+<rect class="pad" x="0.337" y="1.653" width="0.08" height="0.08"><title>uart (signal, west)</title></rect>
+<rect class="pad" x="0.337" y="1.403" width="0.08" height="0.08"><title>spi (signal, west)</title></rect>
+<rect class="pad" x="0.337" y="1.153" width="0.08" height="0.08"><title>vdd_core (power, west)</title></rect>
+<rect class="pad" x="0.337" y="0.903" width="0.08" height="0.08"><title>debug (signal, west)</title></rect>
+<rect class="pad" x="0.337" y="0.653" width="0.08" height="0.08"><title>clk (clock, west)</title></rect>
+<rect class="pad" x="0.337" y="0.403" width="0.08" height="0.08"><title>reset_n (reset, west)</title></rect>
+</g>
+<text class="legend" font-size="0.028" x="3.3200000000000007" y="0.36000000000000004">DOMAINS</text>
+<rect x="3.3200000000000007" y="0.392" width="0.04" height="0.04" fill="#3d5a80"/>
+<text class="legend-small" font-size="0.022" x="3.380" y="0.410">compute</text>
+<rect x="3.3200000000000007" y="0.437" width="0.04" height="0.04" fill="#2f5d3a"/>
+<text class="legend-small" font-size="0.022" x="3.380" y="0.455">memory</text>
+<rect x="3.3200000000000007" y="0.482" width="0.04" height="0.04" fill="#8f3d5a"/>
+<text class="legend-small" font-size="0.022" x="3.380" y="0.500">security</text>
+<rect x="3.3200000000000007" y="0.527" width="0.04" height="0.04" fill="#a8451c"/>
+<text class="legend-small" font-size="0.022" x="3.380" y="0.545">io</text>
+<rect x="3.3200000000000007" y="0.572" width="0.04" height="0.04" fill="#6b6560"/>
+<text class="legend-small" font-size="0.022" x="3.380" y="0.590">infra</text>
+<text class="legend" font-size="0.028" x="3.3200000000000007" y="0.6550000000000001">WIRES</text>
+<line x1="3.3200000000000007" y1="0.7050000000000002" x2="3.370" y2="0.7050000000000002" stroke="#3d5a80" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="3.380" y="0.705">axi4-lite</text>
+<line x1="3.3200000000000007" y1="0.7450000000000002" x2="3.370" y2="0.7450000000000002" stroke="#a8451c" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="3.380" y="0.745">irq</text>
+<line x1="3.3200000000000007" y1="0.7850000000000003" x2="3.370" y2="0.7850000000000003" stroke="#2f5d3a" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="3.380" y="0.785">clock</text>
+<line x1="3.3200000000000007" y1="0.8250000000000003" x2="3.370" y2="0.8250000000000003" stroke="#6b6560" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="3.380" y="0.825">reset</text>
+<line x1="3.3200000000000007" y1="0.8650000000000003" x2="3.370" y2="0.8650000000000003" stroke="#8f6fbf" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="3.380" y="0.865">native</text>
+<line x1="3.3200000000000007" y1="0.9050000000000004" x2="3.370" y2="0.9050000000000004" stroke="#d4844a" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="3.380" y="0.905">serial</text>
+<line x1="3.3200000000000007" y1="0.9450000000000004" x2="3.370" y2="0.9450000000000004" stroke="#d4844a" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="3.380" y="0.945">gpio</text>
+<line x1="3.3200000000000007" y1="0.9850000000000004" x2="3.370" y2="0.9850000000000004" stroke="#6b6560" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="3.380" y="0.985">jtag</text>
+<line x1="3.3200000000000007" y1="1.0250000000000004" x2="3.370" y2="1.0250000000000004" stroke="#8f3d5a" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="3.380" y="1.025">analog</text>
+<line x1="3.3200000000000007" y1="1.0650000000000004" x2="3.370" y2="1.0650000000000004" stroke="#3d5a80" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="3.380" y="1.065">apb</text>
+<line x1="3.3200000000000007" y1="1.1050000000000004" x2="3.370" y2="1.1050000000000004" stroke="#d4b24a" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="3.380" y="1.105">power</text>
+<text class="legend" font-size="0.028" x="3.3200000000000007" y="1.1650000000000005">READINESS</text>
+<text class="legend-small" font-size="0.022" x="3.3200000000000007" y="1.210">· 5 memory-mapped regions</text>
+<text class="legend-small" font-size="0.022" x="3.3200000000000007" y="1.245">· 88 pads</text>
+<text class="legend-small" font-size="0.022" x="3.3200000000000007" y="1.280">· 41.1% core utilisation</text>
+<text class="legend-small" font-size="0.022" x="3.3200000000000007" y="1.315">· 1228.8 GOPS peak</text>
+<text class="legend-small" font-size="0.022" x="3.3200000000000007" y="1.350">· 168.9 mW est.</text>
+<text class="legend-small" font-size="0.022" x="3.3200000000000007" y="1.385">· floorplan, not P&amp;R</text>
+<line class="scale" x1="0.06" y1="3.5100000000000007" x2="1.06" y2="3.5100000000000007"/>
+<line class="scale" x1="0.06" y1="3.500000000000001" x2="0.06" y2="3.5200000000000005"/>
+<line class="scale" x1="1.06" y1="3.500000000000001" x2="1.06" y2="3.5200000000000005"/>
+<text class="scale-label" font-size="0.022" x="0.06" y="3.4900000000000007">1 mm</text>
+<text class="scale-label" font-size="0.022" x="3.3200000000000007" y="3.5100000000000007">Generated by PhotonIP · not a tape-out sign-off</text>
+</svg>

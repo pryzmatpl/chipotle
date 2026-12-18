@@ -1,0 +1,59 @@
+# PRYZM LPU — generic-gate synthesis (verification run V1).
+#
+# The criterion this run proves (the IR §5.1):
+#   * `check -assert` passes, BEFORE the synthesis and AFTER it;
+#   * the log contains ZERO `Warning:` lines;
+#   * the whole block is covered, including the SRAM wrapper instantiated
+#     with BACKEND=1 — otherwise the generic build would not cover the
+#     memory path at all.
+#
+# The SRAM's BACKEND is a parameter of `pryzm_lpu_block`, and
+# `hierarchy -chparam BACKEND 1` selects the inferred array, which is what
+# the generic gate flow can build.
+#
+# The run is executed on the HOST, where yosys 0.71+220 lives:
+#   ssh -F /dev/null -i ~/.ssh/jaisiu_host_ed25519 -o IdentitiesOnly=yes \
+#       piotro@host.docker.internal \
+#       'export PATH=/home/piotro/jtag-work/oss/oss-cad-suite/bin:$PATH; \
+#        yosys -p "script pryzm_lpu_generic.ys"'
+
+# The shadow is read as a LIBRARY (black box) even though this build uses the
+# inferred backend.  Without it, yosys's derive mode errors on the untaken
+# ASIC branch of the wrapper's generate: it checks that every module named in
+# the source is "part of the design" BEFORE it prunes the branch, so
+# `hierarchy -chparam BACKEND 1` fails with
+#   ERROR: Module `\RM_IHPSG13_1P_8192x32_c4' referenced in module
+#          `\pryzm_lpu_sram' in cell `\g_asic.u_mem' is not part of the design.
+# The shadow is a black box and is NOT instantiated in this build, so it
+# contributes no cells: the stat below shows only the inferred array.
+
+read_verilog -sv -lib pryzm_lpu_ihp_sram_shadow.v
+read_verilog -sv pryzm_lpu_mac.sv
+read_verilog -sv pryzm_lpu_sram.sv
+read_verilog -sv pryzm_lpu_block.sv
+
+hierarchy -check -top pryzm_lpu_block -chparam BACKEND 1
+check -assert
+
+# The discriminating memory assertion — the same one the FPGA build makes.
+# This build uses the INFERRED backend (BACKEND=1), so the design must hold
+# exactly one memory: two cells, a read port and a write port.
+#
+# It has teeth: the same assertion FAILS on a design that holds a memory it
+# should not (see host-verify-synth.sh's negative control).  The assertion
+# named by the IR §5.1 recipe, `select -assert-none t:$mem`, is NOT used
+# here: after `synth` it matches zero objects on every design, including
+# ones that do hold a memory, so it cannot fail.  See the header of
+# pryzm_lpu_xc7.ys for the measurement.
+proc
+opt_clean
+select -assert-count 2 t:$mem t:$mem_v2 t:$memrd t:$memwr_v2
+
+synth -top pryzm_lpu_block -flatten
+opt -full
+techmap
+opt -fast
+abc -g AND,OR,XOR,MUX,NAND,NOR,XNOR,ANDNOT,ORNOT
+opt_clean
+check -assert
+stat

@@ -1,0 +1,34 @@
+{
+  "DESIGN_NAME": "photonip_granit_npu_fit",
+  "PDK": "ihp-sg13g2",
+  "STD_CELL_LIBRARY": "sg13g2_stdcell",
+  "VERILOG_FILES": [
+    "dir::rtl/photonip_granit_npu_fit_constants.svh",
+    "dir::rtl/photonip_granit_npu_fit_pkg.sv",
+    "dir::rtl/photonip_granit_npu_fit_axi_if.sv",
+    "dir::rtl/photonip_granit_npu_fit_axi_memory.sv",
+    "dir::rtl/photonip_granit_npu_fit_axi_regfile.sv",
+    "dir::rtl/photonip_granit_npu_fit_npu_flat.sv",
+    "dir::rtl/photonip_granit_npu_fit_npu.sv",
+    "dir::rtl/picorv32.v",
+    "dir::rtl/rv32imc_core.sv",
+    "dir::rtl/photonip_granit_npu_fit_rv32imc_wrapper.sv",
+    "dir::rtl/photonip_granit_npu_fit_crossbar.sv",
+    "dir::rtl/photonip_granit_npu_fit.sv"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 1.667,
+  "FP_SIZING": "absolute",
+  "DIE_AREA": "0 0 3200.0 3200.0",
+  "CORE_AREA": "264.0 264.0 2936.0 2936.0",
+  "PL_TARGET_DENSITY": 0.55,
+  "SYNTH_STRATEGY": "AREA 0",
+  "RUN_HEURISTIC": false,
+  "RUN_MAGIC_STREAMOUT": false,
+  "RUN_KLAYOUT_STREAMOUT": true,
+  "EXTRA_LEFS": [
+    "pdk_dir::libs.ref/sg13g2_io/lef/sg13g2_io.lef"
+  ],
+  "RUN_MAGIC_WRITE_LEF": false,
+  "_note": "Generated reference flow configuration. The RV32IMC core is supplied (PicoRV32 plus the socket shim); the SRAM macros are still to be bound to foundry cells."
+}

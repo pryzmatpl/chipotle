@@ -1,0 +1,16 @@
+{
+  "verdict": "blocked",
+  "blockers": [
+    "unconnected ports: interconnect.s_pio, interconnect.s_clint, interconnect.m_pio, interconnect.m_clint"
+  ],
+  "warnings": [
+    "GDS is a floorplan with block footprints, pads, power grid and bus spines; it is not placed-and-routed.",
+    "Bench is a functional RV64IM + Zicsr + NPU model, not RTL or gate-level simulation.",
+    "RTL has not been linted, synthesized or timed in this environment; the core is an external IP choice.",
+    "The full-die hardening flow is generated under harden/ but is not executed by the device command.",
+    "GPU floorplan sweep skipped: run-rocm.sh: no /dev/kfd — neither this process nor the Docker daemon can pass an AMD compute device",
+    "The device is ISA/integration compatible with the Granit class; it is not pin, package or mask compatible.",
+    "Block areas and powers are architectural estimates, not characterised numbers.",
+    "Density rules are not evaluated on this floorplan; run them on a filled layout."
+  ]
+}

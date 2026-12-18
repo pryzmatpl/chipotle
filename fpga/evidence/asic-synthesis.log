@@ -1,0 +1,35 @@
+# PRYZM LPU -- ASIC synthesis (IHP SG13G2, 130 nm)
+
+tool:  Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41)
+image: ghcr.io/tinytapeout/openlane2:ihp-v3.0.0.dev23
+pdk:   IHP-Open-PDK ihp-sg13g2 (mounted, not redistributed)
+
+## the design was synthesized to the foundry's own standard cells
+
+   Number of wires:                563
+   Number of cells:               1996
+   Number of wires:                341
+   Number of cells:               3213
+   Number of wires:                140
+   Number of cells:                788
+
+## the per-block netlists the flow produced (the hierarchy survived the flatten)
+1137 /home/piotro/.jaisiu/workspace/chipotle/asic/runs/device/harden/netlist/blocks/top.mapped.v
+1402017 /home/piotro/.jaisiu/workspace/chipotle/asic/runs/device/harden/netlist/blocks/u_cpu.mapped.v
+102850 /home/piotro/.jaisiu/workspace/chipotle/asic/runs/device/harden/netlist/blocks/u_ddr.mapped.v
+141374794 /home/piotro/.jaisiu/workspace/chipotle/asic/runs/device/harden/netlist/blocks/u_npu.mapped.v
+297712 /home/piotro/.jaisiu/workspace/chipotle/asic/runs/device/harden/netlist/blocks/u_npu_sram.mapped.v
+79508 /home/piotro/.jaisiu/workspace/chipotle/asic/runs/device/harden/netlist/blocks/u_npu_tile_sram.mapped.v
+2502 /home/piotro/.jaisiu/workspace/chipotle/asic/runs/device/harden/netlist/blocks/u_rom.mapped.v
+109007 /home/piotro/.jaisiu/workspace/chipotle/asic/runs/device/harden/netlist/blocks/u_sram.mapped.v
+191483 /home/piotro/.jaisiu/workspace/chipotle/asic/runs/device/harden/netlist/blocks/u_xbar.mapped.v
+
+## the flow's own refusal of the place-and-route stage
+# photonip hardening run — synth — 2026-12-16T12:53:56.821Z
+# pdk=/workspace/IHP-Open-PDK threads=8 container=(run.sh default)
+P&R budget for a 76.99 mm2 die with 1072826 cells:
+  estimated wall time   2798.6 h (the most expensive stage, 2787.3 h)
+  estimated peak memory 2039108 MB of 112650 MB
+  basis                 extrapolated - area x53.5 (quadratic in the routing term), cells x21.4, from a 1.44 mm2 / 50163-cell calibration
+  cell count            estimated from the die area at the deck's cell density
+  VERDICT               REFUSED - the flow is predicted to need about 2039108 MB and the machine has 112650 MB; a 77.0 mm2 die with 1072826 cells is over this machine's budget

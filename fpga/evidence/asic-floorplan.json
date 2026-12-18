@@ -1,0 +1,162 @@
+{
+  "note": "The ASIC floorplan.  A floorplan with block footprints, pads, power grid and bus spines -- NOT placed-and-routed.  The place-and-route was refused by the flow's own budget gate; see asic-synthesis.log.",
+  "source": "the PhotonIP device command, profile photonip.int8npu-class.lp",
+  "process": "IHP SG13G2 (130 nm)",
+  "die": {
+    "widthMm": 5.15,
+    "heightMm": 14.95
+  },
+  "deviceId": null,
+  "blocks": [
+    {
+      "id": "cpu",
+      "name": null,
+      "kind": null,
+      "areaMm2": 0.666,
+      "x": null,
+      "y": null,
+      "widthMm": null,
+      "heightMm": null
+    },
+    {
+      "id": "interconnect",
+      "name": null,
+      "kind": null,
+      "areaMm2": 0.109,
+      "x": null,
+      "y": null,
+      "widthMm": null,
+      "heightMm": null
+    },
+    {
+      "id": "sram",
+      "name": null,
+      "kind": null,
+      "areaMm2": 0.5222,
+      "x": null,
+      "y": null,
+      "widthMm": null,
+      "heightMm": null
+    },
+    {
+      "id": "rom",
+      "name": null,
+      "kind": null,
+      "areaMm2": 0.1402,
+      "x": null,
+      "y": null,
+      "widthMm": null,
+      "heightMm": null
+    },
+    {
+      "id": "npu",
+      "name": null,
+      "kind": null,
+      "areaMm2": 0.323,
+      "x": null,
+      "y": null,
+      "widthMm": null,
+      "heightMm": null
+    },
+    {
+      "id": "npu_sram",
+      "name": null,
+      "kind": null,
+      "areaMm2": 0.9398,
+      "x": null,
+      "y": null,
+      "widthMm": null,
+      "heightMm": null
+    },
+    {
+      "id": "ddr",
+      "name": null,
+      "kind": null,
+      "areaMm2": 1.271,
+      "x": null,
+      "y": null,
+      "widthMm": null,
+      "heightMm": null
+    },
+    {
+      "id": "gpio",
+      "name": null,
+      "kind": null,
+      "areaMm2": 0.011,
+      "x": null,
+      "y": null,
+      "widthMm": null,
+      "heightMm": null
+    },
+    {
+      "id": "uart",
+      "name": null,
+      "kind": null,
+      "areaMm2": 0.058,
+      "x": null,
+      "y": null,
+      "widthMm": null,
+      "heightMm": null
+    },
+    {
+      "id": "spi",
+      "name": null,
+      "kind": null,
+      "areaMm2": 0.049,
+      "x": null,
+      "y": null,
+      "widthMm": null,
+      "heightMm": null
+    },
+    {
+      "id": "watchdog",
+      "name": null,
+      "kind": null,
+      "areaMm2": 0.034,
+      "x": null,
+      "y": null,
+      "widthMm": null,
+      "heightMm": null
+    },
+    {
+      "id": "plic",
+      "name": null,
+      "kind": null,
+      "areaMm2": 0.095,
+      "x": null,
+      "y": null,
+      "widthMm": null,
+      "heightMm": null
+    },
+    {
+      "id": "timer",
+      "name": null,
+      "kind": null,
+      "areaMm2": 0.028,
+      "x": null,
+      "y": null,
+      "widthMm": null,
+      "heightMm": null
+    },
+    {
+      "id": "clock",
+      "name": null,
+      "kind": null,
+      "areaMm2": 0.037,
+      "x": null,
+      "y": null,
+      "widthMm": null,
+      "heightMm": null
+    },
+    {
+      "id": "debug",
+      "name": null,
+      "kind": null,
+      "areaMm2": 0.079,
+      "x": null,
+      "y": null,
+      "widthMm": null,
+      "heightMm": null
+    }
+  ]
+}

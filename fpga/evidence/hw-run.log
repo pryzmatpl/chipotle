@@ -1,0 +1,52 @@
+=== loading chipotle.bit over JTAG (SRAM) ===
+Board default cable overridden with digilent_hs2
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz   
+Open file /work/chipotle/build/chipotle.bit DONE
+Parse file Unknown key Generator
+DONE
+load program
+Load SRAM: [=================                                 ] 34.00%
+Load SRAM: [===================================               ] 70.00%
+Load SRAM: [==================================================] 100.00%
+
+Done
+Shift IR 35
+ir: 1 isc_done 1 isc_ena 0 init 1 done 1
+
+=== the chain after loading ===
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz   
+index 0:
+	idcode   0x4ba00477
+	type     ARM cortex A9
+	irlength 4
+index 1:
+	idcode 0x3722093
+	manufacturer xilinx
+	family zynq
+	model  xc7z010
+	irlength 6
+
+=== the core's identity registers ===
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz   
+0x43485054
+(expect 0x43485054 = CHPT)
+=== the real TinyStories-1M vectors on the silicon ===
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz   
+[ok] ID = 0x43485054 (expect 0x43485054 'CHPT')
+[ok] the board reports lanes=4 depth=8
+[ok] 8 tiles of 8x4
+
+=== the first tile, on silicon ===
+  lane 0: got 607  expect 607  ok
+  lane 1: got 3415  expect 3415  ok
+  lane 2: got 1242  expect 1242  ok
+  lane 3: got 4294961804  expect 4294961804  ok
+
+=== the full 64-term dot product, on silicon ===
+  lane 0: got 4294959306  expect 4294959306  ok
+  lane 1: got 4294959977  expect 4294959977  ok
+  lane 2: got 4660  expect 4660  ok
+  lane 3: got 1868  expect 1868  ok
+
+=== 0 errors ===
+HW PASS

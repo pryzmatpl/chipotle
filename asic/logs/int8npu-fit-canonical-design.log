@@ -1,0 +1,38 @@
+===== STEP 1: photonip device --out runs/int8npu-fit-canonical --profile photonip.int8npu-fit.lp =====
+
+PhotonIP device — PhotonIP INT8 NPU — 32x32 INT8 systolic accelerator die, sized to fit one router
+  profile     photonip.int8npu-fit.lp
+  ISA         RV64IM + Zicsr / lp64
+  clock       600 MHz
+  NPU         32×32 INT8
+  die         3.2 × 3.2 mm
+  blocks      15 · wires 61 · pads 88
+  bench       PASS (4 vectors, 1969 cycles)
+  DRC         pass (0 finding(s))
+  GDS         round-trip verified · 328 elements
+  gpu         skipped — run-rocm.sh: no /dev/kfd — neither this process nor the Docker daemon can pass an AMD compute device
+  verdict     BLOCKED
+              blocked: unconnected ports: interconnect.s_pio, interconnect.s_clint, interconnect.m_pio, interconnect.m_clint
+  out         /home/node/.jaisiu/workspace/jaisiu/packages/photonip/runs/int8npu-fit-canonical
+
+  Compatibility boundary:
+    - not claimed: Pin, package or mask compatibility with any Granit product
+    - not claimed: Cycle-accurate compatibility with the Granit core microarchitecture
+    - not claimed: A specific Granit memory map or register map
+
+  tapeout     BLOCKED (7 pass / 2 fail / 17 inconclusive)
+              blocker: L-WIRING — unconnected ports: interconnect.s_pio, interconnect.s_clint, interconnect.m_pio, interconnect.m_clint
+              blocker: G-R1-SIGNOFF — no upstream SignoffRecord or accountable human owner; release IR entry precondition (RS-3) is unmet
+  report      /home/node/.jaisiu/workspace/jaisiu/packages/photonip/runs/int8npu-fit-canonical/tapeout-readiness.md
+
+  Manufacturing package:
+    REFUSED    manufacture.density_failed
+              the "density" stage failed, so the manufacturing package was not published: 6 density finding(s) outside the deck's window
+              - density.out_of_limits on layer 10/0: Metal2 global coverage 4.12 % is outside the deck's 35–60 % window
+              - density.out_of_limits on layer 30/0: Metal3 global coverage 0.02 % is outside the deck's 35–60 % window
+              - density.out_of_limits on layer 50/0: Metal4 global coverage 0.02 % is outside the deck's 35–60 % window
+              - density.out_of_limits on layer 67/0: Metal5 global coverage 0.02 % is outside the deck's 35–60 % window
+              - density.out_of_limits on layer 126/0: TopMetal1 global coverage 1.99 % is outside the deck's 25–70 % window
+              Nothing was published: no foundry-ready GDS and no manifest.
+
+DESIGN_EXIT=2

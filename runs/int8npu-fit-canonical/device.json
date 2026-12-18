@@ -1,0 +1,7987 @@
+{
+  "schemaVersion": "photonip.device-spec/v1",
+  "id": "photonip.granit.npu-fit",
+  "title": "PhotonIP INT8 NPU — 32x32 INT8 systolic accelerator die, sized to fit one router",
+  "profile": {
+    "id": "photonip.int8npu-fit.lp",
+    "vendor": "PhotonIP",
+    "family": "INT8NPU",
+    "variant": "NPU-FIT",
+    "title": "PhotonIP INT8 NPU — 32x32 INT8 systolic accelerator die, sized to fit one router",
+    "summary": "The same INT8 inference accelerator as photonip.int8npu-class.lp, with the array and the memory sized so that place-and-route completes on a single machine with 110 GB of RAM.",
+    "useCase": "The same host-attached INT8 inference as the 64x64 die, on a die whose place-and-route a single machine can finish: 32x32 = 1024 INT8 MACs, a 32 KiB macro-backed tile buffer and a 32 KiB system SRAM.",
+    "isa": "RV64IM + Zicsr",
+    "abi": "lp64",
+    "xlen": 64,
+    "busDataWidth": 64,
+    "addressWidth": 64,
+    "clockMHz": 600,
+    "npuRows": 32,
+    "npuCols": 32,
+    "npuSramKiB": 32,
+    "sramKiB": 32,
+    "romKiB": 32,
+    "pqcAlgorithms": [],
+    "linkKind": "host-attached-axi-dma",
+    "tmr": false,
+    "pdkId": "ihp-sg13g2",
+    "processNodeNm": 130,
+    "coreCount": 1,
+    "privilegedModes": [
+      "M"
+    ],
+    "mmu": "none",
+    "cache": "none",
+    "package": "none",
+    "peripherals": [
+      "ddr",
+      "timer",
+      "watchdog",
+      "debug"
+    ],
+    "ddrBusWidth": 32,
+    "ddrBusCount": 1,
+    "ethernetCount": 0,
+    "uartCount": 1,
+    "spiCount": 1,
+    "i2cCount": 0,
+    "debugCount": 1,
+    "irqCount": 16,
+    "gpioCount": 15
+  },
+  "compatibility": {
+    "profile": "polskikrzem-granit",
+    "isa": "RV64IM + Zicsr",
+    "abi": "lp64",
+    "bus": "AXI4-Lite",
+    "busDataWidth": 64,
+    "addressWidth": 64,
+    "debug": "RISC-V Debug 0.13 abstract-command subset",
+    "pdk": "ihp-sg13g2",
+    "claimed": [
+      "ISA-level interoperability with RV32IMC + Zicsr machine-mode software",
+      "AXI4-Lite master/slave integration at 32-bit data width",
+      "RISC-V Debug 0.13 abstract-command access to the core",
+      "IHP SG13G2 open-PDK fabrication flow",
+      "The three public Granit pillars: AI inference, post-quantum cryptography, resilient link"
+    ],
+    "notClaimed": [
+      "Pin, package or mask compatibility with any Granit product",
+      "Cycle-accurate compatibility with the Granit core microarchitecture",
+      "A specific Granit memory map or register map",
+      "Silicon-proven timing, power or yield",
+      "Norway/Poland fab availability or a production tape-out slot"
+    ],
+    "notes": [
+      "PolskiKrzem publishes the Granit product pillars and variants, not an ISA manual or pinout.",
+      "The RTL in this package is a reference integration around a core-agnostic RV32IMC AXI4-Lite port.",
+      "The functional bench executes the RV32I base; the M extension is implemented in the ISS but the generated program does not depend on it.",
+      "Changing the core to RV64 or a vendor core is a profile change at the wrapper boundary, not a fork of the device pipeline."
+    ]
+  },
+  "binding": {
+    "deckId": "ihp-sg13g2",
+    "deckVersion": "1.0.0",
+    "deckDigest": "sha256:2d08b8259da5148cedc7a8f578c0b30370651e1b0f017ae9a56acbe86dffedc1",
+    "synthetic": false
+  },
+  "strategy": {
+    "id": "photonip.open-silicon/v1",
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "pdkPolicy": "Open PDK first (IHP SG13G2, sky130, GF180). PDK files are downloaded and indexed, never redistributed. Commercial-PDK designs are out of scope for the open release.",
+    "targetPdk": "IHP SG13G2 (open PDK, 130 nm)",
+    "repoLayout": [
+      "rtl/",
+      "tb/",
+      "flow/",
+      "gds/",
+      "reports/",
+      "docs/",
+      "ai_artifacts/"
+    ],
+    "requiredArtifacts": [
+      "Source RTL (SystemVerilog) and constraints",
+      "Self-checking testbenches, reference models and verification scripts",
+      "Flow scripts/configs: OpenLane/OpenROAD, Yosys, Magic, KLayout",
+      "Flat-port full-die hardening flow with deterministic macro/pin placement and a digest-bound run report",
+      "GDSII or equivalent layout, plus extracted netlists when available",
+      "Signoff reports: DRC, LVS, STA, power, lock/functional results",
+      "Behavioural/real-number models for mixed-signal blocks",
+      "AI provenance: prompts, agent traces, human interventions, generators, feedback loops",
+      "Screenshots or layout views of key blocks",
+      "README with story, key results, reproduction commands and licence",
+      "LICENSE, NOTICE and attribution of AI tool/model and human role"
+    ],
+    "releaseLadder": [
+      {
+        "state": "blueprint-complete",
+        "requirement": "Device spec, RTL/reference package, bench, simulation, floorplan, GDS/LEF/DEF and viewer are reproducible from the committed generator."
+      },
+      {
+        "state": "local-verified",
+        "requirement": "Local preconditions pass: wiring, functional bench, local DRC subset, package completeness and manifest digests."
+      },
+      {
+        "state": "tapeout-ready",
+        "requirement": "All applicable G-R1-* gates pass with independent evidence: signoff, STA, power, PDK DRC/LVS, package, yield, manufacturing binding and replay."
+      },
+      {
+        "state": "released",
+        "requirement": "A digest-addressed, immutable release package is published with a human approval and post-release validation plan."
+      }
+    ],
+    "publication": [
+      "Publish one complete, well-documented design before adding breadth.",
+      "Tag releases at verified milestones; keep the generator and AI provenance in the same tree.",
+      "Submit to Tiny Tapeout, Efabless/ChipIgnite, SSCS open-source ecosystem chipathons and OpenFASOC when the design fits the shuttle.",
+      "Write a public process note covering the prompts, agent/human split, failures, limits and evidence.",
+      "Offer a commercial/dual-licence path alongside the Apache-2.0 release."
+    ],
+    "aiProvenance": [
+      "Record the operator prompts verbatim.",
+      "Record the agent/tool sequence and the commit that produced each artefact.",
+      "Record human interventions and approvals as first-class evidence.",
+      "Keep the generator scripts and feedback-loop notes; do not publish only the netlist.",
+      "State that AI-generated content is not a warranty and remains subject to the same gates as human-authored content."
+    ]
+  },
+  "parameters": {
+    "clockMHz": 600,
+    "npuRows": 32,
+    "npuCols": 32,
+    "npuMacs": 1024,
+    "sramKiB": 32,
+    "npuSramKiB": 32,
+    "romKiB": 32,
+    "tmr": 0,
+    "dieWidthMm": 3.2000000000000006,
+    "dieHeightMm": 3.2000000000000006,
+    "padCount": 88
+  },
+  "blocks": [
+    {
+      "id": "cpu",
+      "name": "RV64 application core complex (1 hart)",
+      "kind": "cpu",
+      "domain": "compute",
+      "description": "RV64IM + Zicsr application core with a 64-bit AXI4-Lite master, an MMU-less flat address space and a RISC-V Debug 0.13 abstract-command port. Machine mode only.",
+      "bus": "axi4-lite",
+      "baseAddress": 0,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "slave",
+          "kind": "clock",
+          "width": 1,
+          "description": "Clock input for this domain"
+        },
+        {
+          "name": "rst",
+          "direction": "slave",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low reset for this domain"
+        },
+        {
+          "name": "m_axi",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite slave port"
+        }
+      ],
+      "rtlModule": "photonip_rv64_core",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "areaMm2": 0.666,
+      "powerMw": 37,
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 1.8827985569586825,
+        "y": 0.26400000000000007,
+        "widthMm": 0.9896523453748202,
+        "heightMm": 0.9896523453748202
+      }
+    },
+    {
+      "id": "interconnect",
+      "name": "AXI4-Lite interconnect",
+      "kind": "interconnect",
+      "domain": "infra",
+      "description": "Crossbar connecting the core, the NPU, the security engine and the peripheral controllers onto one 64-bit AXI4-Lite fabric.",
+      "bus": "axi4-lite",
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "slave",
+          "kind": "clock",
+          "width": 1,
+          "description": "Clock input for this domain"
+        },
+        {
+          "name": "rst",
+          "direction": "slave",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low reset for this domain"
+        },
+        {
+          "name": "s_cpu",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "s_npu",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "s_ddr",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "s_gpio",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "s_uart",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "s_spi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "s_watchdog",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "s_timer",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "s_debug",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "s_sram",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "s_rom",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "s_npu_sram",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "s_plic",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "s_clock",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "s_pio",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "s_clint",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "m_cpu",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "m_npu",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "m_ddr",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "m_gpio",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "m_uart",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "m_spi",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "m_watchdog",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "m_timer",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "m_debug",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "m_sram",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "m_rom",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "m_npu_sram",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "m_plic",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "m_clock",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "m_pio",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "m_clint",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        }
+      ],
+      "rtlModule": "photonip_axi_crossbar_flat",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "areaMm2": 0.109,
+      "powerMw": 6,
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 1.0784164532370442,
+        "y": 1.5230758130451403,
+        "widthMm": 0.43858059826726326,
+        "heightMm": 0.36548383188938605
+      }
+    },
+    {
+      "id": "sram",
+      "name": "System SRAM 32 KiB",
+      "kind": "sram",
+      "domain": "memory",
+      "description": "Single-port SRAM macro array for weights, activations, stacks and the runtime. The area is the area the SG13G2 macros occupy, read from their LEFs.",
+      "bus": "axi4-lite",
+      "baseAddress": 536870912,
+      "sizeBytes": 32768,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "slave",
+          "kind": "clock",
+          "width": 1,
+          "description": "Clock input for this domain"
+        },
+        {
+          "name": "rst",
+          "direction": "slave",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low reset for this domain"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "m_axi",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        }
+      ],
+      "rtlModule": "photonip_axi_sram_256k",
+      "ipSource": "vendor",
+      "license": "PDK licence",
+      "areaMm2": 0.1402,
+      "powerMw": 8,
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.26400000000000007,
+        "y": 1.5230758130451403,
+        "widthMm": 0.347208226618522,
+        "heightMm": 0.4037922757920072
+      }
+    },
+    {
+      "id": "rom",
+      "name": "Boot ROM 32 KiB",
+      "kind": "rom",
+      "domain": "memory",
+      "description": "Boot ROM holding the reset vector and the first-stage bootloader.",
+      "bus": "axi4-lite",
+      "baseAddress": 65536,
+      "sizeBytes": 32768,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "slave",
+          "kind": "clock",
+          "width": 1,
+          "description": "Clock input for this domain"
+        },
+        {
+          "name": "rst",
+          "direction": "slave",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low reset for this domain"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "m_axi",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        }
+      ],
+      "rtlModule": "photonip_boot_rom_1k",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "areaMm2": 0.1402,
+      "powerMw": 8,
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 2.480646302763762,
+        "y": 1.5230758130451403,
+        "widthMm": 0.44303498733170044,
+        "heightMm": 0.31645356237978606
+      }
+    },
+    {
+      "id": "npu",
+      "name": "INT8 systolic NPU 32×32",
+      "kind": "npu",
+      "domain": "compute",
+      "description": "Dense INT8 GEMM array with 1024 MACs and a 32 KiB local tile buffer.",
+      "bus": "axi4-lite",
+      "baseAddress": 1073741824,
+      "sizeBytes": 65536,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "slave",
+          "kind": "clock",
+          "width": 1,
+          "description": "Clock input for this domain"
+        },
+        {
+          "name": "rst",
+          "direction": "slave",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low reset for this domain"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "mem",
+          "direction": "master",
+          "kind": "native",
+          "width": 32,
+          "description": "Dedicated SRAM tile port: input, weight and output reads/writes"
+        },
+        {
+          "name": "m_axi",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        }
+      ],
+      "rtlModule": "photonip_granit_lp_npu_flat",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "areaMm2": 0.081,
+      "powerMw": 4,
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.26400000000000007,
+        "y": 1.9868680888371475,
+        "widthMm": 0.28460498941515416,
+        "heightMm": 0.2846049894151541
+      }
+    },
+    {
+      "id": "npu_sram",
+      "name": "NPU tile buffer 32 KiB",
+      "kind": "sram",
+      "domain": "memory",
+      "description": "The NPU's local weight and activation tile buffer.",
+      "bus": "axi4-lite",
+      "baseAddress": 1342177280,
+      "sizeBytes": 32768,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "slave",
+          "kind": "clock",
+          "width": 1,
+          "description": "Clock input for this domain"
+        },
+        {
+          "name": "rst",
+          "direction": "slave",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low reset for this domain"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "m_axi",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 32,
+          "description": "AXI4-Lite master port"
+        }
+      ],
+      "rtlModule": "photonip_axi_regfile_flat",
+      "ipSource": "vendor",
+      "license": "PDK licence",
+      "areaMm2": 0.1402,
+      "powerMw": 8,
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.6712082266185221,
+        "y": 1.5230758130451403,
+        "widthMm": 0.347208226618522,
+        "heightMm": 0.4037922757920072
+      }
+    },
+    {
+      "id": "ddr",
+      "name": "DDR4/LPDDR4 controller (1 bus)",
+      "kind": "peripheral",
+      "domain": "io",
+      "description": "DDR-class memory controller with a DFI interface and a PHY. The controller is an architectural placeholder: the flow has no analogue PHY, so the claim is the controller's interface, not a signalling one.",
+      "bus": "axi4-lite",
+      "baseAddress": 1610612736,
+      "sizeBytes": 4096,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "slave",
+          "kind": "clock",
+          "width": 1,
+          "description": "Clock input for this domain"
+        },
+        {
+          "name": "rst",
+          "direction": "slave",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low reset for this domain"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "m_axi",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        }
+      ],
+      "rtlModule": "photonip_ddr_ctrl",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "areaMm2": 1.271,
+      "powerMw": 70,
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.26400000000000007,
+        "y": 0.26400000000000007,
+        "widthMm": 1.5587985569586824,
+        "heightMm": 1.1990758130451402
+      }
+    },
+    {
+      "id": "gpio",
+      "name": "GPIO bank (15 pins)",
+      "kind": "peripheral",
+      "domain": "io",
+      "description": "General-purpose I/O bank with configurable direction and pull states.",
+      "bus": "axi4-lite",
+      "baseAddress": 1879179264,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "slave",
+          "kind": "clock",
+          "width": 1,
+          "description": "Clock input for this domain"
+        },
+        {
+          "name": "rst",
+          "direction": "slave",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low reset for this domain"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "m_axi",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        }
+      ],
+      "rtlModule": "photonip_gpio",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "areaMm2": 0.01,
+      "powerMw": 1,
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 2.2786249536577063,
+        "y": 1.9868680888371475,
+        "widthMm": 0.13826657968874304,
+        "heightMm": 0.10635890745287926
+      }
+    },
+    {
+      "id": "uart",
+      "name": "UART (1 instance)",
+      "kind": "peripheral",
+      "domain": "io",
+      "description": "Asynchronous serial controller with a 16-byte FIFO and a baud-rate generator.",
+      "bus": "axi4-lite",
+      "baseAddress": 1879310336,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "slave",
+          "kind": "clock",
+          "width": 1,
+          "description": "Clock input for this domain"
+        },
+        {
+          "name": "rst",
+          "direction": "slave",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low reset for this domain"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "m_axi",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "irq",
+          "direction": "slave",
+          "kind": "irq",
+          "width": 1,
+          "description": "Interrupt input from a peripheral"
+        }
+      ],
+      "rtlModule": "photonip_uart",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "areaMm2": 0.058,
+      "powerMw": 3,
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.6086049894151542,
+        "y": 1.9868680888371475,
+        "widthMm": 0.33299001928162425,
+        "heightMm": 0.25614616867817247
+      }
+    },
+    {
+      "id": "spi",
+      "name": "SPI controller (1 instance)",
+      "kind": "peripheral",
+      "domain": "io",
+      "description": "Serial peripheral interface controller with up to four chip selects.",
+      "bus": "axi4-lite",
+      "baseAddress": 1879375872,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "slave",
+          "kind": "clock",
+          "width": 1,
+          "description": "Clock input for this domain"
+        },
+        {
+          "name": "rst",
+          "direction": "slave",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low reset for this domain"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "m_axi",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "irq",
+          "direction": "slave",
+          "kind": "irq",
+          "width": 1,
+          "description": "Interrupt input from a peripheral"
+        }
+      ],
+      "rtlModule": "photonip_spi",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "areaMm2": 0.049,
+      "powerMw": 3,
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 1.0015950086967784,
+        "y": 1.9868680888371475,
+        "widthMm": 0.30606612126832217,
+        "heightMm": 0.23543547789870936
+      }
+    },
+    {
+      "id": "watchdog",
+      "name": "Watchdog timer",
+      "kind": "peripheral",
+      "domain": "infra",
+      "description": "Windowed watchdog that resets the system when it is not serviced.",
+      "bus": "apb",
+      "baseAddress": 2415935488,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "slave",
+          "kind": "clock",
+          "width": 1,
+          "description": "Clock input for this domain"
+        },
+        {
+          "name": "rst",
+          "direction": "slave",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low reset for this domain"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "m_axi",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "irq",
+          "direction": "slave",
+          "kind": "irq",
+          "width": 1,
+          "description": "Interrupt input from a peripheral"
+        }
+      ],
+      "rtlModule": "photonip_watchdog",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "areaMm2": 0.034,
+      "powerMw": 2,
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 1.6723097375157479,
+        "y": 1.9868680888371475,
+        "widthMm": 0.25495097567963926,
+        "heightMm": 0.19611613513818402
+      }
+    },
+    {
+      "id": "plic",
+      "name": "Platform-level interrupt controller (16 sources)",
+      "kind": "peripheral",
+      "domain": "infra",
+      "description": "Interrupt controller with one context per hart and a configurable priority. Its size scales with the number of interrupt sources it arbitrates.",
+      "bus": "apb",
+      "baseAddress": 2415927296,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "slave",
+          "kind": "clock",
+          "width": 1,
+          "description": "Clock input for this domain"
+        },
+        {
+          "name": "rst",
+          "direction": "slave",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low reset for this domain"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "m_axi",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "irq",
+          "direction": "slave",
+          "kind": "irq",
+          "width": 1,
+          "description": "Interrupt input from a peripheral"
+        }
+      ],
+      "rtlModule": "photonip_plic",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "areaMm2": 0.095,
+      "powerMw": 5,
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 1.5769970515043072,
+        "y": 1.5230758130451403,
+        "widthMm": 0.42616621998795673,
+        "heightMm": 0.3278201692215052
+      }
+    },
+    {
+      "id": "timer",
+      "name": "Timer and watchdog",
+      "kind": "peripheral",
+      "domain": "infra",
+      "description": "General-purpose timer, real-time clock and a watchdog.",
+      "bus": "apb",
+      "baseAddress": 2415931392,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "slave",
+          "kind": "clock",
+          "width": 1,
+          "description": "Clock input for this domain"
+        },
+        {
+          "name": "rst",
+          "direction": "slave",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low reset for this domain"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "m_axi",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "irq",
+          "direction": "slave",
+          "kind": "irq",
+          "width": 1,
+          "description": "Interrupt input from a peripheral"
+        }
+      ],
+      "rtlModule": "photonip_timer",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "areaMm2": 0.028,
+      "powerMw": 2,
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 1.987260713195387,
+        "y": 1.9868680888371475,
+        "widthMm": 0.23136424046231924,
+        "heightMm": 0.1779724926633225
+      }
+    },
+    {
+      "id": "clock",
+      "name": "Clock and reset controller",
+      "kind": "clock-reset",
+      "domain": "infra",
+      "description": "Oscillator, PLL and reset synchroniser for every declared clock domain.",
+      "bus": "apb",
+      "baseAddress": 2415919104,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "slave",
+          "kind": "clock",
+          "width": 1,
+          "description": "Clock input for this domain"
+        },
+        {
+          "name": "rst",
+          "direction": "slave",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low reset for this domain"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "m_axi",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        },
+        {
+          "name": "m_reset",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        }
+      ],
+      "rtlModule": "photonip_clk_rst",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "areaMm2": 0.037,
+      "powerMw": 2,
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 1.3676611299651007,
+        "y": 1.9868680888371475,
+        "widthMm": 0.24464860755064718,
+        "heightMm": 0.2224078250460429
+      }
+    },
+    {
+      "id": "debug",
+      "name": "RISC-V Debug port",
+      "kind": "debug",
+      "domain": "infra",
+      "description": "Debug transport module with an abstract-command register set.",
+      "bus": "apb",
+      "baseAddress": 2415923200,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "slave",
+          "kind": "clock",
+          "width": 1,
+          "description": "Clock input for this domain"
+        },
+        {
+          "name": "rst",
+          "direction": "slave",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low reset for this domain"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port"
+        },
+        {
+          "name": "m_axi",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master port"
+        }
+      ],
+      "rtlModule": "photonip_debug",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "areaMm2": 0.079,
+      "powerMw": 4,
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 2.063163271492264,
+        "y": 1.5230758130451403,
+        "widthMm": 0.35748303127149805,
+        "heightMm": 0.3249845738831799
+      }
+    }
+  ],
+  "memoryMap": [
+    {
+      "id": "rom.mmio",
+      "blockId": "rom",
+      "base": 65536,
+      "size": 32768,
+      "permissions": "ro",
+      "description": "Boot ROM holding the reset vector and the first-stage bootloader."
+    },
+    {
+      "id": "sram.mmio",
+      "blockId": "sram",
+      "base": 536870912,
+      "size": 32768,
+      "permissions": "rw",
+      "description": "Single-port SRAM macro array for weights, activations, stacks and the runtime. The area is the area the SG13G2 macros occupy, read from their LEFs."
+    },
+    {
+      "id": "npu.mmio",
+      "blockId": "npu",
+      "base": 1073741824,
+      "size": 65536,
+      "permissions": "rw",
+      "description": "Dense INT8 GEMM array with 1024 MACs and a 32 KiB local tile buffer."
+    },
+    {
+      "id": "npu_sram.mmio",
+      "blockId": "npu_sram",
+      "base": 1342177280,
+      "size": 32768,
+      "permissions": "rw",
+      "description": "The NPU's local weight and activation tile buffer."
+    },
+    {
+      "id": "ddr.mmio",
+      "blockId": "ddr",
+      "base": 1610612736,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "DDR-class memory controller with a DFI interface and a PHY. The controller is an architectural placeholder: the flow has no analogue PHY, so the claim is the controller's interface, not a signalling one."
+    }
+  ],
+  "wires": [
+    {
+      "id": "w000",
+      "from": {
+        "block": "cpu",
+        "port": "m_axi"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "s_cpu"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.3776247296460924,
+          "y": 0.7588261726874101
+        },
+        {
+          "x": 1.849665741008384,
+          "y": 0.7588261726874101
+        },
+        {
+          "x": 1.849665741008384,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        }
+      ],
+      "description": "cpu master path onto the fabric"
+    },
+    {
+      "id": "w001",
+      "from": {
+        "block": "interconnect",
+        "port": "m_cpu"
+      },
+      "to": {
+        "block": "cpu",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 32,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.849665741008384,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.849665741008384,
+          "y": 0.7588261726874101
+        },
+        {
+          "x": 2.3776247296460924,
+          "y": 0.7588261726874101
+        }
+      ],
+      "description": "AXI4-Lite from the fabric to cpu"
+    },
+    {
+      "id": "w002",
+      "from": {
+        "block": "sram",
+        "port": "m_axi"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "s_sram"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.4376041133092611,
+          "y": 1.7249719509411439
+        },
+        {
+          "x": 0.8796554328399684,
+          "y": 1.7249719509411439
+        },
+        {
+          "x": 0.8796554328399684,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        }
+      ],
+      "description": "sram master path onto the fabric"
+    },
+    {
+      "id": "w003",
+      "from": {
+        "block": "interconnect",
+        "port": "m_sram"
+      },
+      "to": {
+        "block": "sram",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 0.8796554328399684,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 0.8796554328399684,
+          "y": 1.7249719509411439
+        },
+        {
+          "x": 0.4376041133092611,
+          "y": 1.7249719509411439
+        }
+      ],
+      "description": "AXI4-Lite from the fabric to sram"
+    },
+    {
+      "id": "w004",
+      "from": {
+        "block": "rom",
+        "port": "m_axi"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "s_rom"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.7021637964296126,
+          "y": 1.6813025942350333
+        },
+        {
+          "x": 2.011935274400144,
+          "y": 1.6813025942350333
+        },
+        {
+          "x": 2.011935274400144,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        }
+      ],
+      "description": "rom master path onto the fabric"
+    },
+    {
+      "id": "w005",
+      "from": {
+        "block": "interconnect",
+        "port": "m_rom"
+      },
+      "to": {
+        "block": "rom",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 2.011935274400144,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 2.011935274400144,
+          "y": 1.6813025942350333
+        },
+        {
+          "x": 2.7021637964296126,
+          "y": 1.6813025942350333
+        }
+      ],
+      "description": "AXI4-Lite from the fabric to rom"
+    },
+    {
+      "id": "w006",
+      "from": {
+        "block": "npu",
+        "port": "m_axi"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "s_npu"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.4063024947075772,
+          "y": 2.1291705835447248
+        },
+        {
+          "x": 0.8640046235391265,
+          "y": 2.1291705835447248
+        },
+        {
+          "x": 0.8640046235391265,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        }
+      ],
+      "description": "npu master path onto the fabric"
+    },
+    {
+      "id": "w007",
+      "from": {
+        "block": "interconnect",
+        "port": "m_npu"
+      },
+      "to": {
+        "block": "npu",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 0.8640046235391265,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 0.8640046235391265,
+          "y": 2.1291705835447248
+        },
+        {
+          "x": 0.4063024947075772,
+          "y": 2.1291705835447248
+        }
+      ],
+      "description": "AXI4-Lite from the fabric to npu"
+    },
+    {
+      "id": "w008",
+      "from": {
+        "block": "npu_sram",
+        "port": "m_axi"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "s_npu_sram"
+      },
+      "kind": "axi4-lite",
+      "width": 32,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.8448123399277832,
+          "y": 1.7249719509411439
+        },
+        {
+          "x": 1.0832595461492294,
+          "y": 1.7249719509411439
+        },
+        {
+          "x": 1.0832595461492294,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        }
+      ],
+      "description": "npu_sram master path onto the fabric"
+    },
+    {
+      "id": "w009",
+      "from": {
+        "block": "interconnect",
+        "port": "m_npu_sram"
+      },
+      "to": {
+        "block": "npu_sram",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.0832595461492294,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.0832595461492294,
+          "y": 1.7249719509411439
+        },
+        {
+          "x": 0.8448123399277832,
+          "y": 1.7249719509411439
+        }
+      ],
+      "description": "AXI4-Lite from the fabric to npu_sram"
+    },
+    {
+      "id": "w010",
+      "from": {
+        "block": "ddr",
+        "port": "m_axi"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "s_ddr"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 1.0433992784793413,
+          "y": 0.8635379065225701
+        },
+        {
+          "x": 1.1825530154250086,
+          "y": 0.8635379065225701
+        },
+        {
+          "x": 1.1825530154250086,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        }
+      ],
+      "description": "ddr master path onto the fabric"
+    },
+    {
+      "id": "w011",
+      "from": {
+        "block": "interconnect",
+        "port": "m_ddr"
+      },
+      "to": {
+        "block": "ddr",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.1825530154250086,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.1825530154250086,
+          "y": 0.8635379065225701
+        },
+        {
+          "x": 1.0433992784793413,
+          "y": 0.8635379065225701
+        }
+      ],
+      "description": "AXI4-Lite from the fabric to ddr"
+    },
+    {
+      "id": "w012",
+      "from": {
+        "block": "gpio",
+        "port": "m_axi"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "s_gpio"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.347758243502078,
+          "y": 2.0400475425635873
+        },
+        {
+          "x": 1.8347324979363768,
+          "y": 2.0400475425635873
+        },
+        {
+          "x": 1.8347324979363768,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        }
+      ],
+      "description": "gpio master path onto the fabric"
+    },
+    {
+      "id": "w013",
+      "from": {
+        "block": "interconnect",
+        "port": "m_gpio"
+      },
+      "to": {
+        "block": "gpio",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.8347324979363768,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.8347324979363768,
+          "y": 2.0400475425635873
+        },
+        {
+          "x": 2.347758243502078,
+          "y": 2.0400475425635873
+        }
+      ],
+      "description": "AXI4-Lite from the fabric to gpio"
+    },
+    {
+      "id": "w014",
+      "from": {
+        "block": "uart",
+        "port": "m_axi"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "s_uart"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7750999990559663,
+          "y": 2.1149411731762338
+        },
+        {
+          "x": 1.048403375713321,
+          "y": 2.1149411731762338
+        },
+        {
+          "x": 1.048403375713321,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        }
+      ],
+      "description": "uart master path onto the fabric"
+    },
+    {
+      "id": "w015",
+      "from": {
+        "block": "interconnect",
+        "port": "m_uart"
+      },
+      "to": {
+        "block": "uart",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.048403375713321,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.048403375713321,
+          "y": 2.1149411731762338
+        },
+        {
+          "x": 0.7750999990559663,
+          "y": 2.1149411731762338
+        }
+      ],
+      "description": "AXI4-Lite from the fabric to uart"
+    },
+    {
+      "id": "w016",
+      "from": {
+        "block": "spi",
+        "port": "m_axi"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "s_spi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 1.1546280693309394,
+          "y": 2.104585827786502
+        },
+        {
+          "x": 1.2381674108508076,
+          "y": 2.104585827786502
+        },
+        {
+          "x": 1.2381674108508076,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        }
+      ],
+      "description": "spi master path onto the fabric"
+    },
+    {
+      "id": "w017",
+      "from": {
+        "block": "interconnect",
+        "port": "m_spi"
+      },
+      "to": {
+        "block": "spi",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.2381674108508076,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.2381674108508076,
+          "y": 2.104585827786502
+        },
+        {
+          "x": 1.1546280693309394,
+          "y": 2.104585827786502
+        }
+      ],
+      "description": "AXI4-Lite from the fabric to spi"
+    },
+    {
+      "id": "w018",
+      "from": {
+        "block": "watchdog",
+        "port": "m_axi"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "s_watchdog"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 1.7997852253555675,
+          "y": 2.0849261564062394
+        },
+        {
+          "x": 1.5607459888631217,
+          "y": 2.0849261564062394
+        },
+        {
+          "x": 1.5607459888631217,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        }
+      ],
+      "description": "watchdog master path onto the fabric"
+    },
+    {
+      "id": "w019",
+      "from": {
+        "block": "interconnect",
+        "port": "m_watchdog"
+      },
+      "to": {
+        "block": "watchdog",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.5607459888631217,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.5607459888631217,
+          "y": 2.0849261564062394
+        },
+        {
+          "x": 1.7997852253555675,
+          "y": 2.0849261564062394
+        }
+      ],
+      "description": "AXI4-Lite from the fabric to watchdog"
+    },
+    {
+      "id": "w020",
+      "from": {
+        "block": "plic",
+        "port": "m_axi"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "s_plic"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 1.7900801614982855,
+          "y": 1.686985897655893
+        },
+        {
+          "x": 1.5558934569344807,
+          "y": 1.686985897655893
+        },
+        {
+          "x": 1.5558934569344807,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        }
+      ],
+      "description": "plic master path onto the fabric"
+    },
+    {
+      "id": "w021",
+      "from": {
+        "block": "interconnect",
+        "port": "m_plic"
+      },
+      "to": {
+        "block": "plic",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.5558934569344807,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.5558934569344807,
+          "y": 1.686985897655893
+        },
+        {
+          "x": 1.7900801614982855,
+          "y": 1.686985897655893
+        }
+      ],
+      "description": "AXI4-Lite from the fabric to plic"
+    },
+    {
+      "id": "w022",
+      "from": {
+        "block": "timer",
+        "port": "m_axi"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "s_timer"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.1029428334265465,
+          "y": 2.075854335168809
+        },
+        {
+          "x": 1.7123247928986112,
+          "y": 2.075854335168809
+        },
+        {
+          "x": 1.7123247928986112,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        }
+      ],
+      "description": "timer master path onto the fabric"
+    },
+    {
+      "id": "w023",
+      "from": {
+        "block": "interconnect",
+        "port": "m_timer"
+      },
+      "to": {
+        "block": "timer",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.7123247928986112,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.7123247928986112,
+          "y": 2.075854335168809
+        },
+        {
+          "x": 2.1029428334265465,
+          "y": 2.075854335168809
+        }
+      ],
+      "description": "AXI4-Lite from the fabric to timer"
+    },
+    {
+      "id": "w024",
+      "from": {
+        "block": "clock",
+        "port": "m_axi"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "s_clock"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.40584609305555,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.40584609305555,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        }
+      ],
+      "description": "clock master path onto the fabric"
+    },
+    {
+      "id": "w025",
+      "from": {
+        "block": "interconnect",
+        "port": "m_clock"
+      },
+      "to": {
+        "block": "clock",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.40584609305555,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.40584609305555,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        }
+      ],
+      "description": "AXI4-Lite from the fabric to clock"
+    },
+    {
+      "id": "w026",
+      "from": {
+        "block": "debug",
+        "port": "m_axi"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "s_debug"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 2.2419047871280133,
+          "y": 1.6855680999867302
+        },
+        {
+          "x": 1.7818057697493446,
+          "y": 1.6855680999867302
+        },
+        {
+          "x": 1.7818057697493446,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        }
+      ],
+      "description": "debug master path onto the fabric"
+    },
+    {
+      "id": "w027",
+      "from": {
+        "block": "interconnect",
+        "port": "m_debug"
+      },
+      "to": {
+        "block": "debug",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.7818057697493446,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.7818057697493446,
+          "y": 1.6855680999867302
+        },
+        {
+          "x": 2.2419047871280133,
+          "y": 1.6855680999867302
+        }
+      ],
+      "description": "AXI4-Lite from the fabric to debug"
+    },
+    {
+      "id": "w028",
+      "from": {
+        "block": "clock",
+        "port": "m_clock"
+      },
+      "to": {
+        "block": "cpu",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.9218050816932584,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.9218050816932584,
+          "y": 0.7588261726874101
+        },
+        {
+          "x": 2.3776247296460924,
+          "y": 0.7588261726874101
+        }
+      ],
+      "description": "Clock to cpu"
+    },
+    {
+      "id": "w029",
+      "from": {
+        "block": "clock",
+        "port": "m_reset"
+      },
+      "to": {
+        "block": "cpu",
+        "port": "rst"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.9218050816932584,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.9218050816932584,
+          "y": 0.7588261726874101
+        },
+        {
+          "x": 2.3776247296460924,
+          "y": 0.7588261726874101
+        }
+      ],
+      "description": "Reset to cpu"
+    },
+    {
+      "id": "w030",
+      "from": {
+        "block": "clock",
+        "port": "m_clock"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.38184609305555,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.38184609305555,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        }
+      ],
+      "description": "Clock to interconnect"
+    },
+    {
+      "id": "w031",
+      "from": {
+        "block": "clock",
+        "port": "m_reset"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "rst"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.38184609305555,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.38184609305555,
+          "y": 1.7058177289898333
+        },
+        {
+          "x": 1.2977067523706758,
+          "y": 1.7058177289898333
+        }
+      ],
+      "description": "Reset to interconnect"
+    },
+    {
+      "id": "w032",
+      "from": {
+        "block": "clock",
+        "port": "m_clock"
+      },
+      "to": {
+        "block": "sram",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 0.9517947735248427,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 0.9517947735248427,
+          "y": 1.7249719509411439
+        },
+        {
+          "x": 0.4376041133092611,
+          "y": 1.7249719509411439
+        }
+      ],
+      "description": "Clock to sram"
+    },
+    {
+      "id": "w033",
+      "from": {
+        "block": "clock",
+        "port": "m_reset"
+      },
+      "to": {
+        "block": "sram",
+        "port": "rst"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 0.9517947735248427,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 0.9517947735248427,
+          "y": 1.7249719509411439
+        },
+        {
+          "x": 0.4376041133092611,
+          "y": 1.7249719509411439
+        }
+      ],
+      "description": "Reset to sram"
+    },
+    {
+      "id": "w034",
+      "from": {
+        "block": "clock",
+        "port": "m_clock"
+      },
+      "to": {
+        "block": "rom",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 2.0840746150850182,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 2.0840746150850182,
+          "y": 1.6813025942350333
+        },
+        {
+          "x": 2.7021637964296126,
+          "y": 1.6813025942350333
+        }
+      ],
+      "description": "Clock to rom"
+    },
+    {
+      "id": "w035",
+      "from": {
+        "block": "clock",
+        "port": "m_reset"
+      },
+      "to": {
+        "block": "rom",
+        "port": "rst"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 2.0840746150850182,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 2.0840746150850182,
+          "y": 1.6813025942350333
+        },
+        {
+          "x": 2.7021637964296126,
+          "y": 1.6813025942350333
+        }
+      ],
+      "description": "Reset to rom"
+    },
+    {
+      "id": "w036",
+      "from": {
+        "block": "clock",
+        "port": "m_clock"
+      },
+      "to": {
+        "block": "npu",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 0.9361439642240008,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 0.9361439642240008,
+          "y": 2.1291705835447248
+        },
+        {
+          "x": 0.4063024947075772,
+          "y": 2.1291705835447248
+        }
+      ],
+      "description": "Clock to npu"
+    },
+    {
+      "id": "w037",
+      "from": {
+        "block": "clock",
+        "port": "m_reset"
+      },
+      "to": {
+        "block": "npu",
+        "port": "rst"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 0.9361439642240008,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 0.9361439642240008,
+          "y": 2.1291705835447248
+        },
+        {
+          "x": 0.4063024947075772,
+          "y": 2.1291705835447248
+        }
+      ],
+      "description": "Reset to npu"
+    },
+    {
+      "id": "w038",
+      "from": {
+        "block": "clock",
+        "port": "m_clock"
+      },
+      "to": {
+        "block": "npu_sram",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.1553988868341039,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.1553988868341039,
+          "y": 1.7249719509411439
+        },
+        {
+          "x": 0.8448123399277832,
+          "y": 1.7249719509411439
+        }
+      ],
+      "description": "Clock to npu_sram"
+    },
+    {
+      "id": "w039",
+      "from": {
+        "block": "clock",
+        "port": "m_reset"
+      },
+      "to": {
+        "block": "npu_sram",
+        "port": "rst"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.1553988868341039,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.1553988868341039,
+          "y": 1.7249719509411439
+        },
+        {
+          "x": 0.8448123399277832,
+          "y": 1.7249719509411439
+        }
+      ],
+      "description": "Reset to npu_sram"
+    },
+    {
+      "id": "w040",
+      "from": {
+        "block": "clock",
+        "port": "m_clock"
+      },
+      "to": {
+        "block": "ddr",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.2546923561098828,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.2546923561098828,
+          "y": 0.8635379065225701
+        },
+        {
+          "x": 1.0433992784793413,
+          "y": 0.8635379065225701
+        }
+      ],
+      "description": "Clock to ddr"
+    },
+    {
+      "id": "w041",
+      "from": {
+        "block": "clock",
+        "port": "m_reset"
+      },
+      "to": {
+        "block": "ddr",
+        "port": "rst"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.2546923561098828,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.2546923561098828,
+          "y": 0.8635379065225701
+        },
+        {
+          "x": 1.0433992784793413,
+          "y": 0.8635379065225701
+        }
+      ],
+      "description": "Reset to ddr"
+    },
+    {
+      "id": "w042",
+      "from": {
+        "block": "clock",
+        "port": "m_clock"
+      },
+      "to": {
+        "block": "gpio",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.906871838621251,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.906871838621251,
+          "y": 2.0400475425635873
+        },
+        {
+          "x": 2.347758243502078,
+          "y": 2.0400475425635873
+        }
+      ],
+      "description": "Clock to gpio"
+    },
+    {
+      "id": "w043",
+      "from": {
+        "block": "clock",
+        "port": "m_reset"
+      },
+      "to": {
+        "block": "gpio",
+        "port": "rst"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.906871838621251,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.906871838621251,
+          "y": 2.0400475425635873
+        },
+        {
+          "x": 2.347758243502078,
+          "y": 2.0400475425635873
+        }
+      ],
+      "description": "Reset to gpio"
+    },
+    {
+      "id": "w044",
+      "from": {
+        "block": "clock",
+        "port": "m_clock"
+      },
+      "to": {
+        "block": "uart",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.1205427163981954,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.1205427163981954,
+          "y": 2.1149411731762338
+        },
+        {
+          "x": 0.7750999990559663,
+          "y": 2.1149411731762338
+        }
+      ],
+      "description": "Clock to uart"
+    },
+    {
+      "id": "w045",
+      "from": {
+        "block": "clock",
+        "port": "m_reset"
+      },
+      "to": {
+        "block": "uart",
+        "port": "rst"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.1205427163981954,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.1205427163981954,
+          "y": 2.1149411731762338
+        },
+        {
+          "x": 0.7750999990559663,
+          "y": 2.1149411731762338
+        }
+      ],
+      "description": "Reset to uart"
+    },
+    {
+      "id": "w046",
+      "from": {
+        "block": "clock",
+        "port": "m_clock"
+      },
+      "to": {
+        "block": "spi",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.3103067515356819,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.3103067515356819,
+          "y": 2.104585827786502
+        },
+        {
+          "x": 1.1546280693309394,
+          "y": 2.104585827786502
+        }
+      ],
+      "description": "Clock to spi"
+    },
+    {
+      "id": "w047",
+      "from": {
+        "block": "clock",
+        "port": "m_reset"
+      },
+      "to": {
+        "block": "spi",
+        "port": "rst"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.3103067515356819,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.3103067515356819,
+          "y": 2.104585827786502
+        },
+        {
+          "x": 1.1546280693309394,
+          "y": 2.104585827786502
+        }
+      ],
+      "description": "Reset to spi"
+    },
+    {
+      "id": "w048",
+      "from": {
+        "block": "clock",
+        "port": "m_clock"
+      },
+      "to": {
+        "block": "watchdog",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.632885329547996,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.632885329547996,
+          "y": 2.0849261564062394
+        },
+        {
+          "x": 1.7997852253555675,
+          "y": 2.0849261564062394
+        }
+      ],
+      "description": "Clock to watchdog"
+    },
+    {
+      "id": "w049",
+      "from": {
+        "block": "clock",
+        "port": "m_reset"
+      },
+      "to": {
+        "block": "watchdog",
+        "port": "rst"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.632885329547996,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.632885329547996,
+          "y": 2.0849261564062394
+        },
+        {
+          "x": 1.7997852253555675,
+          "y": 2.0849261564062394
+        }
+      ],
+      "description": "Reset to watchdog"
+    },
+    {
+      "id": "w050",
+      "from": {
+        "block": "clock",
+        "port": "m_clock"
+      },
+      "to": {
+        "block": "plic",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.628032797619355,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.628032797619355,
+          "y": 1.686985897655893
+        },
+        {
+          "x": 1.7900801614982855,
+          "y": 1.686985897655893
+        }
+      ],
+      "description": "Clock to plic"
+    },
+    {
+      "id": "w051",
+      "from": {
+        "block": "clock",
+        "port": "m_reset"
+      },
+      "to": {
+        "block": "plic",
+        "port": "rst"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.628032797619355,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.628032797619355,
+          "y": 1.686985897655893
+        },
+        {
+          "x": 1.7900801614982855,
+          "y": 1.686985897655893
+        }
+      ],
+      "description": "Reset to plic"
+    },
+    {
+      "id": "w052",
+      "from": {
+        "block": "clock",
+        "port": "m_clock"
+      },
+      "to": {
+        "block": "timer",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.7844641335834854,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.7844641335834854,
+          "y": 2.075854335168809
+        },
+        {
+          "x": 2.1029428334265465,
+          "y": 2.075854335168809
+        }
+      ],
+      "description": "Clock to timer"
+    },
+    {
+      "id": "w053",
+      "from": {
+        "block": "clock",
+        "port": "m_reset"
+      },
+      "to": {
+        "block": "timer",
+        "port": "rst"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.7844641335834854,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.7844641335834854,
+          "y": 2.075854335168809
+        },
+        {
+          "x": 2.1029428334265465,
+          "y": 2.075854335168809
+        }
+      ],
+      "description": "Reset to timer"
+    },
+    {
+      "id": "w054",
+      "from": {
+        "block": "clock",
+        "port": "m_clock"
+      },
+      "to": {
+        "block": "debug",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.8539451104342188,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.8539451104342188,
+          "y": 1.6855680999867302
+        },
+        {
+          "x": 2.2419047871280133,
+          "y": 1.6855680999867302
+        }
+      ],
+      "description": "Clock to debug"
+    },
+    {
+      "id": "w055",
+      "from": {
+        "block": "clock",
+        "port": "m_reset"
+      },
+      "to": {
+        "block": "debug",
+        "port": "rst"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.4899854337404244,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.8539451104342188,
+          "y": 2.098072001360169
+        },
+        {
+          "x": 1.8539451104342188,
+          "y": 1.6855680999867302
+        },
+        {
+          "x": 2.2419047871280133,
+          "y": 1.6855680999867302
+        }
+      ],
+      "description": "Reset to debug"
+    },
+    {
+      "id": "w056",
+      "from": {
+        "block": "npu",
+        "port": "mem"
+      },
+      "to": {
+        "block": "npu_sram",
+        "port": "m_axi"
+      },
+      "kind": "native",
+      "width": 32,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.4063024947075772,
+          "y": 2.1291705835447248
+        },
+        {
+          "x": 0.6255574173176801,
+          "y": 2.1291705835447248
+        },
+        {
+          "x": 0.6255574173176801,
+          "y": 1.7249719509411439
+        },
+        {
+          "x": 0.8448123399277832,
+          "y": 1.7249719509411439
+        }
+      ],
+      "description": "NPU tile-buffer port to the tile buffer"
+    },
+    {
+      "id": "w057",
+      "from": {
+        "block": "uart",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.7750999990559663,
+          "y": 2.1149411731762338
+        },
+        {
+          "x": 1.282590080277126,
+          "y": 2.1149411731762338
+        },
+        {
+          "x": 1.282590080277126,
+          "y": 1.686985897655893
+        },
+        {
+          "x": 1.7900801614982855,
+          "y": 1.686985897655893
+        }
+      ],
+      "description": "uart interrupt"
+    },
+    {
+      "id": "w058",
+      "from": {
+        "block": "spi",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 1.1546280693309394,
+          "y": 2.104585827786502
+        },
+        {
+          "x": 1.4723541154146125,
+          "y": 2.104585827786502
+        },
+        {
+          "x": 1.4723541154146125,
+          "y": 1.686985897655893
+        },
+        {
+          "x": 1.7900801614982855,
+          "y": 1.686985897655893
+        }
+      ],
+      "description": "spi interrupt"
+    },
+    {
+      "id": "w059",
+      "from": {
+        "block": "watchdog",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 1.7997852253555675,
+          "y": 2.0849261564062394
+        },
+        {
+          "x": 1.7949326934269265,
+          "y": 2.0849261564062394
+        },
+        {
+          "x": 1.7949326934269265,
+          "y": 1.686985897655893
+        },
+        {
+          "x": 1.7900801614982855,
+          "y": 1.686985897655893
+        }
+      ],
+      "description": "watchdog interrupt"
+    },
+    {
+      "id": "w060",
+      "from": {
+        "block": "timer",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 2.1029428334265465,
+          "y": 2.075854335168809
+        },
+        {
+          "x": 1.946511497462416,
+          "y": 2.075854335168809
+        },
+        {
+          "x": 1.946511497462416,
+          "y": 1.686985897655893
+        },
+        {
+          "x": 1.7900801614982855,
+          "y": 1.686985897655893
+        }
+      ],
+      "description": "timer interrupt"
+    }
+  ],
+  "clocks": [
+    {
+      "id": "sys",
+      "frequencyMHz": 600,
+      "source": "PLL",
+      "description": "CPU, NPU, SRAM, interconnect and security engines"
+    },
+    {
+      "id": "io",
+      "frequencyMHz": 50,
+      "source": "sys divider",
+      "description": "UART, SPI, I2C and GPIO"
+    },
+    {
+      "id": "rtc",
+      "frequencyMHz": 0.032768,
+      "source": "32.768 kHz crystal",
+      "description": "Timer, watchdog and always-on control"
+    },
+    {
+      "id": "aon",
+      "frequencyMHz": 0.032768,
+      "source": "32.768 kHz crystal",
+      "description": "Clock/reset controller and retention"
+    }
+  ],
+  "resets": [
+    {
+      "id": "rst_sys_n",
+      "source": "POR + clock/reset",
+      "activeLow": true,
+      "description": "System domain reset"
+    },
+    {
+      "id": "rst_io_n",
+      "source": "POR + clock/reset",
+      "activeLow": true,
+      "description": "IO domain reset"
+    },
+    {
+      "id": "rst_aon_n",
+      "source": "POR",
+      "activeLow": true,
+      "description": "Always-on domain reset"
+    }
+  ],
+  "pads": [
+    {
+      "id": "pad_0",
+      "signal": "gpio",
+      "kind": "signal",
+      "side": "north",
+      "index": 0,
+      "x": 0.257,
+      "y": 2.9430000000000005,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio",
+      "bit": 0
+    },
+    {
+      "id": "pad_1",
+      "signal": "gpio",
+      "kind": "signal",
+      "side": "north",
+      "index": 1,
+      "x": 0.507,
+      "y": 2.9430000000000005,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio",
+      "bit": 1
+    },
+    {
+      "id": "pad_2",
+      "signal": "gpio",
+      "kind": "signal",
+      "side": "north",
+      "index": 2,
+      "x": 0.757,
+      "y": 2.9430000000000005,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio",
+      "bit": 2
+    },
+    {
+      "id": "pad_3",
+      "signal": "gpio",
+      "kind": "signal",
+      "side": "north",
+      "index": 3,
+      "x": 1.0070000000000001,
+      "y": 2.9430000000000005,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio",
+      "bit": 3
+    },
+    {
+      "id": "pad_4",
+      "signal": "vdd_core",
+      "kind": "power",
+      "side": "north",
+      "index": 4,
+      "x": 1.2570000000000001,
+      "y": 2.9430000000000005,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_5",
+      "signal": "gpio",
+      "kind": "signal",
+      "side": "north",
+      "index": 5,
+      "x": 1.5070000000000001,
+      "y": 2.9430000000000005,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio",
+      "bit": 4
+    },
+    {
+      "id": "pad_6",
+      "signal": "gpio",
+      "kind": "signal",
+      "side": "north",
+      "index": 6,
+      "x": 1.7570000000000001,
+      "y": 2.9430000000000005,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio",
+      "bit": 5
+    },
+    {
+      "id": "pad_7",
+      "signal": "gpio",
+      "kind": "signal",
+      "side": "north",
+      "index": 7,
+      "x": 2.007,
+      "y": 2.9430000000000005,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio",
+      "bit": 6
+    },
+    {
+      "id": "pad_8",
+      "signal": "gpio",
+      "kind": "signal",
+      "side": "north",
+      "index": 8,
+      "x": 2.257,
+      "y": 2.9430000000000005,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio",
+      "bit": 7
+    },
+    {
+      "id": "pad_9",
+      "signal": "vss_core",
+      "kind": "ground",
+      "side": "north",
+      "index": 9,
+      "x": 2.507,
+      "y": 2.9430000000000005,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_10",
+      "signal": "gpio",
+      "kind": "signal",
+      "side": "north",
+      "index": 10,
+      "x": 2.757,
+      "y": 2.9430000000000005,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio",
+      "bit": 8
+    },
+    {
+      "id": "pad_11",
+      "signal": "gpio",
+      "kind": "signal",
+      "side": "east",
+      "index": 11,
+      "x": 2.9430000000000005,
+      "y": 0.257,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio",
+      "bit": 9
+    },
+    {
+      "id": "pad_12",
+      "signal": "gpio",
+      "kind": "signal",
+      "side": "east",
+      "index": 12,
+      "x": 2.9430000000000005,
+      "y": 0.507,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio",
+      "bit": 10
+    },
+    {
+      "id": "pad_13",
+      "signal": "gpio",
+      "kind": "signal",
+      "side": "east",
+      "index": 13,
+      "x": 2.9430000000000005,
+      "y": 0.757,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio",
+      "bit": 11
+    },
+    {
+      "id": "pad_14",
+      "signal": "vss_core",
+      "kind": "ground",
+      "side": "east",
+      "index": 14,
+      "x": 2.9430000000000005,
+      "y": 1.0070000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_15",
+      "signal": "gpio",
+      "kind": "signal",
+      "side": "east",
+      "index": 15,
+      "x": 2.9430000000000005,
+      "y": 1.2570000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio",
+      "bit": 12
+    },
+    {
+      "id": "pad_16",
+      "signal": "gpio",
+      "kind": "signal",
+      "side": "east",
+      "index": 16,
+      "x": 2.9430000000000005,
+      "y": 1.5070000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio",
+      "bit": 13
+    },
+    {
+      "id": "pad_17",
+      "signal": "gpio",
+      "kind": "signal",
+      "side": "east",
+      "index": 17,
+      "x": 2.9430000000000005,
+      "y": 1.7570000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio",
+      "bit": 14
+    },
+    {
+      "id": "pad_18",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "east",
+      "index": 18,
+      "x": 2.9430000000000005,
+      "y": 2.007,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 0
+    },
+    {
+      "id": "pad_19",
+      "signal": "vdd_core",
+      "kind": "power",
+      "side": "east",
+      "index": 19,
+      "x": 2.9430000000000005,
+      "y": 2.257,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_20",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "east",
+      "index": 20,
+      "x": 2.9430000000000005,
+      "y": 2.507,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 1
+    },
+    {
+      "id": "pad_21",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "east",
+      "index": 21,
+      "x": 2.9430000000000005,
+      "y": 2.757,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 2
+    },
+    {
+      "id": "pad_22",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "south",
+      "index": 22,
+      "x": 0.257,
+      "y": 0.257,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 3
+    },
+    {
+      "id": "pad_23",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "south",
+      "index": 23,
+      "x": 0.507,
+      "y": 0.257,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 4
+    },
+    {
+      "id": "pad_24",
+      "signal": "vdd_core",
+      "kind": "power",
+      "side": "south",
+      "index": 24,
+      "x": 0.757,
+      "y": 0.257,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_25",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "south",
+      "index": 25,
+      "x": 1.0070000000000001,
+      "y": 0.257,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 5
+    },
+    {
+      "id": "pad_26",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "south",
+      "index": 26,
+      "x": 1.2570000000000001,
+      "y": 0.257,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 6
+    },
+    {
+      "id": "pad_27",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "south",
+      "index": 27,
+      "x": 1.5070000000000001,
+      "y": 0.257,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 7
+    },
+    {
+      "id": "pad_28",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "south",
+      "index": 28,
+      "x": 1.7570000000000001,
+      "y": 0.257,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 8
+    },
+    {
+      "id": "pad_29",
+      "signal": "vss_core",
+      "kind": "ground",
+      "side": "south",
+      "index": 29,
+      "x": 2.007,
+      "y": 0.257,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_30",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "south",
+      "index": 30,
+      "x": 2.257,
+      "y": 0.257,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 9
+    },
+    {
+      "id": "pad_31",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "south",
+      "index": 31,
+      "x": 2.507,
+      "y": 0.257,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 10
+    },
+    {
+      "id": "pad_32",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "south",
+      "index": 32,
+      "x": 2.757,
+      "y": 0.257,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 11
+    },
+    {
+      "id": "pad_33",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "west",
+      "index": 33,
+      "x": 0.257,
+      "y": 0.257,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 12
+    },
+    {
+      "id": "pad_34",
+      "signal": "vss_core",
+      "kind": "ground",
+      "side": "west",
+      "index": 34,
+      "x": 0.257,
+      "y": 0.507,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_35",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "west",
+      "index": 35,
+      "x": 0.257,
+      "y": 0.757,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 13
+    },
+    {
+      "id": "pad_36",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "west",
+      "index": 36,
+      "x": 0.257,
+      "y": 1.0070000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 14
+    },
+    {
+      "id": "pad_37",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "west",
+      "index": 37,
+      "x": 0.257,
+      "y": 1.2570000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 15
+    },
+    {
+      "id": "pad_38",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "west",
+      "index": 38,
+      "x": 0.257,
+      "y": 1.5070000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 16
+    },
+    {
+      "id": "pad_39",
+      "signal": "vdd_core",
+      "kind": "power",
+      "side": "west",
+      "index": 39,
+      "x": 0.257,
+      "y": 1.7570000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_40",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "west",
+      "index": 40,
+      "x": 0.257,
+      "y": 2.007,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 17
+    },
+    {
+      "id": "pad_41",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "west",
+      "index": 41,
+      "x": 0.257,
+      "y": 2.257,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 18
+    },
+    {
+      "id": "pad_42",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "west",
+      "index": 42,
+      "x": 0.257,
+      "y": 2.507,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 19
+    },
+    {
+      "id": "pad_43",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "west",
+      "index": 43,
+      "x": 0.257,
+      "y": 2.757,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 20
+    },
+    {
+      "id": "pad_44",
+      "signal": "vss_core",
+      "kind": "ground",
+      "side": "north",
+      "index": 44,
+      "x": 0.257,
+      "y": 2.8230000000000004,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_45",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "north",
+      "index": 45,
+      "x": 0.507,
+      "y": 2.8230000000000004,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 21
+    },
+    {
+      "id": "pad_46",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "north",
+      "index": 46,
+      "x": 0.757,
+      "y": 2.8230000000000004,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 22
+    },
+    {
+      "id": "pad_47",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "north",
+      "index": 47,
+      "x": 1.0070000000000001,
+      "y": 2.8230000000000004,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 23
+    },
+    {
+      "id": "pad_48",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "north",
+      "index": 48,
+      "x": 1.2570000000000001,
+      "y": 2.8230000000000004,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 24
+    },
+    {
+      "id": "pad_49",
+      "signal": "vdd_core",
+      "kind": "power",
+      "side": "north",
+      "index": 49,
+      "x": 1.5070000000000001,
+      "y": 2.8230000000000004,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_50",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "north",
+      "index": 50,
+      "x": 1.7570000000000001,
+      "y": 2.8230000000000004,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 25
+    },
+    {
+      "id": "pad_51",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "north",
+      "index": 51,
+      "x": 2.007,
+      "y": 2.8230000000000004,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 26
+    },
+    {
+      "id": "pad_52",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "north",
+      "index": 52,
+      "x": 2.257,
+      "y": 2.8230000000000004,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 27
+    },
+    {
+      "id": "pad_53",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "north",
+      "index": 53,
+      "x": 2.507,
+      "y": 2.8230000000000004,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 28
+    },
+    {
+      "id": "pad_54",
+      "signal": "vss_core",
+      "kind": "ground",
+      "side": "north",
+      "index": 54,
+      "x": 2.757,
+      "y": 2.8230000000000004,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_55",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "east",
+      "index": 55,
+      "x": 2.8230000000000004,
+      "y": 0.257,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 29
+    },
+    {
+      "id": "pad_56",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "east",
+      "index": 56,
+      "x": 2.8230000000000004,
+      "y": 0.507,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 30
+    },
+    {
+      "id": "pad_57",
+      "signal": "ddr_dq0",
+      "kind": "signal",
+      "side": "east",
+      "index": 57,
+      "x": 2.8230000000000004,
+      "y": 0.757,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr",
+      "bit": 31
+    },
+    {
+      "id": "pad_58",
+      "signal": "ddr_clk0",
+      "kind": "clock",
+      "side": "east",
+      "index": 58,
+      "x": 2.8230000000000004,
+      "y": 1.0070000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr"
+    },
+    {
+      "id": "pad_59",
+      "signal": "vss_core",
+      "kind": "ground",
+      "side": "east",
+      "index": 59,
+      "x": 2.8230000000000004,
+      "y": 1.2570000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_60",
+      "signal": "ddr_cke0",
+      "kind": "signal",
+      "side": "east",
+      "index": 60,
+      "x": 2.8230000000000004,
+      "y": 1.5070000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr"
+    },
+    {
+      "id": "pad_61",
+      "signal": "ddr_cs0",
+      "kind": "signal",
+      "side": "east",
+      "index": 61,
+      "x": 2.8230000000000004,
+      "y": 1.7570000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "ddr"
+    },
+    {
+      "id": "pad_62",
+      "signal": "irq",
+      "kind": "signal",
+      "side": "east",
+      "index": 62,
+      "x": 2.8230000000000004,
+      "y": 2.007,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "plic",
+      "bit": 0
+    },
+    {
+      "id": "pad_63",
+      "signal": "irq",
+      "kind": "signal",
+      "side": "east",
+      "index": 63,
+      "x": 2.8230000000000004,
+      "y": 2.257,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "plic",
+      "bit": 1
+    },
+    {
+      "id": "pad_64",
+      "signal": "vdd_core",
+      "kind": "power",
+      "side": "east",
+      "index": 64,
+      "x": 2.8230000000000004,
+      "y": 2.507,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_65",
+      "signal": "irq",
+      "kind": "signal",
+      "side": "east",
+      "index": 65,
+      "x": 2.8230000000000004,
+      "y": 2.757,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "plic",
+      "bit": 2
+    },
+    {
+      "id": "pad_66",
+      "signal": "irq",
+      "kind": "signal",
+      "side": "south",
+      "index": 66,
+      "x": 0.257,
+      "y": 0.377,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "plic",
+      "bit": 3
+    },
+    {
+      "id": "pad_67",
+      "signal": "irq",
+      "kind": "signal",
+      "side": "south",
+      "index": 67,
+      "x": 0.507,
+      "y": 0.377,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "plic",
+      "bit": 4
+    },
+    {
+      "id": "pad_68",
+      "signal": "irq",
+      "kind": "signal",
+      "side": "south",
+      "index": 68,
+      "x": 0.757,
+      "y": 0.377,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "plic",
+      "bit": 5
+    },
+    {
+      "id": "pad_69",
+      "signal": "vdd_core",
+      "kind": "power",
+      "side": "south",
+      "index": 69,
+      "x": 1.0070000000000001,
+      "y": 0.377,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_70",
+      "signal": "irq",
+      "kind": "signal",
+      "side": "south",
+      "index": 70,
+      "x": 1.2570000000000001,
+      "y": 0.377,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "plic",
+      "bit": 6
+    },
+    {
+      "id": "pad_71",
+      "signal": "irq",
+      "kind": "signal",
+      "side": "south",
+      "index": 71,
+      "x": 1.5070000000000001,
+      "y": 0.377,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "plic",
+      "bit": 7
+    },
+    {
+      "id": "pad_72",
+      "signal": "irq",
+      "kind": "signal",
+      "side": "south",
+      "index": 72,
+      "x": 1.7570000000000001,
+      "y": 0.377,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "plic",
+      "bit": 8
+    },
+    {
+      "id": "pad_73",
+      "signal": "irq",
+      "kind": "signal",
+      "side": "south",
+      "index": 73,
+      "x": 2.007,
+      "y": 0.377,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "plic",
+      "bit": 9
+    },
+    {
+      "id": "pad_74",
+      "signal": "vss_core",
+      "kind": "ground",
+      "side": "south",
+      "index": 74,
+      "x": 2.257,
+      "y": 0.377,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_75",
+      "signal": "irq",
+      "kind": "signal",
+      "side": "south",
+      "index": 75,
+      "x": 2.507,
+      "y": 0.377,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "plic",
+      "bit": 10
+    },
+    {
+      "id": "pad_76",
+      "signal": "irq",
+      "kind": "signal",
+      "side": "south",
+      "index": 76,
+      "x": 2.757,
+      "y": 0.377,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "plic",
+      "bit": 11
+    },
+    {
+      "id": "pad_77",
+      "signal": "irq",
+      "kind": "signal",
+      "side": "west",
+      "index": 77,
+      "x": 0.377,
+      "y": 0.257,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "plic",
+      "bit": 12
+    },
+    {
+      "id": "pad_78",
+      "signal": "irq",
+      "kind": "signal",
+      "side": "west",
+      "index": 78,
+      "x": 0.377,
+      "y": 0.507,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "plic",
+      "bit": 13
+    },
+    {
+      "id": "pad_79",
+      "signal": "vss_core",
+      "kind": "ground",
+      "side": "west",
+      "index": 79,
+      "x": 0.377,
+      "y": 0.757,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_80",
+      "signal": "irq",
+      "kind": "signal",
+      "side": "west",
+      "index": 80,
+      "x": 0.377,
+      "y": 1.0070000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "plic",
+      "bit": 14
+    },
+    {
+      "id": "pad_81",
+      "signal": "irq",
+      "kind": "signal",
+      "side": "west",
+      "index": 81,
+      "x": 0.377,
+      "y": 1.2570000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "plic",
+      "bit": 15
+    },
+    {
+      "id": "pad_82",
+      "signal": "uart",
+      "kind": "signal",
+      "side": "west",
+      "index": 82,
+      "x": 0.377,
+      "y": 1.5070000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "uart"
+    },
+    {
+      "id": "pad_83",
+      "signal": "spi",
+      "kind": "signal",
+      "side": "west",
+      "index": 83,
+      "x": 0.377,
+      "y": 1.7570000000000001,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "spi"
+    },
+    {
+      "id": "pad_84",
+      "signal": "vdd_core",
+      "kind": "power",
+      "side": "west",
+      "index": 84,
+      "x": 0.377,
+      "y": 2.007,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_85",
+      "signal": "debug",
+      "kind": "signal",
+      "side": "west",
+      "index": 85,
+      "x": 0.377,
+      "y": 2.257,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "debug"
+    },
+    {
+      "id": "pad_86",
+      "signal": "clk",
+      "kind": "clock",
+      "side": "west",
+      "index": 86,
+      "x": 0.377,
+      "y": 2.507,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "clock"
+    },
+    {
+      "id": "pad_87",
+      "signal": "reset_n",
+      "kind": "reset",
+      "side": "west",
+      "index": 87,
+      "x": 0.377,
+      "y": 2.757,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "reset"
+    }
+  ],
+  "floorplan": {
+    "die": {
+      "x": 0,
+      "y": 0,
+      "widthMm": 3.2000000000000006,
+      "heightMm": 3.2000000000000006
+    },
+    "core": {
+      "x": 0.26400000000000007,
+      "y": 0.26400000000000007,
+      "widthMm": 2.6720000000000006,
+      "heightMm": 2.6720000000000006
+    },
+    "padRingMm": 0.26400000000000007,
+    "utilization": 0.4114525440137687,
+    "powerGrid": [
+      {
+        "layer": "topMetal1",
+        "direction": "horizontal",
+        "widthMm": 0.004,
+        "pitchMm": 0.3,
+        "count": 8
+      },
+      {
+        "layer": "topMetal2",
+        "direction": "vertical",
+        "widthMm": 0.004,
+        "pitchMm": 0.3,
+        "count": 8
+      }
+    ],
+    "sealRingMm": 0.01
+  },
+  "estimates": {
+    "blockAreaMm2": 2.9375999999999998,
+    "dieAreaMm2": 10.240000000000004,
+    "coreUtilization": 0.4114525440137687,
+    "powerMw": {
+      "dynamic": 163,
+      "leakage": 5.8751999999999995,
+      "total": 168.8752
+    },
+    "clockMHz": 600,
+    "peakGops": 1228.8,
+    "peakGopsPerW": 7276.379243370252,
+    "energyPjPerMac": 0.27486197916666666,
+    "basis": "Architectural estimate: block areas from the declared macro/IP assumptions, dynamic power from activity-scaled block budgets, leakage at 2 mW/mm² (1.2 V, 25 °C, 130 nm). Not characterised, not extracted, not signoff."
+  },
+  "benchPlan": {
+    "name": "INT8 GEMM + ReLU inference kernel",
+    "workload": "16×16×16 matrix multiplication with ReLU activation, four seeds",
+    "vectors": 4,
+    "matrix": {
+      "m": 16,
+      "n": 16,
+      "k": 16
+    },
+    "dtype": "int8",
+    "program": "bench/program.hex",
+    "vectorsFile": "bench/vectors.json"
+  },
+  "shapes": [
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 2,
+      "y0": 2,
+      "x1": 3198.000000000001,
+      "y1": 4
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 2,
+      "y0": 3196.0000000000005,
+      "x1": 3198.000000000001,
+      "y1": 3198.000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 2,
+      "y0": 2,
+      "x1": 4,
+      "y1": 3198.000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 3196.0000000000005,
+      "y0": 2,
+      "x1": 3198.000000000001,
+      "y1": 3198.000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 9,
+        "datatype": 0
+      },
+      "x0": 10,
+      "y0": 10,
+      "x1": 3190.000000000001,
+      "y1": 20
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 9,
+        "datatype": 0
+      },
+      "x0": 10,
+      "y0": 3180.0000000000005,
+      "x1": 3190.000000000001,
+      "y1": 3190.000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 9,
+        "datatype": 0
+      },
+      "x0": 10,
+      "y0": 10,
+      "x1": 20,
+      "y1": 3190.000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 9,
+        "datatype": 0
+      },
+      "x0": 3180.0000000000005,
+      "y0": 10,
+      "x1": 3190.000000000001,
+      "y1": 3190.000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 1882.7985569586824,
+      "y0": 264.00000000000006,
+      "x1": 2872.4509023335027,
+      "y1": 1253.6523453748202
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "cpu",
+      "x": 2377.6247296460924,
+      "y": 758.8261726874101
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 1078.4164532370442,
+      "y0": 1523.0758130451402,
+      "x1": 1516.9970515043074,
+      "y1": 1888.5596449345264
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "interconnect",
+      "x": 1297.7067523706758,
+      "y": 1705.8177289898333
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 10,
+        "datatype": 0
+      },
+      "x0": 264.00000000000006,
+      "y0": 1523.0758130451402,
+      "x1": 611.2082266185222,
+      "y1": 1926.8680888371475
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "sram",
+      "x": 437.6041133092611,
+      "y": 1724.9719509411439
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 10,
+        "datatype": 0
+      },
+      "x0": 2480.6463027637624,
+      "y0": 1523.0758130451402,
+      "x1": 2923.6812900954624,
+      "y1": 1839.5293754249265
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "rom",
+      "x": 2702.1637964296124,
+      "y": 1681.3025942350332
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 264.00000000000006,
+      "y0": 1986.8680888371475,
+      "x1": 548.6049894151543,
+      "y1": 2271.473078252302
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "npu",
+      "x": 406.3024947075772,
+      "y": 2129.1705835447246
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 10,
+        "datatype": 0
+      },
+      "x0": 671.2082266185221,
+      "y0": 1523.0758130451402,
+      "x1": 1018.4164532370442,
+      "y1": 1926.8680888371475
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "npu_sram",
+      "x": 844.8123399277831,
+      "y": 1724.9719509411439
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 264.00000000000006,
+      "y0": 264.00000000000006,
+      "x1": 1822.7985569586824,
+      "y1": 1463.0758130451402
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr",
+      "x": 1043.3992784793413,
+      "y": 863.5379065225701
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 2278.6249536577066,
+      "y0": 1986.8680888371475,
+      "x1": 2416.8915333464493,
+      "y1": 2093.226996290027
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio",
+      "x": 2347.7582435020777,
+      "y": 2040.0475425635873
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 608.6049894151541,
+      "y0": 1986.8680888371475,
+      "x1": 941.5950086967783,
+      "y1": 2243.01425751532
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "uart",
+      "x": 775.0999990559662,
+      "y": 2114.941173176234
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 1001.5950086967785,
+      "y0": 1986.8680888371475,
+      "x1": 1307.6611299651006,
+      "y1": 2222.303566735857
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "spi",
+      "x": 1154.6280693309395,
+      "y": 2104.5858277865023
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 1672.3097375157479,
+      "y0": 1986.8680888371475,
+      "x1": 1927.260713195387,
+      "y1": 2182.9842239753316
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "watchdog",
+      "x": 1799.7852253555675,
+      "y": 2084.9261564062394
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 1576.9970515043071,
+      "y0": 1523.0758130451402,
+      "x1": 2003.1632714922641,
+      "y1": 1850.8959822666454
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "plic",
+      "x": 1790.0801614982856,
+      "y": 1686.9858976558928
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 1987.260713195387,
+      "y0": 1986.8680888371475,
+      "x1": 2218.624953657706,
+      "y1": 2164.84058150047
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "timer",
+      "x": 2102.9428334265467,
+      "y": 2075.8543351688086
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 1367.6611299651006,
+      "y0": 1986.8680888371475,
+      "x1": 1612.3097375157479,
+      "y1": 2209.2759138831902
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "clock",
+      "x": 1489.9854337404245,
+      "y": 2098.072001360169
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 2063.163271492264,
+      "y0": 1523.0758130451402,
+      "x1": 2420.646302763762,
+      "y1": 1848.0603869283202
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "debug",
+      "x": 2241.904787128013,
+      "y": 1685.5680999867302
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 264.00000000000006,
+      "y0": 414.00000000000006,
+      "x1": 2936.000000000001,
+      "y1": 418.00000000000006
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 264.00000000000006,
+      "y0": 714,
+      "x1": 2936.000000000001,
+      "y1": 718
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 264.00000000000006,
+      "y0": 1014,
+      "x1": 2936.000000000001,
+      "y1": 1018
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 264.00000000000006,
+      "y0": 1314,
+      "x1": 2936.000000000001,
+      "y1": 1318
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 264.00000000000006,
+      "y0": 1614,
+      "x1": 2936.000000000001,
+      "y1": 1618
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 264.00000000000006,
+      "y0": 1914.0000000000002,
+      "x1": 2936.000000000001,
+      "y1": 1918.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 264.00000000000006,
+      "y0": 2214,
+      "x1": 2936.000000000001,
+      "y1": 2218
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 264.00000000000006,
+      "y0": 2514,
+      "x1": 2936.000000000001,
+      "y1": 2518
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 264.00000000000006,
+      "y0": 2813.9999999999995,
+      "x1": 2936.000000000001,
+      "y1": 2817.9999999999995
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 414.00000000000006,
+      "y0": 264.00000000000006,
+      "x1": 418.00000000000006,
+      "y1": 2936.000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 714,
+      "y0": 264.00000000000006,
+      "x1": 718,
+      "y1": 2936.000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1014,
+      "y0": 264.00000000000006,
+      "x1": 1018,
+      "y1": 2936.000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1314,
+      "y0": 264.00000000000006,
+      "x1": 1318,
+      "y1": 2936.000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1614,
+      "y0": 264.00000000000006,
+      "x1": 1618,
+      "y1": 2936.000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1914.0000000000002,
+      "y0": 264.00000000000006,
+      "x1": 1918.0000000000002,
+      "y1": 2936.000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2214,
+      "y0": 264.00000000000006,
+      "x1": 2218,
+      "y1": 2936.000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2514,
+      "y0": 264.00000000000006,
+      "x1": 2518,
+      "y1": 2936.000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2813.9999999999995,
+      "y0": 264.00000000000006,
+      "x1": 2817.9999999999995,
+      "y1": 2936.000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 264.00000000000006,
+      "y0": 264.00000000000006,
+      "x1": 2936.000000000001,
+      "y1": 274.00000000000006
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 264.00000000000006,
+      "y0": 2926.000000000001,
+      "x1": 2936.000000000001,
+      "y1": 2936.000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 264.00000000000006,
+      "y0": 264.00000000000006,
+      "x1": 274.00000000000006,
+      "y1": 2936.000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 2926.000000000001,
+      "y0": 264.00000000000006,
+      "x1": 2936.000000000001,
+      "y1": 2936.000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 30,
+        "datatype": 0
+      },
+      "x0": 284.0000000000001,
+      "y0": 851.8400000000001,
+      "x1": 2916.000000000001,
+      "y1": 852.4400000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 67,
+        "datatype": 0
+      },
+      "x0": 284.0000000000001,
+      "y0": 2348.1600000000008,
+      "x1": 2916.000000000001,
+      "y1": 2348.7600000000007
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 50,
+        "datatype": 0
+      },
+      "x0": 1600.0000000000002,
+      "y0": 284.0000000000001,
+      "x1": 1600.6000000000001,
+      "y1": 2916.000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 217,
+      "y0": 2903.0000000000005,
+      "x1": 297,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 217,
+      "y0": 2903.0000000000005,
+      "x1": 297,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio",
+      "x": 257,
+      "y": 2943.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 467,
+      "y0": 2903.0000000000005,
+      "x1": 547,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 467,
+      "y0": 2903.0000000000005,
+      "x1": 547,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio",
+      "x": 507,
+      "y": 2943.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 717,
+      "y0": 2903.0000000000005,
+      "x1": 797,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 717,
+      "y0": 2903.0000000000005,
+      "x1": 797,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio",
+      "x": 757,
+      "y": 2943.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 967.0000000000001,
+      "y0": 2903.0000000000005,
+      "x1": 1047.0000000000002,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 967.0000000000001,
+      "y0": 2903.0000000000005,
+      "x1": 1047.0000000000002,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio",
+      "x": 1007.0000000000001,
+      "y": 2943.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1217,
+      "y0": 2903.0000000000005,
+      "x1": 1297.0000000000002,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1217,
+      "y0": 2903.0000000000005,
+      "x1": 1297.0000000000002,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vdd_core",
+      "x": 1257.0000000000002,
+      "y": 2943.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1467,
+      "y0": 2903.0000000000005,
+      "x1": 1547.0000000000002,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1467,
+      "y0": 2903.0000000000005,
+      "x1": 1547.0000000000002,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio",
+      "x": 1507.0000000000002,
+      "y": 2943.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1717,
+      "y0": 2903.0000000000005,
+      "x1": 1797.0000000000002,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1717,
+      "y0": 2903.0000000000005,
+      "x1": 1797.0000000000002,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio",
+      "x": 1757.0000000000002,
+      "y": 2943.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1967,
+      "y0": 2903.0000000000005,
+      "x1": 2047.0000000000002,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1967,
+      "y0": 2903.0000000000005,
+      "x1": 2047.0000000000002,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio",
+      "x": 2007.0000000000002,
+      "y": 2943.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2217,
+      "y0": 2903.0000000000005,
+      "x1": 2297,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2217,
+      "y0": 2903.0000000000005,
+      "x1": 2297,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio",
+      "x": 2257,
+      "y": 2943.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2467,
+      "y0": 2903.0000000000005,
+      "x1": 2547,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2467,
+      "y0": 2903.0000000000005,
+      "x1": 2547,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vss_core",
+      "x": 2507,
+      "y": 2943.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2717,
+      "y0": 2903.0000000000005,
+      "x1": 2797,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2717,
+      "y0": 2903.0000000000005,
+      "x1": 2797,
+      "y1": 2983.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio",
+      "x": 2757,
+      "y": 2943.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2903.0000000000005,
+      "y0": 217,
+      "x1": 2983.0000000000005,
+      "y1": 297
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2903.0000000000005,
+      "y0": 217,
+      "x1": 2983.0000000000005,
+      "y1": 297
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio",
+      "x": 2943.0000000000005,
+      "y": 257
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2903.0000000000005,
+      "y0": 467,
+      "x1": 2983.0000000000005,
+      "y1": 547
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2903.0000000000005,
+      "y0": 467,
+      "x1": 2983.0000000000005,
+      "y1": 547
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio",
+      "x": 2943.0000000000005,
+      "y": 507
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2903.0000000000005,
+      "y0": 717,
+      "x1": 2983.0000000000005,
+      "y1": 797
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2903.0000000000005,
+      "y0": 717,
+      "x1": 2983.0000000000005,
+      "y1": 797
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio",
+      "x": 2943.0000000000005,
+      "y": 757
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2903.0000000000005,
+      "y0": 967.0000000000001,
+      "x1": 2983.0000000000005,
+      "y1": 1047.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2903.0000000000005,
+      "y0": 967.0000000000001,
+      "x1": 2983.0000000000005,
+      "y1": 1047.0000000000002
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vss_core",
+      "x": 2943.0000000000005,
+      "y": 1007.0000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2903.0000000000005,
+      "y0": 1217,
+      "x1": 2983.0000000000005,
+      "y1": 1297.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2903.0000000000005,
+      "y0": 1217,
+      "x1": 2983.0000000000005,
+      "y1": 1297.0000000000002
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio",
+      "x": 2943.0000000000005,
+      "y": 1257.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2903.0000000000005,
+      "y0": 1467,
+      "x1": 2983.0000000000005,
+      "y1": 1547.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2903.0000000000005,
+      "y0": 1467,
+      "x1": 2983.0000000000005,
+      "y1": 1547.0000000000002
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio",
+      "x": 2943.0000000000005,
+      "y": 1507.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2903.0000000000005,
+      "y0": 1717,
+      "x1": 2983.0000000000005,
+      "y1": 1797.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2903.0000000000005,
+      "y0": 1717,
+      "x1": 2983.0000000000005,
+      "y1": 1797.0000000000002
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio",
+      "x": 2943.0000000000005,
+      "y": 1757.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2903.0000000000005,
+      "y0": 1967,
+      "x1": 2983.0000000000005,
+      "y1": 2047.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2903.0000000000005,
+      "y0": 1967,
+      "x1": 2983.0000000000005,
+      "y1": 2047.0000000000002
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 2943.0000000000005,
+      "y": 2007.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2903.0000000000005,
+      "y0": 2217,
+      "x1": 2983.0000000000005,
+      "y1": 2297
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2903.0000000000005,
+      "y0": 2217,
+      "x1": 2983.0000000000005,
+      "y1": 2297
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vdd_core",
+      "x": 2943.0000000000005,
+      "y": 2257
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2903.0000000000005,
+      "y0": 2467,
+      "x1": 2983.0000000000005,
+      "y1": 2547
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2903.0000000000005,
+      "y0": 2467,
+      "x1": 2983.0000000000005,
+      "y1": 2547
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 2943.0000000000005,
+      "y": 2507
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2903.0000000000005,
+      "y0": 2717,
+      "x1": 2983.0000000000005,
+      "y1": 2797
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2903.0000000000005,
+      "y0": 2717,
+      "x1": 2983.0000000000005,
+      "y1": 2797
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 2943.0000000000005,
+      "y": 2757
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 217,
+      "y0": 217,
+      "x1": 297,
+      "y1": 297
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 217,
+      "y0": 217,
+      "x1": 297,
+      "y1": 297
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 257,
+      "y": 257
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 467,
+      "y0": 217,
+      "x1": 547,
+      "y1": 297
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 467,
+      "y0": 217,
+      "x1": 547,
+      "y1": 297
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 507,
+      "y": 257
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 717,
+      "y0": 217,
+      "x1": 797,
+      "y1": 297
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 717,
+      "y0": 217,
+      "x1": 797,
+      "y1": 297
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vdd_core",
+      "x": 757,
+      "y": 257
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 967.0000000000001,
+      "y0": 217,
+      "x1": 1047.0000000000002,
+      "y1": 297
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 967.0000000000001,
+      "y0": 217,
+      "x1": 1047.0000000000002,
+      "y1": 297
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 1007.0000000000001,
+      "y": 257
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1217,
+      "y0": 217,
+      "x1": 1297.0000000000002,
+      "y1": 297
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1217,
+      "y0": 217,
+      "x1": 1297.0000000000002,
+      "y1": 297
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 1257.0000000000002,
+      "y": 257
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1467,
+      "y0": 217,
+      "x1": 1547.0000000000002,
+      "y1": 297
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1467,
+      "y0": 217,
+      "x1": 1547.0000000000002,
+      "y1": 297
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 1507.0000000000002,
+      "y": 257
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1717,
+      "y0": 217,
+      "x1": 1797.0000000000002,
+      "y1": 297
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1717,
+      "y0": 217,
+      "x1": 1797.0000000000002,
+      "y1": 297
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 1757.0000000000002,
+      "y": 257
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1967,
+      "y0": 217,
+      "x1": 2047.0000000000002,
+      "y1": 297
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1967,
+      "y0": 217,
+      "x1": 2047.0000000000002,
+      "y1": 297
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vss_core",
+      "x": 2007.0000000000002,
+      "y": 257
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2217,
+      "y0": 217,
+      "x1": 2297,
+      "y1": 297
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2217,
+      "y0": 217,
+      "x1": 2297,
+      "y1": 297
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 2257,
+      "y": 257
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2467,
+      "y0": 217,
+      "x1": 2547,
+      "y1": 297
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2467,
+      "y0": 217,
+      "x1": 2547,
+      "y1": 297
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 2507,
+      "y": 257
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2717,
+      "y0": 217,
+      "x1": 2797,
+      "y1": 297
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2717,
+      "y0": 217,
+      "x1": 2797,
+      "y1": 297
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 2757,
+      "y": 257
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 217,
+      "y0": 217,
+      "x1": 297,
+      "y1": 297
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 217,
+      "y0": 217,
+      "x1": 297,
+      "y1": 297
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 257,
+      "y": 257
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 217,
+      "y0": 467,
+      "x1": 297,
+      "y1": 547
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 217,
+      "y0": 467,
+      "x1": 297,
+      "y1": 547
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vss_core",
+      "x": 257,
+      "y": 507
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 217,
+      "y0": 717,
+      "x1": 297,
+      "y1": 797
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 217,
+      "y0": 717,
+      "x1": 297,
+      "y1": 797
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 257,
+      "y": 757
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 217,
+      "y0": 967.0000000000001,
+      "x1": 297,
+      "y1": 1047.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 217,
+      "y0": 967.0000000000001,
+      "x1": 297,
+      "y1": 1047.0000000000002
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 257,
+      "y": 1007.0000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 217,
+      "y0": 1217,
+      "x1": 297,
+      "y1": 1297.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 217,
+      "y0": 1217,
+      "x1": 297,
+      "y1": 1297.0000000000002
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 257,
+      "y": 1257.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 217,
+      "y0": 1467,
+      "x1": 297,
+      "y1": 1547.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 217,
+      "y0": 1467,
+      "x1": 297,
+      "y1": 1547.0000000000002
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 257,
+      "y": 1507.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 217,
+      "y0": 1717,
+      "x1": 297,
+      "y1": 1797.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 217,
+      "y0": 1717,
+      "x1": 297,
+      "y1": 1797.0000000000002
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vdd_core",
+      "x": 257,
+      "y": 1757.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 217,
+      "y0": 1967,
+      "x1": 297,
+      "y1": 2047.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 217,
+      "y0": 1967,
+      "x1": 297,
+      "y1": 2047.0000000000002
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 257,
+      "y": 2007.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 217,
+      "y0": 2217,
+      "x1": 297,
+      "y1": 2297
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 217,
+      "y0": 2217,
+      "x1": 297,
+      "y1": 2297
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 257,
+      "y": 2257
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 217,
+      "y0": 2467,
+      "x1": 297,
+      "y1": 2547
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 217,
+      "y0": 2467,
+      "x1": 297,
+      "y1": 2547
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 257,
+      "y": 2507
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 217,
+      "y0": 2717,
+      "x1": 297,
+      "y1": 2797
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 217,
+      "y0": 2717,
+      "x1": 297,
+      "y1": 2797
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 257,
+      "y": 2757
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 217,
+      "y0": 2783.0000000000005,
+      "x1": 297,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 217,
+      "y0": 2783.0000000000005,
+      "x1": 297,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vss_core",
+      "x": 257,
+      "y": 2823.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 467,
+      "y0": 2783.0000000000005,
+      "x1": 547,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 467,
+      "y0": 2783.0000000000005,
+      "x1": 547,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 507,
+      "y": 2823.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 717,
+      "y0": 2783.0000000000005,
+      "x1": 797,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 717,
+      "y0": 2783.0000000000005,
+      "x1": 797,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 757,
+      "y": 2823.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 967.0000000000001,
+      "y0": 2783.0000000000005,
+      "x1": 1047.0000000000002,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 967.0000000000001,
+      "y0": 2783.0000000000005,
+      "x1": 1047.0000000000002,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 1007.0000000000001,
+      "y": 2823.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1217,
+      "y0": 2783.0000000000005,
+      "x1": 1297.0000000000002,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1217,
+      "y0": 2783.0000000000005,
+      "x1": 1297.0000000000002,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 1257.0000000000002,
+      "y": 2823.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1467,
+      "y0": 2783.0000000000005,
+      "x1": 1547.0000000000002,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1467,
+      "y0": 2783.0000000000005,
+      "x1": 1547.0000000000002,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vdd_core",
+      "x": 1507.0000000000002,
+      "y": 2823.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1717,
+      "y0": 2783.0000000000005,
+      "x1": 1797.0000000000002,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1717,
+      "y0": 2783.0000000000005,
+      "x1": 1797.0000000000002,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 1757.0000000000002,
+      "y": 2823.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1967,
+      "y0": 2783.0000000000005,
+      "x1": 2047.0000000000002,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1967,
+      "y0": 2783.0000000000005,
+      "x1": 2047.0000000000002,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 2007.0000000000002,
+      "y": 2823.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2217,
+      "y0": 2783.0000000000005,
+      "x1": 2297,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2217,
+      "y0": 2783.0000000000005,
+      "x1": 2297,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 2257,
+      "y": 2823.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2467,
+      "y0": 2783.0000000000005,
+      "x1": 2547,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2467,
+      "y0": 2783.0000000000005,
+      "x1": 2547,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 2507,
+      "y": 2823.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2717,
+      "y0": 2783.0000000000005,
+      "x1": 2797,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2717,
+      "y0": 2783.0000000000005,
+      "x1": 2797,
+      "y1": 2863.0000000000005
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vss_core",
+      "x": 2757,
+      "y": 2823.0000000000005
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2783.0000000000005,
+      "y0": 217,
+      "x1": 2863.0000000000005,
+      "y1": 297
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2783.0000000000005,
+      "y0": 217,
+      "x1": 2863.0000000000005,
+      "y1": 297
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 2823.0000000000005,
+      "y": 257
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2783.0000000000005,
+      "y0": 467,
+      "x1": 2863.0000000000005,
+      "y1": 547
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2783.0000000000005,
+      "y0": 467,
+      "x1": 2863.0000000000005,
+      "y1": 547
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 2823.0000000000005,
+      "y": 507
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2783.0000000000005,
+      "y0": 717,
+      "x1": 2863.0000000000005,
+      "y1": 797
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2783.0000000000005,
+      "y0": 717,
+      "x1": 2863.0000000000005,
+      "y1": 797
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_dq0",
+      "x": 2823.0000000000005,
+      "y": 757
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2783.0000000000005,
+      "y0": 967.0000000000001,
+      "x1": 2863.0000000000005,
+      "y1": 1047.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2783.0000000000005,
+      "y0": 967.0000000000001,
+      "x1": 2863.0000000000005,
+      "y1": 1047.0000000000002
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_clk0",
+      "x": 2823.0000000000005,
+      "y": 1007.0000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2783.0000000000005,
+      "y0": 1217,
+      "x1": 2863.0000000000005,
+      "y1": 1297.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2783.0000000000005,
+      "y0": 1217,
+      "x1": 2863.0000000000005,
+      "y1": 1297.0000000000002
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vss_core",
+      "x": 2823.0000000000005,
+      "y": 1257.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2783.0000000000005,
+      "y0": 1467,
+      "x1": 2863.0000000000005,
+      "y1": 1547.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2783.0000000000005,
+      "y0": 1467,
+      "x1": 2863.0000000000005,
+      "y1": 1547.0000000000002
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_cke0",
+      "x": 2823.0000000000005,
+      "y": 1507.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2783.0000000000005,
+      "y0": 1717,
+      "x1": 2863.0000000000005,
+      "y1": 1797.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2783.0000000000005,
+      "y0": 1717,
+      "x1": 2863.0000000000005,
+      "y1": 1797.0000000000002
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "ddr_cs0",
+      "x": 2823.0000000000005,
+      "y": 1757.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2783.0000000000005,
+      "y0": 1967,
+      "x1": 2863.0000000000005,
+      "y1": 2047.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2783.0000000000005,
+      "y0": 1967,
+      "x1": 2863.0000000000005,
+      "y1": 2047.0000000000002
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "irq",
+      "x": 2823.0000000000005,
+      "y": 2007.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2783.0000000000005,
+      "y0": 2217,
+      "x1": 2863.0000000000005,
+      "y1": 2297
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2783.0000000000005,
+      "y0": 2217,
+      "x1": 2863.0000000000005,
+      "y1": 2297
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "irq",
+      "x": 2823.0000000000005,
+      "y": 2257
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2783.0000000000005,
+      "y0": 2467,
+      "x1": 2863.0000000000005,
+      "y1": 2547
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2783.0000000000005,
+      "y0": 2467,
+      "x1": 2863.0000000000005,
+      "y1": 2547
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vdd_core",
+      "x": 2823.0000000000005,
+      "y": 2507
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2783.0000000000005,
+      "y0": 2717,
+      "x1": 2863.0000000000005,
+      "y1": 2797
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2783.0000000000005,
+      "y0": 2717,
+      "x1": 2863.0000000000005,
+      "y1": 2797
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "irq",
+      "x": 2823.0000000000005,
+      "y": 2757
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 217,
+      "y0": 337,
+      "x1": 297,
+      "y1": 417
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 217,
+      "y0": 337,
+      "x1": 297,
+      "y1": 417
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "irq",
+      "x": 257,
+      "y": 377
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 467,
+      "y0": 337,
+      "x1": 547,
+      "y1": 417
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 467,
+      "y0": 337,
+      "x1": 547,
+      "y1": 417
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "irq",
+      "x": 507,
+      "y": 377
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 717,
+      "y0": 337,
+      "x1": 797,
+      "y1": 417
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 717,
+      "y0": 337,
+      "x1": 797,
+      "y1": 417
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "irq",
+      "x": 757,
+      "y": 377
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 967.0000000000001,
+      "y0": 337,
+      "x1": 1047.0000000000002,
+      "y1": 417
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 967.0000000000001,
+      "y0": 337,
+      "x1": 1047.0000000000002,
+      "y1": 417
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vdd_core",
+      "x": 1007.0000000000001,
+      "y": 377
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1217,
+      "y0": 337,
+      "x1": 1297.0000000000002,
+      "y1": 417
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1217,
+      "y0": 337,
+      "x1": 1297.0000000000002,
+      "y1": 417
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "irq",
+      "x": 1257.0000000000002,
+      "y": 377
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1467,
+      "y0": 337,
+      "x1": 1547.0000000000002,
+      "y1": 417
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1467,
+      "y0": 337,
+      "x1": 1547.0000000000002,
+      "y1": 417
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "irq",
+      "x": 1507.0000000000002,
+      "y": 377
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1717,
+      "y0": 337,
+      "x1": 1797.0000000000002,
+      "y1": 417
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1717,
+      "y0": 337,
+      "x1": 1797.0000000000002,
+      "y1": 417
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "irq",
+      "x": 1757.0000000000002,
+      "y": 377
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1967,
+      "y0": 337,
+      "x1": 2047.0000000000002,
+      "y1": 417
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1967,
+      "y0": 337,
+      "x1": 2047.0000000000002,
+      "y1": 417
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "irq",
+      "x": 2007.0000000000002,
+      "y": 377
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2217,
+      "y0": 337,
+      "x1": 2297,
+      "y1": 417
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2217,
+      "y0": 337,
+      "x1": 2297,
+      "y1": 417
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vss_core",
+      "x": 2257,
+      "y": 377
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2467,
+      "y0": 337,
+      "x1": 2547,
+      "y1": 417
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2467,
+      "y0": 337,
+      "x1": 2547,
+      "y1": 417
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "irq",
+      "x": 2507,
+      "y": 377
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 2717,
+      "y0": 337,
+      "x1": 2797,
+      "y1": 417
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 2717,
+      "y0": 337,
+      "x1": 2797,
+      "y1": 417
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "irq",
+      "x": 2757,
+      "y": 377
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 337,
+      "y0": 217,
+      "x1": 417,
+      "y1": 297
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 337,
+      "y0": 217,
+      "x1": 417,
+      "y1": 297
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "irq",
+      "x": 377,
+      "y": 257
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 337,
+      "y0": 467,
+      "x1": 417,
+      "y1": 547
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 337,
+      "y0": 467,
+      "x1": 417,
+      "y1": 547
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "irq",
+      "x": 377,
+      "y": 507
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 337,
+      "y0": 717,
+      "x1": 417,
+      "y1": 797
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 337,
+      "y0": 717,
+      "x1": 417,
+      "y1": 797
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vss_core",
+      "x": 377,
+      "y": 757
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 337,
+      "y0": 967.0000000000001,
+      "x1": 417,
+      "y1": 1047.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 337,
+      "y0": 967.0000000000001,
+      "x1": 417,
+      "y1": 1047.0000000000002
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "irq",
+      "x": 377,
+      "y": 1007.0000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 337,
+      "y0": 1217,
+      "x1": 417,
+      "y1": 1297.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 337,
+      "y0": 1217,
+      "x1": 417,
+      "y1": 1297.0000000000002
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "irq",
+      "x": 377,
+      "y": 1257.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 337,
+      "y0": 1467,
+      "x1": 417,
+      "y1": 1547.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 337,
+      "y0": 1467,
+      "x1": 417,
+      "y1": 1547.0000000000002
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "uart",
+      "x": 377,
+      "y": 1507.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 337,
+      "y0": 1717,
+      "x1": 417,
+      "y1": 1797.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 337,
+      "y0": 1717,
+      "x1": 417,
+      "y1": 1797.0000000000002
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "spi",
+      "x": 377,
+      "y": 1757.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 337,
+      "y0": 1967,
+      "x1": 417,
+      "y1": 2047.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 337,
+      "y0": 1967,
+      "x1": 417,
+      "y1": 2047.0000000000002
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vdd_core",
+      "x": 377,
+      "y": 2007.0000000000002
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 337,
+      "y0": 2217,
+      "x1": 417,
+      "y1": 2297
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 337,
+      "y0": 2217,
+      "x1": 417,
+      "y1": 2297
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "debug",
+      "x": 377,
+      "y": 2257
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 337,
+      "y0": 2467,
+      "x1": 417,
+      "y1": 2547
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 337,
+      "y0": 2467,
+      "x1": 417,
+      "y1": 2547
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "clk",
+      "x": 377,
+      "y": 2507
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 337,
+      "y0": 2717,
+      "x1": 417,
+      "y1": 2797
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 337,
+      "y0": 2717,
+      "x1": 417,
+      "y1": 2797
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "reset_n",
+      "x": 377,
+      "y": 2757
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "PHOTONIP / GRANIT REFERENCE",
+      "x": 20,
+      "y": 3180.0000000000005
+    }
+  ],
+  "notes": [
+    "This is an interoperable reference device, not a Granit product replica.",
+    "The CPU is a wrapper around a core-agnostic RV32IMC AXI4-Lite master; the core itself is an external IP choice.",
+    "The GDS is a floorplan with block footprints, pads, power grid and bus spines. It is not placed-and-routed.",
+    "Block areas and powers are architectural estimates; see estimates.basis."
+  ]
+}

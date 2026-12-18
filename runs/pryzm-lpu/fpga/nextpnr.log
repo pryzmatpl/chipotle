@@ -1,0 +1,1497 @@
+Info: Using uarch 'xilinx' for device 'xc7z010clg400-1'
+
+Info: Parsing XDC file...
+Warning: ignoring unsupported XDC option '-name' (on line 36)
+Warning: ignoring unsupported XDC option '-waveform' (on line 36)
+Info: Packing constants..
+Info: Inserting IO buffers..
+Info:     IO port 'status_valid' driven by OBUF '$iopadmap$pryzm_lpu_top_jtag_x.status_valid'
+Info:     IO port 'status_busy' driven by OBUF '$iopadmap$pryzm_lpu_top_jtag_x.status_busy'
+Info:     IO port 'rst_n' driven by IBUF '$iopadmap$pryzm_lpu_top_jtag_x.rst_n'
+Info:     IO port 'clk' driven by IBUF '$iopadmap$pryzm_lpu_top_jtag_x.clk'
+Info:     Constraining 'status_valid' to pad 'X127Y48/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'status_busy' to pad 'X127Y48/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'rst_n' to pad 'X127Y44/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'clk' to pad 'X127Y77/IOB_X0Y1.IOB33M.PAD'
+Info: Generating output buffer for '$iopadmap$pryzm_lpu_top_jtag_x.status_valid'
+Info: Generating output buffer for '$iopadmap$pryzm_lpu_top_jtag_x.status_busy'
+Info: Generating input buffer for '$iopadmap$pryzm_lpu_top_jtag_x.rst_n'
+Info: Generating input buffer for '$iopadmap$pryzm_lpu_top_jtag_x.clk'
+Info:     Created 4 PAD cells from:
+Info:              4x PAD
+Info: Preparing clocking...
+Info: Packing constants..
+Info: Packing IOLOGIC...
+Info: Packing cfg...
+Info: Packing PLLs...
+Info: Packing global buffers...
+Info:     Constrained BUFGCTRL '$auto$clkbufmap.cc:268:execute$235235' to bel 'X82Y56/BUFGCTRL_X0Y0.BUFGCTRL' based on dedicated routing
+Info: Packing Gigabit Transceivers..
+Info: Generating derived timing constraints...
+Info:     Derived frequency constraint of 50.0 MHz for net $auto$clkbufmap.cc:269:execute$235236
+Info:     Derived frequency constraint of 50.0 MHz for net u_lpu.clk
+Warning: Clock net 'u_scan.bscan_drck' has no timing constraint and will be timed at the default 50.00 MHz.
+Info: Packing MUX[789]s..
+Info: Packing carries..
+Info:    Grouped 2128 MUXCYs and 2128 XORCYs into 75 chains.
+Info:    Moved 70 shared LUTs driving carry S inputs into the carry site.
+Info:    Blasted 0 non-chain MUXCYs and 0 non-chain XORCYs to soft logic
+Info: Packing LUTs..
+Info:     Created 7544 SLICE_LUTX cells from:
+Info:           2214x LUT1
+Info:           2282x LUT2
+Info:            126x LUT3
+Info:            232x LUT4
+Info:           1941x LUT5
+Info:            749x LUT6
+Info: Packing DRAM..
+Info:    Transformed 0 tied-low DRAM address inputs to be tied-high
+Info: Packing BRAM..
+Info: BRAM cascade scan: 8 BRAM(s), 0 tie(s) seen, 0 dropped
+Info: Packing DSPs..
+Info:     Created 64 DSP48E1_DSP48E1 cells from:
+Info:             64x DSP48E1
+Info: Packing flipflops..
+Info:     Created 5725 SLICE_FFX cells from:
+Info:           1585x FDCE
+Info:           4140x FDRE
+Info: Constrained 3127 LUTFF pairs.
+Info: Checksum: 0x33bfbdb7
+
+Info: Device utilisation:
+Info: 	          SLICE_LUTX:    7544/  17600    42%
+Info: 	           SLICE_FFX:    5725/  35200    16%
+Info: 	              CARRY4:     535/   4400    12%
+Info: 	               HARD0:       0/    792     0%
+Info: 	             DSP48E1:      64/     80    80%
+Info: 	                 PAD:       4/    100     4%
+Info: 	       IOB33M_OUTBUF:       0/     48     0%
+Info: 	       IOB33S_OUTBUF:       0/     48     0%
+Info: 	        IOB33_OUTBUF:       2/    100     2%
+Info: 	     IOB33M_INBUF_EN:       0/     48     0%
+Info: 	     IOB33S_INBUF_EN:       0/     48     0%
+Info: 	      IOB33_INBUF_EN:       2/    100     2%
+Info: 	IOB33M_TERM_OVERRIDE:       0/     48     0%
+Info: 	IOB33S_TERM_OVERRIDE:       0/     48     0%
+Info: 	 IOB33_TERM_OVERRIDE:       0/    100     0%
+Info: 	       PULL_OR_KEEP1:       0/    196     0%
+Info: 	            IDELAYE2:       0/    100     0%
+Info: 	        OLOGICE3_TFF:       0/    100     0%
+Info: 	      OLOGICE3_OUTFF:       0/    100     0%
+Info: 	       OLOGICE3_MISR:       0/    100     0%
+Info: 	           OSERDESE2:       0/    100     0%
+Info: 	        ILOGICE3_IFF:       0/    100     0%
+Info: 	ILOGICE3_ZHOLD_DELAY:       0/    100     0%
+Info: 	           ISERDESE2:       0/    100     0%
+Info: 	               BUFIO:       0/      8     0%
+Info: 	            BUFGCTRL:       2/     32     6%
+Info: 	                 PS7:       0/      1     0%
+Info: 	               BSCAN:       1/      4    25%
+Info: 	            DCIRESET:       0/      1     0%
+Info: 	            DNA_PORT:       0/      1     0%
+Info: 	           EFUSE_USR:       0/      1     0%
+Info: 	                BUFG:       0/     32     0%
+Info: 	              BUFHCE:       0/     48     0%
+Info: 	            FIFO18E1:       0/     60     0%
+Info: 	          IDELAYCTRL:       0/      2     0%
+Info: 	            INVERTER:       0/     48     0%
+Info: 	          MMCME2_ADV:       0/      2     0%
+Info: 	        OLOGICE2_TFF:       0/    100     0%
+Info: 	      OLOGICE2_OUTFF:       0/    100     0%
+Info: 	           PLLE2_ADV:       0/      2     0%
+Info: 	            RAMB18E1:       0/    120     0%
+Info: 	            RAMB36E1:       8/     60    13%
+Info: 	           SELMUX2_1:       0/  13600     0%
+Info: 	        RAMBFIFO36E1:       0/     60     0%
+Info: 	           FRAME_ECC:       0/      1     0%
+Info: 	                ICAP:       0/      2     0%
+Info: 	             STARTUP:       0/      1     0%
+Info: 	          USR_ACCESS:       0/      1     0%
+Info: 	        ILOGICE2_IFF:       0/    100     0%
+Info: 	       OLOGICE2_MISR:       0/    100     0%
+
+Info:     source at X54Y51 reached 528 of 2401 offsets
+Info:     source at X51Y58 reached 423 of 2401 offsets
+Info:     source at X73Y42 reached 517 of 2401 offsets
+Info: Delay matrix: 1101 of 2401 offsets measured from 3 sources in 2.37s (window 24).
+Info: Delay matrix: interpolated 1300 structural holes.
+Info: Delay matrix: out-of-window rates 1.0 ps/tile (x), 18.6 ps/tile (y).
+Info: clock-tree: no clock delays measured for xc7z010, global clocks keep their routed delay
+Info: Indexed 165 control sets.
+Info: Placed 4 cells based on constraints.
+Info: Creating initial analytic placement for 6031 cells, random placement wirelen = 958359.
+Info:     at initial placer iter 0, wirelen = 2691
+Info:     at initial placer iter 1, wirelen = 2548
+Info:     at initial placer iter 2, wirelen = 2585
+Info:     at initial placer iter 3, wirelen = 2579
+Info: Running main analytical placer, max placement attempts per cell = 24113040.
+Info:     at iteration #1, type ALL: wirelen solved = 2592, spread = 315390, legal = 422630; time = 3.60s
+Info:     at iteration #2, type ALL: wirelen solved = 10324, spread = 256149, legal = 384773; time = 3.90s
+Info:     at iteration #3, type ALL: wirelen solved = 21991, spread = 243088, legal = 382616; time = 4.58s
+Info:     at iteration #4, type ALL: wirelen solved = 20303, spread = 227609, legal = 372654; time = 4.27s
+Info:     at iteration #5, type ALL: wirelen solved = 25136, spread = 201116, legal = 381310; time = 5.18s
+Info:     at iteration #6, type ALL: wirelen solved = 27320, spread = 216576, legal = 360434; time = 4.84s
+Info:     at iteration #7, type ALL: wirelen solved = 32072, spread = 217574, legal = 368361; time = 4.77s
+Info:     at iteration #8, type ALL: wirelen solved = 36044, spread = 230963, legal = 460046; time = 10.35s
+Info:     at iteration #9, type ALL: wirelen solved = 50027, spread = 216324, legal = 522950; time = 16.67s
+Info:     at iteration #10, type ALL: wirelen solved = 67794, spread = 223077, legal = 408499; time = 10.72s
+Info:     at iteration #11, type ALL: wirelen solved = 61644, spread = 217467, legal = 461201; time = 15.40s
+Info: HeAP Placer Time: 87.54s
+Info:   of which solving equations: 4.96s
+Info:   of which spreading cells: 0.70s
+Info:   of which strict legalisation: 79.33s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 876, wirelen = 360434
+Info:   at iteration #5: temp = 0.000000, timing cost = 898, wirelen = 332821
+Info:   at iteration #10: temp = 0.000000, timing cost = 761, wirelen = 325782
+Info:   at iteration #15: temp = 0.000000, timing cost = 792, wirelen = 322930
+Info:   at iteration #20: temp = 0.000000, timing cost = 743, wirelen = 321744
+Info:   at iteration #25: temp = 0.000000, timing cost = 741, wirelen = 320921
+Info:   at iteration #30: temp = 0.000000, timing cost = 734, wirelen = 320209
+Info:   at iteration #35: temp = 0.000000, timing cost = 757, wirelen = 319700
+Info:   at iteration #38: temp = 0.000000, timing cost = 714, wirelen = 319452 
+Info: SA placement time 58.42s
+
+Info: Max frequency for clock 'u_scan.bscan_drck': 781.25 MHz (PASS at 50.00 MHz)
+Info: Max frequency for clock         'u_lpu.clk': 152.79 MHz (PASS at 50.00 MHz)
+
+Info: Clock '$PACKER_VCC_NET' has no interior paths
+
+Info: Max delay posedge u_lpu.clk         -> posedge u_scan.bscan_drck: 7.32 ns
+Info: Max delay posedge u_scan.bscan_drck -> posedge u_lpu.clk        : 1.97 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 42 endpoint(s)
+Info:          + represents [1,42) endpoint(s)
+Info: [ 13455,  13754) |*+
+Info: [ 13754,  14053) |*******+
+Info: [ 14053,  14352) |****+
+Info: [ 14352,  14651) |****+
+Info: [ 14651,  14950) |***+
+Info: [ 14950,  15249) |**+
+Info: [ 15249,  15548) |****+
+Info: [ 15548,  15847) |*********+
+Info: [ 15847,  16146) |*******+
+Info: [ 16146,  16445) |*******+
+Info: [ 16445,  16744) |**************************************************+
+Info: [ 16744,  17043) |*****************+
+Info: [ 17043,  17342) |**************+
+Info: [ 17342,  17641) |***********************************+
+Info: [ 17641,  17940) |*****************+
+Info: [ 17940,  18239) |*******************************************+
+Info: [ 18239,  18538) |************************************************************ 
+Info: [ 18538,  18837) |********************************+
+Info: [ 18837,  19136) |************+
+Info: [ 19136,  19435) |+
+Info: Checksum: 0x730ac383
+Info: bram-place: no clock delays measured for xc7z010, block RAMs keep the heap placement (-o bram-place=force to run it)
+Info: Running post-placement legalisation...
+Info: Routing global clocks...
+Info:     routing clock 'u_scan.bscan_drck'
+Info:     routing clock 'u_lpu.clk'
+Info: Running router2...
+Info: Setting up routing resources...
+Info: Running main router loop...
+Info:     iter=1 wires=239277 overused=11749 overuse=13002 archfail=NA
+Info:     iter=2 wires=245306 overused=3943 overuse=4003 archfail=NA
+Info:     iter=3 wires=246761 overused=950 overuse=954 archfail=NA
+Info:     iter=4 wires=247178 overused=237 overuse=237 archfail=NA
+Info:     iter=5 wires=247248 overused=64 overuse=64 archfail=NA
+Info:     iter=6 wires=247289 overused=23 overuse=23 archfail=NA
+Info:     iter=7 wires=247305 overused=12 overuse=12 archfail=NA
+Info:     iter=8 wires=247308 overused=11 overuse=11 archfail=NA
+Info:     iter=9 wires=247308 overused=9 overuse=9 archfail=NA
+Info:     iter=10 wires=247315 overused=5 overuse=5 archfail=NA
+Info:     iter=11 wires=247322 overused=3 overuse=3 archfail=NA
+Info:     iter=12 wires=247317 overused=4 overuse=4 archfail=NA
+Info:     iter=13 wires=247318 overused=2 overuse=2 archfail=NA
+Info:     iter=14 wires=247320 overused=2 overuse=2 archfail=NA
+Info:     iter=15 wires=247320 overused=2 overuse=2 archfail=NA
+Info:     iter=16 wires=247322 overused=0 overuse=0 archfail=0
+Info: 1000 slowest nets by runtime:
+                                                                         $PACKER_GND_NET   6590 4045.6ms
+                  $techmap229258$auto$abc_ops_reintegrate.cc:772:reintegrate$225939.A[2]   1666 3979.2ms
+                                                                $abc$225169$aiger$o31158      1 3319.1ms
+                                                                $abc$225169$aiger$o32042      1 3258.5ms
+                                                                $abc$225169$aiger$o31078      1 3164.7ms
+                                                                $abc$225169$aiger$o31986      1 2838.5ms
+                                                                $abc$225169$aiger$o32802      1 2834.7ms
+                                                                $abc$225169$aiger$o31050      1 2748.2ms
+                                                                $abc$225169$aiger$o30698      1 2543.7ms
+                                                                $abc$225169$aiger$o31370      1 2537.7ms
+                                                                $abc$225169$aiger$o31446      1 2443.6ms
+                                                                $abc$225169$aiger$o31058      1 2315.7ms
+                                         $techmap231790$abc$225169$lut$aiger$o45769.A[0]    962 2266.5ms
+                                    $techmap227922$abc$225169$lut$aiger225168$41705.A[3]    729 2230.6ms
+                                                                $abc$225169$aiger$o30522      1 2224.0ms
+                                                                $abc$225169$aiger$o31062      1 2144.6ms
+                                                                $abc$225169$aiger$o33222      1 2132.4ms
+                                                                $abc$225169$aiger$o31846      1 2093.1ms
+                                                                $abc$225169$aiger$o30666      1 2082.0ms
+                                                                $abc$225169$aiger$o30642      1 2037.3ms
+                                                                $abc$225169$aiger$o31154      1 2034.3ms
+                                                                $abc$225169$aiger$o33218      1 1922.3ms
+        $techmap$techmap48657$auto$ff.cc:337:slice$10529.$auto$abc9_ops.cc:441:prep_bypass$48655.CLR   2640 1887.4ms
+                                    $techmap227922$abc$225169$lut$aiger225168$41705.A[4]    749 1803.3ms
+                                                                $abc$225169$aiger$o31298      1 1738.6ms
+                                                                $abc$225169$aiger$o31822      1 1737.7ms
+                                                                $abc$225169$aiger$o31394      1 1671.8ms
+                                                                $abc$225169$aiger$o33110      1 1628.2ms
+                                                                $abc$225169$aiger$o31350      1 1603.3ms
+                                                                $abc$225169$aiger$o30690      1 1602.3ms
+                                                                $abc$225169$aiger$o31362      1 1594.0ms
+                                                                $abc$225169$aiger$o31410      1 1588.8ms
+                                                                $abc$225169$aiger$o31294      1 1560.0ms
+                                                                $abc$225169$aiger$o32754      1 1550.2ms
+                                                                $abc$225169$aiger$o30662      1 1526.3ms
+                                                                $abc$225169$aiger$o27214   2048 1519.5ms
+                                                                $abc$225169$aiger$o31406      1 1498.3ms
+                                                                $abc$225169$aiger$o31842      1 1456.3ms
+                                                                $abc$225169$aiger$o31798      1 1407.6ms
+                                                                $abc$225169$aiger$o31034      1 1407.1ms
+                                    $techmap232236$abc$225169$lut$not$aiger225168$1180.A    962 1396.3ms
+                                                                $abc$225169$aiger$o31438      1 1394.7ms
+                                                                $abc$225169$aiger$o32038      1 1394.7ms
+                                                                $abc$225169$aiger$o32034      1 1358.0ms
+                                                                $abc$225169$aiger$o31054      1 1351.4ms
+                                                                $abc$225169$aiger$o31206      1 1351.3ms
+                                                                $abc$225169$aiger$o27203   1024 1348.9ms
+                                                                $abc$225169$aiger$o33210      1 1286.1ms
+                                             $techmap226382$auto$ff.cc:337:slice$12935.D    128 1278.4ms
+                                                                        mac_acc_out[502]      2 1271.5ms
+                                                                $abc$225169$aiger$o31434      1 1263.8ms
+                                                                $abc$225169$aiger$o31326      1 1262.2ms
+                                                                $abc$225169$aiger$o31026      1 1238.4ms
+                                                                $abc$225169$aiger$o31418      1 1216.3ms
+                                                                $abc$225169$aiger$o31998      1 1208.0ms
+                                                                $abc$225169$aiger$o31302      1 1184.8ms
+                                                                $abc$225169$aiger$o31398      1 1158.6ms
+                                                                $abc$225169$aiger$o31810      1 1141.3ms
+                                                                $abc$225169$aiger$o33002      1 1141.1ms
+                                                                $abc$225169$aiger$o30526      1 1120.7ms
+                                                                    u_lpu.u_mac.grp_q[0]    513 1077.3ms
+                                                                $abc$225169$aiger$o30542      1 1075.5ms
+                                    $techmap227975$abc$225169$lut$aiger225168$28282.A[3]    513 1070.3ms
+                                                                $abc$225169$aiger$o31150      1 1033.6ms
+                                                                       mac_acc_out[1309]      2 1020.4ms
+                                                                        mac_acc_out[890]      2 980.3ms
+                                    $techmap227922$abc$225169$lut$aiger225168$41705.A[2]    265 972.1ms
+                                    $techmap227928$abc$225169$lut$aiger225168$37601.A[2]    225 962.9ms
+                                                                $abc$225169$aiger$o31338      1 958.7ms
+                                                                $abc$225169$aiger$o32030      1 955.7ms
+                                                                $abc$225169$aiger$o30518      1 954.1ms
+                                                                $abc$225169$aiger$o27206   2052 945.9ms
+                                                                $abc$225169$aiger$o31378      1 937.0ms
+                                             $techmap226379$auto$ff.cc:337:slice$12932.D    128 932.3ms
+                                                                $abc$225169$aiger$o31346      1 930.9ms
+                                                                $abc$225169$aiger$o31174      1 918.7ms
+                                             $techmap226380$auto$ff.cc:337:slice$12933.D    128 918.7ms
+                                                                $abc$225169$aiger$o31066      1 913.2ms
+                                                                $abc$225169$aiger$o30530      1 908.9ms
+                                                                $abc$225169$aiger$o30646      1 902.7ms
+                                             $techmap226385$auto$ff.cc:337:slice$12938.D    128 886.2ms
+                                                                $abc$225169$aiger$o31838      1 883.4ms
+                                                                        mac_acc_out[406]      2 876.5ms
+                                                                $abc$225169$aiger$o31038      1 873.1ms
+                                                                $abc$225169$aiger$o32766      1 864.1ms
+                                                                $abc$225169$aiger$o31110      1 856.9ms
+                                                                        mac_acc_out[470]      2 838.5ms
+                                                                $abc$225169$aiger$o31310      1 824.1ms
+                                                                $abc$225169$aiger$o31390      1 822.7ms
+                                    $techmap227959$abc$225169$lut$aiger225168$37762.A[2]    222 820.0ms
+                                                                $abc$225169$aiger$o31314      1 818.6ms
+                                                                $abc$225169$aiger$o31290      1 818.5ms
+                                                                $abc$225169$aiger$o30546      1 811.2ms
+                                                                $abc$225169$aiger$o30566      1 799.8ms
+                                             $techmap226383$auto$ff.cc:337:slice$12936.D    128 797.7ms
+                                                                $abc$225169$aiger$o30562      1 796.1ms
+                                             $techmap226384$auto$ff.cc:337:slice$12937.D    128 739.4ms
+                                                                $abc$225169$aiger$o30670      1 733.5ms
+                                                                $abc$225169$aiger$o31526      1 723.8ms
+                                                                        mac_acc_out[886]      2 710.3ms
+                                                                $abc$225169$aiger$o32762      1 686.7ms
+                                                                $abc$225169$aiger$o31462      1 684.1ms
+                                                                $abc$225169$aiger$o31806      1 677.5ms
+                                                                $abc$225169$aiger$o30738      1 673.5ms
+                                                                $abc$225169$aiger$o31322      1 671.1ms
+                                    $techmap227961$abc$225169$lut$aiger225168$37772.A[4]    194 658.1ms
+                                                                $abc$225169$aiger$o30710      1 657.1ms
+                                                                $abc$225169$aiger$o31086      1 655.5ms
+                                                                $abc$225169$aiger$o31106      1 651.7ms
+                                                                       mac_acc_out[1116]      2 639.4ms
+                                                                $abc$225169$aiger$o30742      1 635.0ms
+                                                                $abc$225169$aiger$o31790      1 629.4ms
+                                                                $abc$225169$aiger$o31374      1 625.4ms
+                                                                $abc$225169$aiger$o30674      1 621.6ms
+                                                                $abc$225169$aiger$o31454      1 620.7ms
+                                                                        mac_acc_out[881]      2 618.7ms
+                                                                $abc$225169$aiger$o31098      1 612.1ms
+                                                                       mac_acc_out[2017]      2 597.7ms
+                                             $techmap226378$auto$ff.cc:337:slice$12931.D    128 597.1ms
+                                                                $abc$225169$aiger$o31138      1 592.7ms
+                                             $techmap226381$auto$ff.cc:337:slice$12934.D    128 586.3ms
+                                    $techmap231832$abc$225169$lut$aiger225168$43452.A[1]      1 585.5ms
+                                                                $abc$225169$aiger$o30538      1 556.5ms
+                                                                $abc$225169$aiger$o31342      1 554.2ms
+                                                                        mac_acc_out[889]      2 550.3ms
+                                                                        mac_acc_out[254]      2 548.5ms
+                                                                $abc$225169$aiger$o31022      1 546.7ms
+                                    $techmap229350$abc$225169$lut$aiger225168$36931.A[3]      1 541.7ms
+                                                                $abc$225169$aiger$o31126      1 540.5ms
+                                                                $abc$225169$aiger$o31482      1 529.7ms
+                                                                $abc$225169$aiger$o33550      1 525.3ms
+                                    $techmap231777$abc$225169$lut$aiger225168$43447.A[1]      1 515.8ms
+                                                                $abc$225169$aiger$o30650      1 515.4ms
+                                                                        mac_acc_out[349]      2 514.3ms
+                                                                $abc$225169$aiger$o30702      1 512.9ms
+                                         $techmap227979$abc$225169$lut$aiger$o10026.A[0]    129 508.9ms
+                                                                $abc$225169$aiger$o32990      1 508.8ms
+                                                                $abc$225169$aiger$o30554      1 503.6ms
+                                                                $abc$225169$aiger$o31814      1 492.1ms
+                                                                $abc$225169$aiger$o33526      1 489.7ms
+                                                                 u_lpu.u_mac.prod_q[432]      2 484.6ms
+                                                                $abc$225169$aiger$o31826      1 482.4ms
+                                                                $abc$225169$aiger$o33542      1 480.0ms
+                                                                $abc$225169$aiger$o16603    184 476.6ms
+                                    $techmap227962$abc$225169$lut$aiger225168$37779.A[2]    102 472.3ms
+                                                                       mac_acc_out[1086]      2 463.3ms
+                                                                $abc$225169$aiger$o30714      1 462.1ms
+                                                                 $abc$225169$aiger$o6083    184 461.0ms
+                                    $techmap230779$abc$225169$lut$aiger225168$42980.A[0]      1 452.8ms
+                                                                        mac_acc_out[476]      2 450.6ms
+                                                                $abc$225169$aiger$o31486      1 450.2ms
+                                                                $abc$225169$aiger$o31490      1 448.3ms
+                                                                         $PACKER_VCC_NET   4082 445.7ms
+                                                                $abc$225169$aiger$o32982      1 444.3ms
+                                                                $abc$225169$aiger$o31850      1 442.2ms
+                                                                $abc$225169$aiger$o31834      1 438.2ms
+                                                                $abc$225169$aiger$o10028    184 431.6ms
+                                                                        mac_acc_out[438]      2 424.5ms
+                                                                $abc$225169$aiger$o31518      1 416.7ms
+                                                                $abc$225169$aiger$o31470      1 410.8ms
+                                                                $abc$225169$aiger$o43379     32 407.7ms
+                                                                $abc$225169$aiger$o30750      1 405.0ms
+                                                                $abc$225169$aiger$o11665      8 397.8ms
+                                                                 u_lpu.u_mac.prod_q[434]      2 390.8ms
+                                                                       mac_acc_out[1084]      2 389.9ms
+                                                                $abc$225169$aiger$o33854      1 384.5ms
+                                                                $abc$225169$aiger$o30678      1 381.2ms
+                                                                $abc$225169$aiger$o31426      1 375.6ms
+                                                                        mac_acc_out[894]      2 374.0ms
+                                                                       mac_acc_out[1118]      2 373.8ms
+                                                                $abc$225169$aiger$o31382      1 372.2ms
+                                                                       mac_acc_out[1310]      2 367.4ms
+                                    $techmap227936$abc$225169$lut$aiger225168$37625.A[0]    109 365.8ms
+                                                                $abc$225169$aiger$o33434      1 362.5ms
+                                                                $abc$225169$aiger$o11668      8 360.1ms
+                                                                        mac_acc_out[515]      2 358.3ms
+                                                                $abc$225169$aiger$o10291    184 355.7ms
+                                                                $abc$225169$aiger$o11670     88 355.5ms
+                                                                $abc$225169$aiger$o31282      1 355.0ms
+                                                                        mac_acc_out[892]      2 351.1ms
+                                                                        mac_acc_out[350]      2 350.3ms
+                                                                $abc$225169$aiger$o14495      8 347.8ms
+                                                                $abc$225169$aiger$o31830      1 341.6ms
+                                                                        mac_acc_out[413]      2 339.0ms
+                                                                $abc$225169$aiger$o31142      1 336.3ms
+                                                                        mac_acc_out[883]      2 335.6ms
+                                                                        mac_acc_out[348]      2 333.4ms
+                                                                $abc$225169$aiger$o30726      1 333.2ms
+                                                                $abc$225169$aiger$o30510      1 332.2ms
+                                                                $abc$225169$aiger$o31414      1 331.1ms
+                                                                $abc$225169$aiger$o10614      8 329.9ms
+                                                                $abc$225169$aiger$o33518      1 328.4ms
+                                                                $abc$225169$aiger$o14499    184 328.0ms
+                                                                $abc$225169$aiger$o31630      1 327.5ms
+                                                                $abc$225169$aiger$o11663      8 324.7ms
+                                                                $abc$225169$aiger$o11141      8 324.3ms
+                                                                $abc$225169$aiger$o31794      1 321.2ms
+                                                                $abc$225169$aiger$o33558      1 311.3ms
+                                                                        mac_acc_out[893]      2 307.3ms
+                                                                $abc$225169$aiger$o31366      1 306.8ms
+                                                                $abc$225169$aiger$o33562      1 304.7ms
+                                                                $abc$225169$aiger$o30658      1 303.1ms
+                                                                $abc$225169$aiger$o10881     88 302.1ms
+                                                                 u_lpu.u_mac.prod_q[872]      2 300.9ms
+                                                                $abc$225169$aiger$o30746      1 296.7ms
+                                                                $abc$225169$aiger$o12395    184 286.4ms
+                                                                $abc$225169$aiger$o10618     88 285.7ms
+                                                                 u_lpu.u_mac.prod_q[369]      2 282.9ms
+                                                                $abc$225169$aiger$o31202      1 280.6ms
+                                                                $abc$225169$aiger$o33062      1 279.6ms
+                                                                 $abc$225169$aiger$o1277    184 278.5ms
+                                                                $abc$225169$aiger$o18707    184 278.1ms
+                                                                $abc$225169$aiger$o32798      1 271.3ms
+                                                                $abc$225169$aiger$o10875      8 270.4ms
+                                                                        mac_acc_out[884]      2 267.8ms
+                                    $techmap227946$abc$225169$lut$aiger225168$37667.A[0]     61 260.8ms
+                                                                       mac_acc_out[1953]      2 257.4ms
+                                                                $abc$225169$aiger$o31358      1 257.2ms
+                                                                        mac_acc_out[872]      2 256.5ms
+                                                                $abc$225169$aiger$o11407     88 254.6ms
+                                                                        mac_acc_out[878]      2 252.0ms
+                                                                       mac_acc_out[1501]      2 250.5ms
+                                                                $abc$225169$aiger$o37990      2 247.4ms
+                                                                    u_scan.bscan_capture     40 247.2ms
+                                    $techmap230760$abc$225169$lut$aiger225168$42965.A[1]      1 245.6ms
+                                                                $abc$225169$aiger$o31502      1 243.5ms
+                                                                        mac_acc_out[610]      2 241.2ms
+                                                                       mac_acc_out[1502]      2 240.9ms
+                                                                $abc$225169$aiger$o44751     32 239.6ms
+                                                                $abc$225169$aiger$o43791     32 236.0ms
+                                                                $abc$225169$aiger$o32970      1 235.7ms
+                                                                $abc$225169$aiger$o31422      1 235.0ms
+                                                                $abc$225169$aiger$o30630      1 234.0ms
+                                                                $abc$225169$aiger$o11933     88 233.3ms
+                                                                $abc$225169$aiger$o33566      1 229.6ms
+                                                                $abc$225169$aiger$o31506      1 228.6ms
+                                                                        mac_acc_out[875]      2 227.2ms
+                                                                       mac_acc_out[1373]      2 225.5ms
+                                                                        mac_acc_out[994]      2 223.6ms
+                                                                $abc$225169$aiger$o33502      1 222.5ms
+                                                                        mac_acc_out[508]      2 217.3ms
+                                                                $abc$225169$aiger$o10878      8 216.7ms
+                                                                 u_lpu.u_mac.prod_q[735]     34 215.4ms
+                                                                        mac_acc_out[444]      2 215.4ms
+                                                                $abc$225169$aiger$o10088      8 215.1ms
+                                                                $abc$225169$aiger$o31094      1 212.2ms
+                                                                $abc$225169$aiger$o30598      1 211.7ms
+                                                                $abc$225169$aiger$o33522      1 211.5ms
+                                                                             mem_dout[1]      3 210.6ms
+                                                                $abc$225169$aiger$o31430      1 209.5ms
+                                                                $abc$225169$aiger$o31146      1 208.6ms
+                                                                $abc$225169$aiger$o10092     88 208.0ms
+                                                                        mac_acc_out[885]      2 204.4ms
+                                                                 u_lpu.u_mac.prod_q[762]      2 203.8ms
+                                    $techmap229201$abc$225169$lut$aiger225168$40702.A[2]      1 200.7ms
+                                    $techmap230779$abc$225169$lut$aiger225168$42980.A[2]      1 198.6ms
+                                         $techmap227967$abc$225169$lut$aiger$o27268.A[2]     49 198.1ms
+                                                                       mac_acc_out[1117]      2 197.9ms
+                                                                $abc$225169$aiger$o33534      1 197.7ms
+                                                                $abc$225169$aiger$o31402      1 197.6ms
+                                                                 u_lpu.u_mac.prod_q[871]      2 197.2ms
+                                                                $abc$225169$aiger$o32510      1 196.4ms
+                                                                $abc$225169$aiger$o10355     88 196.0ms
+                                                                $abc$225169$aiger$o30882      1 195.5ms
+                                                                $abc$225169$aiger$o10611      8 194.0ms
+                                                                $abc$225169$aiger$o30682      1 191.5ms
+                                                                       mac_acc_out[1665]      2 187.9ms
+                                                                            mem_dout[17]      3 187.8ms
+                                                                $abc$225169$aiger$o31494      1 184.6ms
+                                                                $abc$225169$aiger$o10616      8 184.5ms
+                                                                $abc$225169$aiger$o32610      1 183.9ms
+                                                                $abc$225169$aiger$o11144     88 182.9ms
+                                                                $abc$225169$aiger$o31458      1 182.1ms
+                                                                $abc$225169$aiger$o11667      8 181.1ms
+                                                                        mac_acc_out[873]      2 180.9ms
+                                    $techmap230229$abc$225169$lut$aiger225168$36826.A[1]      1 180.4ms
+                                                                $abc$225169$aiger$o33574      1 178.9ms
+                                                                $abc$225169$aiger$o31478      1 176.5ms
+                                                                       mac_acc_out[1184]      2 176.3ms
+                                                                       mac_acc_out[1374]      2 173.7ms
+                                             $techmap227025$auto$ff.cc:337:slice$17682.D      3 172.3ms
+                                                                        mac_acc_out[694]      2 171.6ms
+                                                                $abc$225169$aiger$o31606      1 171.0ms
+                                                                        mac_acc_out[880]      2 170.0ms
+                                                                $abc$225169$aiger$o12394      8 169.7ms
+                                                                        mac_acc_out[876]      2 168.6ms
+                                                                $abc$225169$aiger$o30890      1 164.9ms
+                                                                $abc$225169$aiger$o10287      8 164.7ms
+                                                                $abc$225169$aiger$o11143      8 163.3ms
+                                                                        mac_acc_out[895]      2 162.3ms
+                                                                        mac_acc_out[739]      2 162.2ms
+                                                                $abc$225169$aiger$o32966      1 161.3ms
+                                                                 u_lpu.u_mac.prod_q[446]      2 161.2ms
+                                                                $abc$225169$aiger$o31450      1 160.7ms
+                                    $techmap231746$abc$225169$lut$aiger225168$43436.A[0]      1 160.6ms
+                                                                        mac_acc_out[696]      2 160.3ms
+                                    $techmap229935$abc$225169$lut$aiger225168$38811.A[2]      1 160.0ms
+                                                                 u_lpu.u_mac.prod_q[135]      2 157.1ms
+                                                                $abc$225169$aiger$o10090      8 156.2ms
+                                                                        mac_acc_out[996]      2 154.9ms
+                                                                $abc$225169$aiger$o14493      8 154.5ms
+                                                                $abc$225169$aiger$o12390      8 154.3ms
+                                                                $abc$225169$aiger$o10284      8 153.3ms
+                                                                $abc$225169$aiger$o31318      1 153.3ms
+                                                                 u_lpu.u_mac.prod_q[725]      2 152.9ms
+                                                                 $abc$225169$aiger$o6082      8 152.2ms
+                                                                $abc$225169$aiger$o31750      1 151.7ms
+                                                                        mac_acc_out[477]      2 151.6ms
+                                                                $abc$225169$aiger$o14494      8 151.3ms
+                                                                       mac_acc_out[1470]      2 150.9ms
+                                                                 u_lpu.u_mac.prod_q[765]      2 150.0ms
+                                                                $abc$225169$aiger$o32930      1 145.7ms
+                                                                        mac_acc_out[513]      2 144.6ms
+                                                                $abc$225169$aiger$o32770      1 144.1ms
+                                                                 u_lpu.u_mac.prod_q[104]      2 143.5ms
+                                                                 u_lpu.u_mac.prod_q[439]      2 143.5ms
+                                                                $abc$225169$aiger$o18701      8 143.3ms
+                                             $techmap226535$auto$ff.cc:337:slice$17179.D     13 142.6ms
+                                                                $abc$225169$aiger$o10025      8 141.3ms
+                                                                       mac_acc_out[1341]      2 141.1ms
+                                                                $abc$225169$aiger$o10086      8 140.7ms
+                                                                 u_lpu.u_mac.prod_q[760]      2 140.0ms
+                                                                $abc$225169$aiger$o32694      1 139.2ms
+                                                                $abc$225169$aiger$o33078      1 139.0ms
+                                                                        mac_acc_out[995]      2 138.9ms
+                                                                        mac_acc_out[613]      2 137.1ms
+                                                                       mac_acc_out[1634]      2 136.8ms
+                                                                $abc$225169$aiger$o31610      1 136.8ms
+                                                                        mac_acc_out[546]      2 136.7ms
+                                                                $abc$225169$aiger$o10350      8 136.6ms
+                                                                $abc$225169$aiger$o30574      1 136.2ms
+                                                                  u_lpu.u_mac.act_q[499]      2 136.1ms
+                                                                $abc$225169$aiger$o30594      1 134.5ms
+                                                                $abc$225169$aiger$o31762      1 133.9ms
+                                         $techmap231873$abc$225169$lut$aiger$o46801.A[0]     67 132.6ms
+                                                                        mac_acc_out[697]      2 132.0ms
+                                                                $abc$225169$aiger$o30886      1 131.8ms
+                                                                $abc$225169$aiger$o33102      1 131.4ms
+                                                                $abc$225169$aiger$o31818      1 130.9ms
+                                                                $abc$225169$aiger$o10615      8 130.5ms
+                                             $techmap226547$auto$ff.cc:337:slice$17185.D     13 129.2ms
+                                                                $abc$225169$aiger$o32958      1 128.8ms
+                                    $techmap229326$abc$225169$lut$aiger225168$42264.A[0]      1 128.6ms
+                                                                $abc$225169$aiger$o32974      1 128.5ms
+                                                                $abc$225169$aiger$o18705      8 127.6ms
+                                                                 u_lpu.u_mac.prod_q[579]      2 127.3ms
+                                                                $abc$225169$aiger$o11927      8 126.7ms
+                                                                $abc$225169$aiger$o44591     32 126.5ms
+                                                                $abc$225169$aiger$o32614      1 125.3ms
+                                                                       mac_acc_out[1482]      2 125.2ms
+                                                                $abc$225169$aiger$o10613      8 124.9ms
+                                                                $abc$225169$aiger$o10880      8 124.9ms
+                                                                        mac_acc_out[621]      2 124.8ms
+                                                                $abc$225169$aiger$o33570      1 124.3ms
+                                                                        mac_acc_out[743]      2 123.7ms
+                                                                        mac_acc_out[412]      2 122.0ms
+                                                                $abc$225169$aiger$o33882      1 121.9ms
+                                                                $abc$225169$aiger$o30938      1 120.9ms
+                                                                $abc$225169$aiger$o11669      8 120.1ms
+                                                                        mac_acc_out[604]      2 119.1ms
+                                                                $abc$225169$aiger$o12392      8 119.0ms
+                                                                $abc$225169$aiger$o32866      1 118.8ms
+                                                                 u_lpu.u_mac.prod_q[832]      2 117.9ms
+                                                                $abc$225169$aiger$o11403      8 117.8ms
+                                                                $abc$225169$aiger$o11138      8 117.5ms
+                                                                $abc$225169$aiger$o31802      1 117.0ms
+                                                                       mac_acc_out[1625]      2 117.0ms
+                                                                $abc$225169$aiger$o33122      1 116.9ms
+                                                                        mac_acc_out[611]      2 116.8ms
+                                                                $abc$225169$aiger$o32022      1 116.3ms
+                                                                $abc$225169$aiger$o31686      1 115.8ms
+                                                                $abc$225169$aiger$o11931      8 115.6ms
+                                                                $abc$225169$aiger$o31650      1 114.8ms
+                                                                $abc$225169$aiger$o32758      1 114.6ms
+                                                                        mac_acc_out[557]      2 114.6ms
+                                                                $abc$225169$aiger$o10879      8 114.6ms
+                                                                        mac_acc_out[701]      2 114.5ms
+                                                                 u_lpu.u_mac.prod_q[963]      2 114.4ms
+                                                                        mac_acc_out[887]      2 114.1ms
+                                                                        mac_acc_out[993]      2 114.1ms
+                                                                       mac_acc_out[1764]      2 113.5ms
+                                                                        mac_acc_out[514]      2 113.4ms
+                                                                $abc$225169$aiger$o10352      8 113.3ms
+                                                                $abc$225169$aiger$o10286      8 113.2ms
+                                                                 u_lpu.u_mac.prod_q[106]      2 113.0ms
+                                                                $abc$225169$aiger$o33846      1 112.6ms
+                                                                $abc$225169$aiger$o33554      1 112.6ms
+                                                                $abc$225169$aiger$o30502      1 112.2ms
+                                                                $abc$225169$aiger$o10289      8 111.5ms
+                                                                $abc$225169$aiger$o18706      8 110.7ms
+                                                                $abc$225169$aiger$o10877      8 110.6ms
+                                             $techmap226511$auto$ff.cc:337:slice$17167.D     14 109.7ms
+                                                                $abc$225169$aiger$o32666      1 109.7ms
+                                                                $abc$225169$aiger$o12389      8 109.6ms
+                                                                $abc$225169$aiger$o16601      8 109.2ms
+                                                                 u_lpu.u_mac.prod_q[131]      2 109.1ms
+                                                                  u_lpu.u_mac.act_q[508]      2 109.0ms
+                                    $techmap229842$abc$225169$lut$aiger225168$42509.A[2]      1 108.4ms
+                                                                        mac_acc_out[609]      2 107.7ms
+                                                                        mac_acc_out[682]      2 107.0ms
+                                                                        mac_acc_out[738]      2 106.5ms
+                                                                        mac_acc_out[771]      2 106.1ms
+                                                                 $abc$225169$aiger$o1271      8 106.1ms
+                                                                $abc$225169$aiger$o31162      1 105.7ms
+                                                                 u_lpu.u_mac.prod_q[137]      2 105.6ms
+                                                                        mac_acc_out[338]      2 104.9ms
+                                    $techmap229201$abc$225169$lut$aiger225168$40702.A[3]      1 104.6ms
+                                                                 u_lpu.u_mac.prod_q[134]      2 104.5ms
+                                                                $abc$225169$aiger$o31102      1 104.5ms
+                                                                        mac_acc_out[901]      2 102.5ms
+                                                                 u_lpu.u_mac.prod_q[591]     34 102.3ms
+                                                                $abc$225169$aiger$o11402      8 102.2ms
+                                                                        mac_acc_out[445]      2 101.8ms
+                                                                $abc$225169$aiger$o43951     32 101.6ms
+                                                                $abc$225169$aiger$o31618      1 101.6ms
+                                                                $abc$225169$aiger$o10089      8 101.2ms
+                                                                 $abc$225169$aiger$o6076      8 101.1ms
+                                                                $abc$225169$aiger$o33306      1 100.7ms
+                                                                        mac_acc_out[381]      2 100.6ms
+                                                                        mac_acc_out[952]      2 100.5ms
+                                                                $abc$225169$aiger$o11664      8 100.0ms
+                                                                $abc$225169$aiger$o32998      1 100.0ms
+                                                                $abc$225169$aiger$o33098      1 99.8ms
+                                                                 u_lpu.u_mac.prod_q[133]      2 99.6ms
+                                                                        mac_acc_out[770]      2 99.6ms
+                                                                 u_lpu.u_mac.prod_q[808]      2 99.5ms
+                                                                 u_lpu.u_mac.prod_q[636]      2 99.1ms
+                                                                $abc$225169$aiger$o18704      8 98.8ms
+                                                                $abc$225169$aiger$o12388      8 98.3ms
+                                                                 u_lpu.u_mac.prod_q[589]      2 98.2ms
+                                                                $abc$225169$aiger$o11137      8 97.8ms
+                                                                 u_lpu.u_mac.prod_q[965]      2 97.7ms
+                                    $techmap230396$abc$225169$lut$aiger225168$39875.A[4]      1 97.7ms
+                                                                $abc$225169$aiger$o12391      8 97.3ms
+                                                                $abc$225169$aiger$o31858      1 96.7ms
+                                                                        mac_acc_out[775]      2 96.5ms
+                                                                 u_lpu.u_mac.prod_q[770]      2 96.1ms
+                                                                $abc$225169$aiger$o32794      1 95.9ms
+                                                                 u_lpu.u_mac.prod_q[722]      2 95.9ms
+                                    $techmap230845$abc$225169$lut$aiger225168$43009.A[2]      1 95.8ms
+                                                                $abc$225169$aiger$o10612      8 94.7ms
+                  $techmap233225$auto$abc_ops_reintegrate.cc:772:reintegrate$226224.A[2]     33 93.9ms
+                                                                $abc$225169$aiger$o31734      1 93.3ms
+                                                                 u_lpu.u_mac.prod_q[628]      2 93.1ms
+                                    $techmap229326$abc$225169$lut$aiger225168$42264.A[1]      1 93.0ms
+                                                                $abc$225169$aiger$o16599      8 93.0ms
+                                                                $abc$225169$aiger$o30926      1 92.9ms
+                                                                 u_lpu.u_mac.prod_q[590]      2 92.6ms
+                                                                 u_lpu.u_mac.prod_q[723]      2 92.6ms
+                                                                  u_lpu.u_mac.act_q[496]      2 92.3ms
+                                                                $abc$225169$aiger$o31178      1 92.2ms
+                                                                 u_lpu.u_mac.prod_q[129]      2 92.0ms
+                                                                $abc$225169$aiger$o11930      8 91.6ms
+                                                                       mac_acc_out[1857]      2 91.5ms
+                                             $techmap226515$auto$ff.cc:337:slice$17169.D     14 91.5ms
+                                    $techmap229906$abc$225169$lut$aiger225168$42538.A[0]      1 91.1ms
+                                                                        mac_acc_out[955]      2 90.7ms
+                                                                $abc$225169$aiger$o11142      8 90.0ms
+                                                                        mac_acc_out[635]      2 89.9ms
+                                                                $abc$225169$aiger$o10353      8 89.8ms
+                                                                       mac_acc_out[1342]      2 89.3ms
+                                                                $abc$225169$aiger$o32582      1 89.2ms
+                                             $techmap226539$auto$ff.cc:337:slice$17181.D     13 89.0ms
+                                                                $abc$225169$aiger$o18702      8 88.6ms
+                                                                        mac_acc_out[834]      2 88.5ms
+                                                                 $abc$225169$aiger$o1270      8 88.4ms
+                                                                $abc$225169$aiger$o33530      1 88.3ms
+                                             $techmap226507$auto$ff.cc:337:slice$17165.D     14 88.2ms
+                                    $techmap230817$abc$225169$lut$aiger225168$42994.A[1]      1 88.2ms
+                                                                $abc$225169$aiger$o32006      1 88.1ms
+                                                                $abc$225169$aiger$o14496      8 87.6ms
+                                                                $abc$225169$aiger$o31130      1 87.1ms
+                                                                $abc$225169$aiger$o10024      8 86.5ms
+                                                                $abc$225169$aiger$o31330      1 86.2ms
+                                                                 u_lpu.u_mac.prod_q[582]      2 86.0ms
+                                                                $abc$225169$aiger$o11666      8 85.7ms
+                                                                        mac_acc_out[545]      2 85.6ms
+                                                                        mac_acc_out[888]      2 85.6ms
+                                                                $abc$225169$aiger$o31994      1 85.6ms
+                                                                $abc$225169$aiger$o30850      1 85.1ms
+                                                                        mac_acc_out[863]      2 84.9ms
+                                                                $abc$225169$aiger$o33718      1 84.5ms
+                                                                $abc$225169$aiger$o10085      8 84.1ms
+                                                                $abc$225169$aiger$o33742      1 83.7ms
+                                                                 u_lpu.u_mac.prod_q[837]      2 83.6ms
+                                                                $abc$225169$aiger$o31182      1 83.4ms
+                                                                 u_lpu.u_mac.prod_q[128]      2 83.2ms
+                                                                $abc$225169$aiger$o34166      1 83.1ms
+                                             $techmap226525$auto$ff.cc:337:slice$17174.D     13 83.0ms
+                                         $techmap231878$abc$225169$lut$aiger$o46953.A[1]     33 82.8ms
+                                                                $abc$225169$aiger$o33486      1 82.7ms
+                                                                 u_lpu.u_mac.prod_q[997]      2 82.1ms
+                                                                $abc$225169$aiger$o33202      1 81.9ms
+                                                                $abc$225169$aiger$o33866      1 81.8ms
+                                                                 u_lpu.u_mac.prod_q[867]      2 81.6ms
+                                                                 u_lpu.u_mac.prod_q[141]      2 81.6ms
+                                         $techmap231697$abc$225169$lut$aiger$o43379.A[3]     14 81.3ms
+                                             $techmap226533$auto$ff.cc:337:slice$17178.D     13 81.1ms
+                                                                 u_lpu.u_mac.prod_q[869]      2 81.0ms
+                                                                $abc$225169$aiger$o10617      8 80.1ms
+                                                                        mac_acc_out[572]      2 80.1ms
+                                                                $abc$225169$aiger$o10023      8 80.0ms
+                                                                $abc$225169$aiger$o14497      8 79.9ms
+                                                                 u_lpu.u_mac.prod_q[136]      2 79.7ms
+                                                                $abc$225169$aiger$o32578      1 79.4ms
+                                                                $abc$225169$aiger$o33242      1 79.3ms
+                                                                       mac_acc_out[1757]      2 79.3ms
+                                                                $abc$225169$aiger$o10022      8 79.2ms
+                                                                $abc$225169$aiger$o30914      1 79.0ms
+                                                                       mac_acc_out[1017]      2 78.7ms
+                                             $techmap226527$auto$ff.cc:337:slice$17175.D     13 78.6ms
+                                                                 u_lpu.u_mac.prod_q[441]      2 78.6ms
+                                                                 u_lpu.u_mac.prod_q[588]      2 78.4ms
+                                                                 u_lpu.u_mac.prod_q[764]      2 78.3ms
+                                             $techmap226519$auto$ff.cc:337:slice$17171.D     14 78.2ms
+                                                                $abc$225169$aiger$o30610      1 78.2ms
+                                                                        mac_acc_out[600]      2 77.9ms
+                                                                $abc$225169$aiger$o31730      1 77.3ms
+                                                                        mac_acc_out[936]      2 77.2ms
+                                                                $abc$225169$aiger$o30614      1 77.0ms
+                                                                $abc$225169$aiger$o31786      1 77.0ms
+                                                                        mac_acc_out[992]      2 76.9ms
+                                                                $abc$225169$aiger$o31046      1 76.8ms
+                                                                 u_lpu.u_mac.prod_q[132]      2 76.2ms
+                                                                       mac_acc_out[1298]      2 76.0ms
+                                                                $abc$225169$aiger$o11406      8 75.7ms
+                                                                       mac_acc_out[1770]      2 75.6ms
+                                                                $abc$225169$aiger$o18700      8 75.5ms
+                                             $techmap226557$auto$ff.cc:337:slice$17190.D     13 75.5ms
+                                                                $abc$225169$aiger$o31134      1 75.5ms
+                                                                $abc$225169$aiger$o11932      8 75.3ms
+                                                                $abc$225169$aiger$o30478      1 75.0ms
+                                                                        mac_acc_out[737]      2 74.9ms
+                                                                $abc$225169$aiger$o33538      1 74.8ms
+                                                                       mac_acc_out[1825]      2 74.7ms
+                                                                       mac_acc_out[1028]      2 74.7ms
+                                             $techmap226513$auto$ff.cc:337:slice$17168.D     14 74.6ms
+                                                                        mac_acc_out[949]      2 74.6ms
+                                                                 u_lpu.u_mac.prod_q[635]      2 74.6ms
+                                                                $abc$225169$aiger$o10087      8 74.0ms
+                                                                 $abc$225169$aiger$o1276      8 73.8ms
+                                                                  u_lpu.u_mac.act_q[475]      2 73.7ms
+                                    $techmap231777$abc$225169$lut$aiger225168$43447.A[0]      1 73.7ms
+                                                                        mac_acc_out[601]      2 73.4ms
+                                    $techmap230779$abc$225169$lut$aiger225168$42980.A[3]      1 73.3ms
+                                                                $abc$225169$aiger$o10091      8 73.2ms
+                                                                $abc$225169$aiger$o32586      1 73.2ms
+                                                                u_lpu.u_mac.prod_q[1016]      2 73.2ms
+                                                                        mac_acc_out[874]      2 73.1ms
+                                                                $abc$225169$aiger$o10285      8 73.0ms
+                                                                       mac_acc_out[1013]      2 72.9ms
+                                                                $abc$225169$aiger$o30730      1 72.6ms
+                                                                u_lpu.u_mac.prod_q[1023]     34 72.5ms
+                                                                $abc$225169$aiger$o11139      8 72.1ms
+                                                                $abc$225169$aiger$o11928      8 71.9ms
+                                                                  $abc$225169$aiger$o202     16 71.5ms
+                                                                        mac_acc_out[516]      2 71.4ms
+                                                                $abc$225169$aiger$o10354      8 71.4ms
+                                                                $abc$225169$aiger$o34414      1 71.3ms
+                                                                $abc$225169$aiger$o10021      8 71.2ms
+                                                                 u_lpu.u_mac.prod_q[577]      2 69.9ms
+                                                                 u_lpu.u_mac.prod_q[730]      2 69.9ms
+                                                                $abc$225169$aiger$o32026      1 69.8ms
+                                             $techmap226553$auto$ff.cc:337:slice$17188.D     13 69.7ms
+                                                                 u_lpu.u_mac.prod_q[763]      2 69.7ms
+                                                                        mac_acc_out[805]      2 69.4ms
+                                             $techmap226565$auto$ff.cc:337:slice$17194.D     13 69.0ms
+                                                                        mac_acc_out[548]      2 68.9ms
+                                                                       mac_acc_out[1007]      2 68.7ms
+                                                                $abc$225169$aiger$o34030      1 68.7ms
+                                                                        mac_acc_out[606]      2 68.4ms
+                                                                        mac_acc_out[608]      2 67.9ms
+                                                                 u_lpu.u_mac.prod_q[142]      2 67.5ms
+                                                                        mac_acc_out[509]      2 67.4ms
+                                                                        mac_acc_out[773]      2 67.0ms
+                                                                 $abc$225169$aiger$o1273      8 67.0ms
+                                                                 u_lpu.u_mac.prod_q[767]     34 67.0ms
+                                                                 u_lpu.u_mac.prod_q[803]      2 66.8ms
+                                    $techmap228710$abc$225169$lut$aiger225168$37402.A[4]      1 66.7ms
+                                                                        mac_acc_out[997]      2 66.3ms
+                                                                $abc$225169$aiger$o32946      1 66.0ms
+                                                                $abc$225169$aiger$o33094      1 65.9ms
+                                                                $abc$225169$aiger$o12393      8 65.9ms
+                                                                $abc$225169$aiger$o10349      8 65.9ms
+                                                                $abc$225169$aiger$o10876      8 65.5ms
+                                                                       mac_acc_out[1755]      2 65.1ms
+                                                                $abc$225169$aiger$o31170      1 64.9ms
+                                             $techmap226521$auto$ff.cc:337:slice$17172.D     14 64.9ms
+                                             $techmap226523$auto$ff.cc:337:slice$17173.D     13 64.8ms
+                                             $techmap226509$auto$ff.cc:337:slice$17166.D     13 64.6ms
+                                                                $abc$225169$aiger$o11140      8 64.5ms
+                                                                        mac_acc_out[898]      2 64.0ms
+                                                                 u_lpu.u_mac.prod_q[915]      2 63.8ms
+                                                                 u_lpu.u_mac.prod_q[632]      2 63.8ms
+                                                                $abc$225169$aiger$o11929      8 63.3ms
+                                                                $abc$225169$aiger$o33954      1 63.2ms
+                                                                $abc$225169$aiger$o33422      1 63.1ms
+                                                                 u_lpu.u_mac.prod_q[103]      2 63.1ms
+                                                                 u_lpu.u_mac.prod_q[528]      2 63.0ms
+                                                                $abc$225169$aiger$o11405      8 62.9ms
+                                         $techmap231453$abc$225169$lut$aiger$o42863.A[1]     16 62.9ms
+                                                                 u_lpu.u_mac.prod_q[584]      2 62.8ms
+                                                                $abc$225169$aiger$o30898      1 62.7ms
+                                    $techmap230775$abc$225169$lut$aiger225168$42970.A[1]      1 62.7ms
+                                    $techmap231410$abc$225169$lut$aiger225168$45711.A[1]     13 62.4ms
+                                                                        mac_acc_out[578]      2 62.2ms
+                                                                 u_lpu.u_mac.prod_q[627]      2 62.1ms
+                                                                        mac_acc_out[669]      2 62.0ms
+                                                                        mac_acc_out[870]      2 61.8ms
+                                                                 u_lpu.u_mac.prod_q[110]      2 61.8ms
+                                                                       mac_acc_out[1181]      2 61.8ms
+                                    $techmap231123$abc$225169$lut$aiger225168$43146.A[2]      1 61.7ms
+                                                                 u_lpu.u_mac.prod_q[925]      2 61.7ms
+                                    $techmap232206$abc$225169$lut$aiger225168$23914.A[4]      2 61.7ms
+                                                                        mac_acc_out[836]      2 61.5ms
+                                    $techmap232201$abc$225169$lut$aiger225168$23968.A[4]      2 61.4ms
+                                                                       mac_acc_out[1609]      2 61.4ms
+                                                                $abc$225169$aiger$o33238      1 60.9ms
+                                                                 u_lpu.u_mac.prod_q[343]      2 60.8ms
+                                                                       mac_acc_out[1829]      2 60.4ms
+                                                                $abc$225169$aiger$o11400      8 60.3ms
+                                                                $abc$225169$aiger$o30910      1 60.2ms
+                                                                $abc$225169$aiger$o10026      8 60.1ms
+                                                                 u_lpu.u_mac.prod_q[971]      2 59.9ms
+                                                                        mac_acc_out[946]      2 59.9ms
+                                                                $abc$225169$aiger$o32994      1 59.8ms
+                                                                $abc$225169$aiger$o31742      1 59.6ms
+                                         $techmap231732$abc$225169$lut$aiger$o44527.A[1]     16 59.3ms
+                  $techmap233225$auto$abc_ops_reintegrate.cc:772:reintegrate$226224.A[3]     33 59.3ms
+                                                                $abc$225169$aiger$o31758      1 59.1ms
+                                                                $abc$225169$aiger$o10351      8 59.1ms
+                                             $techmap226376$auto$ff.cc:337:slice$10567.D     37 58.9ms
+                                                                  u_lpu.u_mac.prod_q[95]     34 58.7ms
+                                                                       mac_acc_out[1081]      2 58.7ms
+                                                                        mac_acc_out[736]      2 58.6ms
+                                                                $abc$225169$aiger$o31622      1 58.5ms
+                                                                 u_lpu.u_mac.prod_q[437]      2 58.2ms
+                                                                 $abc$225169$aiger$o1275      8 58.2ms
+                                                                 $abc$225169$aiger$o1274      8 58.2ms
+                                                                 u_lpu.u_mac.prod_q[102]      2 57.9ms
+                                                                        mac_acc_out[641]      2 57.9ms
+                                                                        mac_acc_out[900]      2 57.8ms
+                                                                 u_lpu.u_mac.prod_q[814]      2 57.7ms
+                                                                 u_lpu.u_mac.prod_q[805]      2 57.7ms
+                                                                        mac_acc_out[922]      2 57.6ms
+                                                                 u_lpu.u_mac.prod_q[731]      2 57.5ms
+                                                                $abc$225169$aiger$o31774      1 57.5ms
+                                                                         mac_acc_out[97]      2 57.5ms
+                                                                 u_lpu.u_mac.prod_q[761]      2 57.4ms
+                                                                        mac_acc_out[948]      2 57.1ms
+                                                                $abc$225169$aiger$o10348      8 57.1ms
+                                                                $abc$225169$aiger$o27230     24 56.9ms
+                                                                $abc$225169$aiger$o16602      8 56.9ms
+                                                                $abc$225169$aiger$o16600      8 56.5ms
+                                                                $abc$225169$aiger$o33970      1 56.3ms
+                                                                            mem_dout[13]      3 56.3ms
+                                                                $abc$225169$aiger$o10027      8 56.3ms
+                                             $techmap227591$auto$ff.cc:337:slice$18331.D      3 56.0ms
+                                                                $abc$225169$aiger$o31474      1 56.0ms
+                                                                      u_scan.bscan_reset     34 55.5ms
+                                                                       mac_acc_out[1759]      2 55.5ms
+                                    $techmap230229$abc$225169$lut$aiger225168$36826.A[0]      1 55.2ms
+                                             $techmap227618$auto$ff.cc:337:slice$18410.D      3 55.0ms
+                                    $techmap231410$abc$225169$lut$aiger225168$45711.A[0]     12 54.6ms
+                                                                        mac_acc_out[920]      2 54.4ms
+                                                                 u_lpu.u_mac.prod_q[111]     34 54.4ms
+                                                                            mem_dout[22]      3 54.4ms
+                                                                        mac_acc_out[382]      2 54.3ms
+                                             $techmap226529$auto$ff.cc:337:slice$17176.D     13 54.3ms
+                                                                 u_lpu.u_mac.prod_q[370]      2 54.1ms
+                                                                $abc$225169$aiger$o33226      1 54.0ms
+                                                                        mac_acc_out[631]      2 53.7ms
+                                                                $abc$225169$aiger$o33898      1 53.6ms
+                                                                         mac_acc_out[29]      2 53.6ms
+                                             $techmap226561$auto$ff.cc:337:slice$17192.D     13 53.6ms
+                                                                $abc$225169$aiger$o31334      1 53.6ms
+                                                                        mac_acc_out[525]      2 53.6ms
+                                                                 u_lpu.u_mac.prod_q[752]      2 53.5ms
+                                                                $abc$225169$aiger$o11404      8 53.5ms
+                                                                $abc$225169$aiger$o44399     32 53.3ms
+                                                                         mac_acc_out[60]      2 53.3ms
+                                    $techmap232196$abc$225169$lut$aiger225168$24022.A[4]      2 53.2ms
+                                                                 u_lpu.u_mac.prod_q[733]      2 53.2ms
+                                                                 u_lpu.u_mac.prod_q[801]      2 53.2ms
+                                                                 u_lpu.u_mac.prod_q[578]      2 53.2ms
+                                    $techmap230760$abc$225169$lut$aiger225168$42965.A[0]      1 53.2ms
+                                                                $abc$225169$aiger$o31286      1 53.1ms
+                                                                  u_lpu.u_mac.prod_q[99]      2 53.0ms
+                                                                $abc$225169$aiger$o32806      1 53.0ms
+                                                                $abc$225169$aiger$o33762      1 52.8ms
+                                                                $abc$225169$aiger$o31602      1 52.7ms
+                                                                $abc$225169$aiger$o46057      8 52.7ms
+                                                                $abc$225169$aiger$o30514      1 52.7ms
+                                                                 u_lpu.u_mac.prod_q[724]      2 52.6ms
+                                                                $abc$225169$aiger$o33734      1 52.6ms
+                  $techmap232250$auto$abc_ops_reintegrate.cc:772:reintegrate$225186.A[2]     16 52.6ms
+                                    $techmap230029$abc$225169$lut$aiger225168$29296.A[4]      2 52.5ms
+                                             $techmap226549$auto$ff.cc:337:slice$17186.D     13 52.4ms
+                                                                $abc$225169$aiger$o34182      1 52.4ms
+                                                                        mac_acc_out[252]      2 52.4ms
+                                                                 u_lpu.u_mac.prod_q[946]      2 52.3ms
+                                                                 $abc$225169$aiger$o6080      8 52.3ms
+                                                                $abc$225169$aiger$o31634      1 52.2ms
+                                                                 u_lpu.u_mac.prod_q[101]      2 52.2ms
+                                                                       mac_acc_out[1011]      2 52.0ms
+                                                                 u_lpu.u_mac.prod_q[975]     34 52.0ms
+                                                                       mac_acc_out[1793]      2 51.9ms
+                                                                   u_lpu.u_mac.act_q[59]      2 51.6ms
+                                                                       mac_acc_out[1668]      2 51.5ms
+                                             $techmap226531$auto$ff.cc:337:slice$17177.D     13 51.4ms
+                                                                  $abc$225169$aiger$o201     16 51.4ms
+                                                                        mac_acc_out[551]      2 51.3ms
+                                    $techmap231395$abc$225169$lut$aiger225168$45699.A[0]     13 51.2ms
+                                                                        mac_acc_out[664]      2 51.2ms
+                                                                      u_scan.bscan_shift     17 51.1ms
+                                                                 u_lpu.u_mac.prod_q[138]      2 51.1ms
+                                                                        mac_acc_out[899]      2 51.1ms
+                                                                 u_lpu.u_mac.prod_q[443]      2 51.1ms
+                                    $techmap231775$abc$225169$lut$aiger225168$46014.A[2]      4 51.1ms
+                                                                             mem_dout[2]      3 51.0ms
+                                    $techmap231832$abc$225169$lut$aiger225168$43452.A[0]      1 50.9ms
+                                                                        mac_acc_out[286]      2 50.8ms
+                                                                $abc$225169$aiger$o32618      1 50.8ms
+                                                                $abc$225169$aiger$o31638      1 50.8ms
+                  $techmap231765$auto$abc_ops_reintegrate.cc:772:reintegrate$225185.A[1]     15 50.8ms
+                                                                u_lpu.u_mac.prod_q[1003]      2 50.8ms
+                                                                $abc$225169$aiger$o40294      2 50.7ms
+                                                                  $abc$225169$aiger$o200     16 50.5ms
+                                                                       mac_acc_out[1939]      2 50.5ms
+                                                                       mac_acc_out[1087]      2 50.4ms
+                                                                 u_lpu.u_mac.prod_q[996]      2 50.3ms
+                                                                $abc$225169$aiger$o32638      1 50.3ms
+                                                                $abc$225169$aiger$o32978      1 50.3ms
+                                         $techmap231795$abc$225169$lut$aiger$o45801.A[1]     15 50.2ms
+                                                                $abc$225169$aiger$o30874      1 50.2ms
+                                                                $abc$225169$aiger$o10290      8 49.8ms
+                                    $techmap229216$abc$225169$lut$aiger225168$39544.A[4]      1 49.7ms
+                                                                        mac_acc_out[302]      2 49.2ms
+                                                                        mac_acc_out[690]      2 48.9ms
+                                                                 u_lpu.u_mac.prod_q[782]      2 48.9ms
+                                                                $abc$225169$aiger$o31190      1 48.7ms
+                                                                  u_lpu.u_mac.act_q[455]      2 48.7ms
+                                                                       mac_acc_out[1108]      2 48.5ms
+                                                                       mac_acc_out[1514]      2 48.4ms
+                                                                       mac_acc_out[1636]      2 48.4ms
+                                             $techmap226545$auto$ff.cc:337:slice$17184.D     13 48.3ms
+                                                                 u_lpu.u_mac.prod_q[721]      2 48.2ms
+                                                                $abc$225169$aiger$o48841      8 48.1ms
+                                                                        mac_acc_out[837]      2 48.1ms
+                                                                $abc$225169$aiger$o45801      8 48.0ms
+                                                                        mac_acc_out[929]      2 47.8ms
+                                                                  u_lpu.u_mac.wgt_q[243]      2 47.7ms
+                                                                $abc$225169$aiger$o39142      2 47.7ms
+                                                                       mac_acc_out[1018]      2 47.6ms
+                                         $techmap231534$abc$225169$lut$aiger$o27332.A[2]      1 47.1ms
+                                                                 u_lpu.u_mac.prod_q[964]      2 47.1ms
+                                                                 u_lpu.u_mac.prod_q[107]      2 47.0ms
+                                                                        mac_acc_out[607]      2 46.9ms
+                                                                 u_lpu.u_mac.prod_q[533]      2 46.5ms
+                                         $techmap231663$abc$225169$lut$aiger$o42895.A[1]     15 46.5ms
+                                    $techmap228869$abc$225169$lut$aiger225168$43921.A[2]      1 46.5ms
+                                                                $abc$225169$aiger$o14492      8 46.4ms
+                                                                 u_lpu.u_mac.prod_q[677]      2 46.4ms
+                                                                $abc$225169$aiger$o30706      1 46.3ms
+                                                                $abc$225169$aiger$o31042      1 46.0ms
+                                                                $abc$225169$aiger$o32010      1 46.0ms
+                                                                       mac_acc_out[1534]      2 45.9ms
+                                          $techmap232192$abc$225169$lut$aiger$o1276.A[4]      1 45.8ms
+                                                                        mac_acc_out[825]      2 45.7ms
+                                                                        mac_acc_out[632]      2 45.7ms
+                                                                        mac_acc_out[839]      2 45.7ms
+                                                                       mac_acc_out[1671]      2 45.7ms
+                                                                 u_lpu.u_mac.prod_q[878]      2 45.6ms
+                                    $techmap230817$abc$225169$lut$aiger225168$42994.A[0]      1 45.6ms
+                                                                 u_lpu.u_mac.prod_q[237]      2 45.6ms
+                                                                 u_lpu.u_mac.prod_q[993]      2 45.5ms
+                                                                       mac_acc_out[1300]      2 45.5ms
+                                                                            mem_dout[20]      3 45.4ms
+                                                                 u_lpu.u_mac.prod_q[492]      2 45.4ms
+                                    $techmap228742$abc$225169$lut$aiger225168$36679.A[3]      1 45.4ms
+                                                                 u_lpu.u_mac.prod_q[973]      2 45.4ms
+                                             $techmap227620$auto$ff.cc:337:slice$18412.D      3 45.2ms
+                                                                       mac_acc_out[1076]      2 45.2ms
+                                                                        mac_acc_out[700]      2 45.1ms
+                                             $techmap226569$auto$ff.cc:337:slice$17196.D     13 45.0ms
+                                                                $abc$225169$aiger$o33506      1 45.0ms
+                                                                $abc$225169$aiger$o31982      1 45.0ms
+                                                                 $abc$225169$aiger$o6077      8 44.9ms
+                                    $techmap232172$abc$225169$lut$aiger225168$24256.A[4]      2 44.8ms
+                                                                 u_lpu.u_mac.prod_q[143]     34 44.8ms
+                                                                        mac_acc_out[157]      2 44.7ms
+                                                                $abc$225169$aiger$o11401      8 44.6ms
+                                                                        mac_acc_out[953]      2 44.6ms
+                                                                 u_lpu.u_mac.prod_q[865]      2 44.5ms
+                                                                        mac_acc_out[804]      2 44.5ms
+                                                                  $abc$225169$aiger$o203     16 44.4ms
+                                                                 u_lpu.u_mac.prod_q[811]      2 44.3ms
+                                                                       mac_acc_out[1635]      2 44.2ms
+                                                                $abc$225169$aiger$o16596      8 44.0ms
+                                                                        mac_acc_out[526]      2 43.9ms
+                                                                        mac_acc_out[707]      2 43.7ms
+                                                                       mac_acc_out[1638]      2 43.7ms
+                                                                        mac_acc_out[636]      2 43.7ms
+                                                                        mac_acc_out[956]      2 43.6ms
+                                                                            mem_dout[15]      3 43.6ms
+                                                                        mac_acc_out[801]      2 43.5ms
+                                                                $abc$225169$aiger$o33874      1 43.5ms
+                                                                $abc$225169$aiger$o33730      1 43.5ms
+                                                                        mac_acc_out[646]      2 43.5ms
+                                                                       mac_acc_out[1761]      2 43.4ms
+                                                                        mac_acc_out[803]      2 43.4ms
+                                                                 u_lpu.u_mac.prod_q[877]      2 43.4ms
+                                                                $abc$225169$aiger$o34314      1 43.3ms
+                                    $techmap231395$abc$225169$lut$aiger225168$45699.A[1]     13 43.3ms
+                                      $techmap226329\u_lpu.u_sram.g_fpga.mem.0.0.ENARDEN     16 43.2ms
+                                             $techmap226537$auto$ff.cc:337:slice$17180.D     13 43.1ms
+                                                                $abc$225169$aiger$o44079     32 43.1ms
+                                                                       mac_acc_out[1944]      2 43.0ms
+                                         $techmap231965$abc$225169$lut$aiger$o48089.A[1]     16 42.9ms
+                                                                $abc$225169$aiger$o44271     32 42.8ms
+                                                                        mac_acc_out[904]      2 42.8ms
+                                                                 u_lpu.u_mac.prod_q[969]      2 42.8ms
+                                                                       mac_acc_out[1754]      2 42.7ms
+                                                                $abc$225169$aiger$o31666      1 42.6ms
+                                                                       mac_acc_out[1490]      2 42.6ms
+                                                                 $abc$225169$aiger$o6081      8 42.5ms
+                                                                 u_lpu.u_mac.prod_q[759]      2 42.5ms
+                  $techmap233257$auto$abc_ops_reintegrate.cc:772:reintegrate$226256.A[0]      1 42.5ms
+                                                                 u_lpu.u_mac.prod_q[999]      2 42.4ms
+                                                                $abc$225169$aiger$o31074      1 42.4ms
+                                                                $abc$225169$aiger$o33982      1 42.3ms
+                                                                 u_lpu.u_mac.prod_q[585]      2 42.1ms
+                                         $techmap231678$abc$225169$lut$aiger$o43055.A[1]     16 42.0ms
+                                                                        mac_acc_out[154]      2 41.9ms
+                                                                 u_lpu.u_mac.prod_q[728]      2 41.8ms
+                                                                 u_lpu.u_mac.prod_q[633]      2 41.6ms
+                                                                        mac_acc_out[623]      2 41.5ms
+                                    $techmap231746$abc$225169$lut$aiger225168$43436.A[1]      1 41.4ms
+                                                                        mac_acc_out[274]      2 41.3ms
+                                                                        mac_acc_out[916]      2 41.3ms
+                                                                 u_lpu.u_mac.prod_q[966]      2 41.2ms
+                                                                $abc$225169$aiger$o43631     32 41.2ms
+                                    $techmap228865$abc$225169$lut$aiger225168$43911.A[4]      1 41.1ms
+                                    $techmap231758$abc$225169$lut$aiger225168$43441.A[0]      1 41.0ms
+                                                                $abc$225169$aiger$o33714      1 41.0ms
+                                                                        mac_acc_out[877]      2 40.9ms
+                                                                        mac_acc_out[845]      2 40.8ms
+                                                                $abc$225169$aiger$o30762      1 40.8ms
+                                                                 u_lpu.u_mac.prod_q[629]      2 40.8ms
+                                    $techmap230571$abc$225169$lut$aiger225168$36855.A[4]      1 40.7ms
+                                         $techmap231697$abc$225169$lut$aiger$o43379.A[2]     13 40.6ms
+                                                                 u_lpu.u_mac.prod_q[970]      2 40.6ms
+                                                                $abc$225169$aiger$o33738      1 40.5ms
+                                                                $abc$225169$aiger$o10874      8 40.5ms
+                                                                        mac_acc_out[833]      2 40.5ms
+                                                                 u_lpu.u_mac.prod_q[771]      2 40.5ms
+                                                                 u_lpu.u_mac.prod_q[130]      2 40.4ms
+                                                                       mac_acc_out[1019]      2 40.4ms
+                                                                 u_lpu.u_mac.prod_q[729]      2 40.3ms
+                                                                 u_lpu.u_mac.prod_q[766]      2 40.2ms
+                                                                            mem_dout[12]      3 40.1ms
+                                                                 u_lpu.u_mac.prod_q[757]      2 40.0ms
+                                                                $abc$225169$aiger$o14498      8 40.0ms
+                                                                $abc$225169$aiger$o16597      8 39.9ms
+                                                                $abc$225169$aiger$o40550      2 39.9ms
+                                                                $abc$225169$aiger$o34478      1 39.8ms
+                                                                 u_lpu.u_mac.prod_q[105]      2 39.8ms
+                                                                  $abc$225169$aiger$o211     16 39.8ms
+                                                                        mac_acc_out[409]      2 39.7ms
+                                                                       mac_acc_out[1450]      2 39.6ms
+                                                                        mac_acc_out[628]      2 39.5ms
+                                    $techmap230696$abc$225169$lut$aiger225168$28930.A[4]      1 39.4ms
+                                                                 u_lpu.u_mac.prod_q[799]     34 39.4ms
+                                                                       mac_acc_out[1491]      2 39.4ms
+                                                                       mac_acc_out[2018]      2 39.3ms
+                                                                $abc$225169$aiger$o30654      1 39.2ms
+                                                                        mac_acc_out[897]      2 39.0ms
+                                                                        mac_acc_out[625]      2 38.6ms
+                                                                       mac_acc_out[1207]      2 38.5ms
+                                                                $abc$225169$aiger$o30602      1 38.5ms
+                                                                       mac_acc_out[1677]      2 38.5ms
+                                                                        mac_acc_out[678]      2 38.5ms
+                                                                       mac_acc_out[1189]      2 38.3ms
+                                                                       mac_acc_out[1710]      2 38.2ms
+                                    $techmap230590$abc$225169$lut$aiger225168$38959.A[3]      1 38.1ms
+                                             $techmap226543$auto$ff.cc:337:slice$17183.D     13 38.1ms
+                                    $techmap230775$abc$225169$lut$aiger225168$42970.A[0]      1 38.1ms
+                                                                        mac_acc_out[934]      2 38.1ms
+                                                                 u_lpu.u_mac.prod_q[809]      2 37.9ms
+                                             $techmap226555$auto$ff.cc:337:slice$17189.D     13 37.9ms
+                                                                $abc$225169$aiger$o11926      8 37.7ms
+                                                                        mac_acc_out[424]      2 37.7ms
+                                                                        mac_acc_out[653]      2 37.7ms
+                                                                       mac_acc_out[1488]      2 37.7ms
+                                                                $abc$225169$aiger$o47929      8 37.7ms
+                                                                $abc$225169$aiger$o34518      1 37.7ms
+                                                                        mac_acc_out[519]      2 37.4ms
+                                                                 u_lpu.u_mac.prod_q[531]      2 37.4ms
+                                                                       mac_acc_out[1085]      2 37.4ms
+                                                                $abc$225169$aiger$o31122      1 37.4ms
+                                                                       mac_acc_out[1771]      2 37.3ms
+                                                                  u_lpu.u_mac.act_q[456]      2 37.2ms
+                                                                $abc$225169$aiger$o31682      1 37.2ms
+                                                                  u_lpu.u_mac.act_q[495]      2 37.1ms
+                                                                        u_scan.bscan_tdi      1 37.1ms
+                                                                             mem_dout[0]      3 37.0ms
+                                                                       mac_acc_out[1763]      2 37.0ms
+                                                                        mac_acc_out[222]      2 36.9ms
+                                                                $abc$225169$aiger$o30906      1 36.9ms
+                                                                        mac_acc_out[882]      2 36.9ms
+                                                                $abc$225169$aiger$o31114      1 36.8ms
+                                                                $abc$225169$aiger$o32566      1 36.8ms
+                                                                $abc$225169$aiger$o33602      1 36.8ms
+                                                                $abc$225169$aiger$o32898      1 36.7ms
+                                                                       mac_acc_out[1190]      2 36.7ms
+                                                                $abc$225169$aiger$o45331     30 36.7ms
+                                                                 u_lpu.u_mac.prod_q[810]      2 36.7ms
+                                                                $abc$225169$aiger$o34082      1 36.7ms
+                                                                        mac_acc_out[938]      2 36.7ms
+                                                                 $abc$225169$aiger$o6079      8 36.7ms
+                                                                  u_lpu.u_mac.prod_q[97]      2 36.6ms
+                                                                 u_lpu.u_mac.prod_q[695]      2 36.6ms
+                                                                        mac_acc_out[182]      2 36.3ms
+                                                                $abc$225169$aiger$o33906      1 36.1ms
+                  $techmap233230$auto$abc_ops_reintegrate.cc:772:reintegrate$226229.A[1]      4 35.9ms
+                                                                $abc$225169$aiger$o33810      1 35.9ms
+                                                                $abc$225169$aiger$o32790      1 35.9ms
+                                                                       mac_acc_out[1307]      2 35.9ms
+                                                                       mac_acc_out[1210]      2 35.9ms
+                                                                  u_lpu.u_mac.prod_q[98]      2 35.7ms
+                                         $techmap231829$abc$225169$lut$aiger$o46281.A[0]      4 35.6ms
+                                                                        mac_acc_out[740]      2 35.6ms
+                                                                        mac_acc_out[959]      2 35.5ms
+                                             $techmap226563$auto$ff.cc:337:slice$17193.D     13 35.5ms
+                                                                  u_lpu.u_mac.prod_q[31]     34 35.5ms
+                                                                       mac_acc_out[1713]      2 35.4ms
+                                                                $abc$225169$aiger$o32902      1 35.4ms
+                                                                        mac_acc_out[583]      2 35.3ms
+                                                                       mac_acc_out[1027]      2 35.3ms
+                                    $techmap232215$abc$225169$lut$aiger225168$23818.A[4]      1 35.3ms
+                                                                        mac_acc_out[830]      2 35.2ms
+                                                                        mac_acc_out[954]      2 35.2ms
+                                                                       mac_acc_out[1533]      2 35.2ms
+                                                                  u_lpu.u_mac.act_q[472]      2 35.2ms
+                                    $techmap232167$abc$225169$lut$aiger225168$24295.A[4]      1 35.1ms
+                                                                $abc$225169$aiger$o30694      1 35.1ms
+                                                                  u_lpu.u_mac.act_q[474]      2 35.1ms
+                                                                $abc$225169$aiger$o33890      1 35.0ms
+                                                                $abc$225169$aiger$o18703      8 34.9ms
+                                                                       mac_acc_out[1437]      2 34.9ms
+                                                                        mac_acc_out[558]      2 34.9ms
+                                                                 $abc$225169$aiger$o6078      8 34.9ms
+                                                                $abc$225169$aiger$o31654      1 34.6ms
+                                                                $abc$225169$aiger$o30534      1 34.6ms
+                                                                $abc$225169$aiger$o33766      1 34.5ms
+                                                                $abc$225169$aiger$o32842      1 34.5ms
+                                                                $abc$225169$aiger$o32130      1 34.4ms
+                                             $techmap226551$auto$ff.cc:337:slice$17187.D     13 34.4ms
+                                                                $abc$225169$aiger$o46025      8 34.4ms
+                                                                $abc$225169$aiger$o32354      1 34.3ms
+                                    $techmap227964$abc$225169$lut$aiger225168$37790.A[1]      1 34.3ms
+                                                                       mac_acc_out[1211]      2 34.3ms
+                                    $techmap230229$abc$225169$lut$aiger225168$36826.A[2]      1 34.3ms
+                                                                       mac_acc_out[1012]      2 34.0ms
+                                                                        mac_acc_out[835]      2 34.0ms
+                                    $techmap228834$abc$225169$lut$aiger225168$43893.A[0]      1 33.9ms
+                                                                $abc$225169$aiger$o30626      1 33.9ms
+                                             $techmap226541$auto$ff.cc:337:slice$17182.D     13 33.9ms
+                                                                $abc$225169$aiger$o32986      1 33.8ms
+                                                                       mac_acc_out[1224]      2 33.8ms
+                                                                  $abc$225169$aiger$o210     16 33.8ms
+                                                                 u_lpu.u_mac.prod_q[698]      2 33.8ms
+                                    $techmap229487$abc$225169$lut$aiger225168$37092.A[1]      1 33.7ms
+                                                                $abc$225169$aiger$o31878      1 33.7ms
+                                                                $abc$225169$aiger$o45865      8 33.6ms
+                                                                 u_lpu.u_mac.prod_q[652]      2 33.6ms
+                                                                        mac_acc_out[802]      2 33.6ms
+                                                                        mac_acc_out[648]      2 33.6ms
+                                                                        mac_acc_out[932]      2 33.5ms
+                                                                 u_lpu.u_mac.prod_q[753]      2 33.4ms
+                                                                        mac_acc_out[603]      2 33.3ms
+                                                                       mac_acc_out[2003]      2 33.2ms
+                                                                       mac_acc_out[1121]      2 33.2ms
+                                                                 u_lpu.u_mac.prod_q[806]      2 33.0ms
+                                                                $abc$225169$aiger$o16598      8 33.0ms
+                                                                        mac_acc_out[567]      2 33.0ms
+                                                                       mac_acc_out[1474]      2 33.0ms
+                                                                  u_lpu.u_mac.act_q[467]      2 33.0ms
+                                                                  u_lpu.u_mac.act_q[462]      2 32.9ms
+                                                                 u_lpu.u_mac.prod_q[255]     34 32.9ms
+                                                                       mac_acc_out[1302]      2 32.9ms
+                                    $techmap232189$abc$225169$lut$aiger225168$24100.A[4]      2 32.9ms
+                                                                $abc$225169$aiger$o32258      1 32.8ms
+                                                                        mac_acc_out[480]      2 32.8ms
+                                                                $abc$225169$aiger$o30866      1 32.8ms
+                                                                 u_lpu.u_mac.prod_q[583]      2 32.7ms
+                                                                 u_lpu.u_mac.prod_q[868]      2 32.6ms
+                                                                       mac_acc_out[1406]      2 32.3ms
+                                                                $abc$225169$aiger$o33106      1 32.3ms
+                                                                $abc$225169$aiger$o31118      1 32.3ms
+Info: Checksum: 0xd0c8b2ab
+Info: Router2 time 304.10s
+
+Info: Critical path report for clock 'u_scan.bscan_drck' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.35  0.35 Source $auto$ff.cc:337:slice$18387.Q
+Info:    routing  0.91  1.26 Net u_scan.scan_sr[34] (45,56) -> (38,45)
+Info:                          Sink $auto$ff.cc:337:slice$18350.D
+Info:                          Defined in:
+Info:                               pryzm_lpu_top_jtag_x.v:178.14-178.21
+Info:      setup  0.10  1.36 Source $auto$ff.cc:337:slice$18350.D
+Info: 0.45 ns logic, 0.91 ns routing
+
+Info: Critical path report for clock 'u_lpu.clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  2.45  2.45 Source u_lpu.u_sram.g_fpga.mem.0.4.DOADO1
+Info:    routing  1.29  3.75 Net mem_dout[17] (89,31) -> (45,27)
+Info:                          Sink $abc$225169$lut$aiger225168$45752.A2
+Info:                          Defined in:
+Info:                               pryzm_lpu_top_jtag_x.v:1149.21-1149.29
+Info:      logic  0.12  3.87 Source $abc$225169$lut$aiger225168$45752.O6
+Info:    routing  0.65  4.52 Net $techmap232256$auto$abc_ops_reintegrate.cc:772:reintegrate$225192.A[0] (45,27) -> (54,19)
+Info:                          Sink $auto$abc_ops_reintegrate.cc:772:reintegrate$225192.A1
+Info:                          Defined in:
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  4.65 Source $auto$abc_ops_reintegrate.cc:772:reintegrate$225192.O6
+Info:    routing  4.46  9.11 Net $techmap226379$auto$ff.cc:337:slice$12932.D (54,19) -> (34,74)
+Info:                          Sink $auto$ff.cc:337:slice$17929.D
+Info:                          Defined in:
+Info:                               pryzm_lpu_top_jtag_x.v:1005.9-1010.12
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/ff_map.v:31.41-31.97
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/cells_sim.v:728.9-728.10
+Info:      setup  0.10  9.21 Source $auto$ff.cc:337:slice$17929.D
+Info: 2.80 ns logic, 6.41 ns routing
+
+Info: Critical path report for cross-domain path 'posedge u_lpu.clk' -> 'posedge u_scan.bscan_drck':
+Info:       type curr  total name
+Info:   clk-to-q  0.35  0.35 Source $auto$ff.cc:337:slice$17738.Q
+Info:    routing  2.51  2.86 Net $techmap227922$abc$225169$lut$aiger225168$41705.A[4] (35,37) -> (38,9)
+Info:                          Sink $abc$225169$lut$aiger225168$37649.A5
+Info:                          Defined in:
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  2.98 Source $abc$225169$lut$aiger225168$37649.O6
+Info:    routing  0.20  3.18 Net $techmap227943$abc$225169$lut$aiger225168$37654.A[4] (38,9) -> (38,9)
+Info:                          Sink $abc$225169$lut$aiger225168$37654.A5
+Info:                          Defined in:
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  3.30 Source $abc$225169$lut$aiger225168$37654.O6
+Info:    routing  0.33  3.63 Net $techmap227944$abc$225169$lut$aiger225168$37658.A[4] (38,9) -> (38,8)
+Info:                          Sink $abc$225169$lut$aiger225168$37658.A5
+Info:                          Defined in:
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  3.76 Source $abc$225169$lut$aiger225168$37658.O6
+Info:    routing  0.20  3.95 Net $techmap227945$abc$225169$lut$aiger225168$37663.A[4] (38,8) -> (38,8)
+Info:                          Sink $abc$225169$lut$aiger225168$37663.A5
+Info:                          Defined in:
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.15  4.11 Source $abc$225169$lut$aiger225168$37663.O5
+Info:    routing  0.47  4.58 Net $techmap227946$abc$225169$lut$aiger225168$37667.A[3] (38,8) -> (44,9)
+Info:                          Sink $abc$225169$lut$aiger225168$37667.A4
+Info:                          Defined in:
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  4.70 Source $abc$225169$lut$aiger225168$37667.O6
+Info:    routing  1.22  5.92 Net $techmap227960$abc$225169$lut$aiger225168$37763.A[1] (44,9) -> (35,33)
+Info:                          Sink $abc$225169$lut$aiger225168$37763.A4
+Info:                          Defined in:
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.15  6.07 Source $abc$225169$lut$aiger225168$37763.O5
+Info:    routing  1.14  7.20 Net $techmap227961$abc$225169$lut$aiger225168$37772.A[5] (35,33) -> (51,23)
+Info:                          Sink $abc$225169$lut$aiger225168$37772.A6
+Info:                          Defined in:
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  7.33 Source $abc$225169$lut$aiger225168$37772.O6
+Info:    routing  0.69  8.02 Net $techmap227962$abc$225169$lut$aiger225168$37779.A[5] (51,23) -> (34,27)
+Info:                          Sink $abc$225169$lut$aiger225168$37779.A6
+Info:                          Defined in:
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  8.15 Source $abc$225169$lut$aiger225168$37779.O6
+Info:    routing  0.38  8.52 Net $techmap227967$abc$225169$lut$aiger$o27268.A[5] (34,27) -> (34,27)
+Info:                          Sink $abc$225169$lut$aiger$o27268.A6
+Info:                          Defined in:
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  8.65 Source $abc$225169$lut$aiger$o27268.O6
+Info:    routing  0.02  8.67 Net $abc$225169$aiger$o27268 (34,27) -> (34,27)
+Info:                          Sink $auto$ff.cc:337:slice$18360.D
+Info:      setup  0.10  8.77 Source $auto$ff.cc:337:slice$18360.D
+Info: 1.62 ns logic, 7.14 ns routing
+
+Info: Critical path report for cross-domain path 'posedge u_scan.bscan_drck' -> 'posedge u_lpu.clk':
+Info:       type curr  total name
+Info:   clk-to-q  0.35  0.35 Source $auto$ff.cc:337:slice$18354.Q
+Info:    routing  0.50  0.86 Net u_scan.bscan_tdo (35,42) -> (38,49)
+Info:                          Sink $abc$225169$lut$aiger$o42855.A1
+Info:                          Defined in:
+Info:                               pryzm_lpu_top_jtag_x.v:178.14-178.21
+Info:      logic  0.12  0.98 Source $abc$225169$lut$aiger$o42855.O6
+Info:    routing  1.25  2.23 Net $techmap226376$auto$ff.cc:337:slice$10567.D (38,49) -> (35,31)
+Info:                          Sink $auto$ff.cc:337:slice$18539.CE
+Info:                          Defined in:
+Info:                               pryzm_lpu_top_jtag_x.v:291.3-320.6
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/ff_map.v:31.41-31.97
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/cells_sim.v:728.9-728.10
+Info:      setup  0.10  2.33 Source $auto$ff.cc:337:slice$18539.CE
+Info: 0.57 ns logic, 1.75 ns routing
+
+Info: Max frequency for clock 'u_scan.bscan_drck': 736.38 MHz (PASS at 50.00 MHz)
+Info: Max frequency for clock         'u_lpu.clk': 108.57 MHz (PASS at 50.00 MHz)
+
+Info: Clock '$PACKER_VCC_NET' has no interior paths
+
+Info: Max delay posedge u_lpu.clk         -> posedge u_scan.bscan_drck: 8.77 ns
+Info: Max delay posedge u_scan.bscan_drck -> posedge u_lpu.clk        : 2.33 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 31 endpoint(s)
+Info:          + represents [1,31) endpoint(s)
+Info: [ 10789,  11211) |+
+Info: [ 11211,  11633) |+
+Info: [ 11633,  12055) |+
+Info: [ 12055,  12477) |**+
+Info: [ 12477,  12899) |**********+
+Info: [ 12899,  13321) |****************+
+Info: [ 13321,  13743) |*******************+
+Info: [ 13743,  14165) |************************+
+Info: [ 14165,  14587) |***************************+
+Info: [ 14587,  15009) |*************************+
+Info: [ 15009,  15431) |**********************+
+Info: [ 15431,  15853) |**********************+
+Info: [ 15853,  16275) |********************************+
+Info: [ 16275,  16697) |********************************************************+
+Info: [ 16697,  17119) |**********************************************************+
+Info: [ 17119,  17541) |************************************************************ 
+Info: [ 17541,  17963) |****************************************+
+Info: [ 17963,  18385) |*******************+
+Info: [ 18385,  18807) |****+
+Info: [ 18807,  19229) |*+
+
+Info: Critical path report for clock 'u_scan.bscan_drck' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.35  0.35 Source $auto$ff.cc:337:slice$18387.Q
+Info:    routing  0.91  1.26 Net u_scan.scan_sr[34] (45,56) -> (38,45)
+Info:                          Sink $auto$ff.cc:337:slice$18350.D
+Info:                          Defined in:
+Info:                               pryzm_lpu_top_jtag_x.v:178.14-178.21
+Info:      setup  0.10  1.36 Source $auto$ff.cc:337:slice$18350.D
+Info: 0.45 ns logic, 0.91 ns routing
+
+Info: Critical path report for clock 'u_lpu.clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  2.45  2.45 Source u_lpu.u_sram.g_fpga.mem.0.4.DOADO1
+Info:    routing  1.29  3.75 Net mem_dout[17] (89,31) -> (45,27)
+Info:                          Sink $abc$225169$lut$aiger225168$45752.A2
+Info:                          Defined in:
+Info:                               pryzm_lpu_top_jtag_x.v:1149.21-1149.29
+Info:      logic  0.12  3.87 Source $abc$225169$lut$aiger225168$45752.O6
+Info:    routing  0.65  4.52 Net $techmap232256$auto$abc_ops_reintegrate.cc:772:reintegrate$225192.A[0] (45,27) -> (54,19)
+Info:                          Sink $auto$abc_ops_reintegrate.cc:772:reintegrate$225192.A1
+Info:                          Defined in:
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  4.65 Source $auto$abc_ops_reintegrate.cc:772:reintegrate$225192.O6
+Info:    routing  4.46  9.11 Net $techmap226379$auto$ff.cc:337:slice$12932.D (54,19) -> (34,74)
+Info:                          Sink $auto$ff.cc:337:slice$17929.D
+Info:                          Defined in:
+Info:                               pryzm_lpu_top_jtag_x.v:1005.9-1010.12
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/ff_map.v:31.41-31.97
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/cells_sim.v:728.9-728.10
+Info:      setup  0.10  9.21 Source $auto$ff.cc:337:slice$17929.D
+Info: 2.80 ns logic, 6.41 ns routing
+
+Info: Critical path report for cross-domain path 'posedge u_lpu.clk' -> 'posedge u_scan.bscan_drck':
+Info:       type curr  total name
+Info:   clk-to-q  0.35  0.35 Source $auto$ff.cc:337:slice$17738.Q
+Info:    routing  2.51  2.86 Net $techmap227922$abc$225169$lut$aiger225168$41705.A[4] (35,37) -> (38,9)
+Info:                          Sink $abc$225169$lut$aiger225168$37649.A5
+Info:                          Defined in:
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  2.98 Source $abc$225169$lut$aiger225168$37649.O6
+Info:    routing  0.20  3.18 Net $techmap227943$abc$225169$lut$aiger225168$37654.A[4] (38,9) -> (38,9)
+Info:                          Sink $abc$225169$lut$aiger225168$37654.A5
+Info:                          Defined in:
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  3.30 Source $abc$225169$lut$aiger225168$37654.O6
+Info:    routing  0.33  3.63 Net $techmap227944$abc$225169$lut$aiger225168$37658.A[4] (38,9) -> (38,8)
+Info:                          Sink $abc$225169$lut$aiger225168$37658.A5
+Info:                          Defined in:
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  3.76 Source $abc$225169$lut$aiger225168$37658.O6
+Info:    routing  0.20  3.95 Net $techmap227945$abc$225169$lut$aiger225168$37663.A[4] (38,8) -> (38,8)
+Info:                          Sink $abc$225169$lut$aiger225168$37663.A5
+Info:                          Defined in:
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.15  4.11 Source $abc$225169$lut$aiger225168$37663.O5
+Info:    routing  0.47  4.58 Net $techmap227946$abc$225169$lut$aiger225168$37667.A[3] (38,8) -> (44,9)
+Info:                          Sink $abc$225169$lut$aiger225168$37667.A4
+Info:                          Defined in:
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  4.70 Source $abc$225169$lut$aiger225168$37667.O6
+Info:    routing  1.22  5.92 Net $techmap227960$abc$225169$lut$aiger225168$37763.A[1] (44,9) -> (35,33)
+Info:                          Sink $abc$225169$lut$aiger225168$37763.A4
+Info:                          Defined in:
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.15  6.07 Source $abc$225169$lut$aiger225168$37763.O5
+Info:    routing  1.14  7.20 Net $techmap227961$abc$225169$lut$aiger225168$37772.A[5] (35,33) -> (51,23)
+Info:                          Sink $abc$225169$lut$aiger225168$37772.A6
+Info:                          Defined in:
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  7.33 Source $abc$225169$lut$aiger225168$37772.O6
+Info:    routing  0.69  8.02 Net $techmap227962$abc$225169$lut$aiger225168$37779.A[5] (51,23) -> (34,27)
+Info:                          Sink $abc$225169$lut$aiger225168$37779.A6
+Info:                          Defined in:
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  8.15 Source $abc$225169$lut$aiger225168$37779.O6
+Info:    routing  0.38  8.52 Net $techmap227967$abc$225169$lut$aiger$o27268.A[5] (34,27) -> (34,27)
+Info:                          Sink $abc$225169$lut$aiger$o27268.A6
+Info:                          Defined in:
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  8.65 Source $abc$225169$lut$aiger$o27268.O6
+Info:    routing  0.02  8.67 Net $abc$225169$aiger$o27268 (34,27) -> (34,27)
+Info:                          Sink $auto$ff.cc:337:slice$18360.D
+Info:      setup  0.10  8.77 Source $auto$ff.cc:337:slice$18360.D
+Info: 1.62 ns logic, 7.14 ns routing
+
+Info: Critical path report for cross-domain path 'posedge u_scan.bscan_drck' -> 'posedge u_lpu.clk':
+Info:       type curr  total name
+Info:   clk-to-q  0.35  0.35 Source $auto$ff.cc:337:slice$18354.Q
+Info:    routing  0.50  0.86 Net u_scan.bscan_tdo (35,42) -> (38,49)
+Info:                          Sink $abc$225169$lut$aiger$o42855.A1
+Info:                          Defined in:
+Info:                               pryzm_lpu_top_jtag_x.v:178.14-178.21
+Info:      logic  0.12  0.98 Source $abc$225169$lut$aiger$o42855.O6
+Info:    routing  1.25  2.23 Net $techmap226376$auto$ff.cc:337:slice$10567.D (38,49) -> (35,31)
+Info:                          Sink $auto$ff.cc:337:slice$18539.CE
+Info:                          Defined in:
+Info:                               pryzm_lpu_top_jtag_x.v:291.3-320.6
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/ff_map.v:31.41-31.97
+Info:                               /home/piotro/jtag-work/oss/oss-cad-suite/lib/../share/yosys/xilinx/cells_sim.v:728.9-728.10
+Info:      setup  0.10  2.33 Source $auto$ff.cc:337:slice$18539.CE
+Info: 0.57 ns logic, 1.75 ns routing
+
+Info: Max frequency for clock 'u_scan.bscan_drck': 736.38 MHz (PASS at 50.00 MHz)
+Info: Max frequency for clock         'u_lpu.clk': 108.57 MHz (PASS at 50.00 MHz)
+
+Info: Clock '$PACKER_VCC_NET' has no interior paths
+
+Info: Max delay posedge u_lpu.clk         -> posedge u_scan.bscan_drck: 8.77 ns
+Info: Max delay posedge u_scan.bscan_drck -> posedge u_lpu.clk        : 2.33 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 31 endpoint(s)
+Info:          + represents [1,31) endpoint(s)
+Info: [ 10789,  11211) |+
+Info: [ 11211,  11633) |+
+Info: [ 11633,  12055) |+
+Info: [ 12055,  12477) |**+
+Info: [ 12477,  12899) |**********+
+Info: [ 12899,  13321) |****************+
+Info: [ 13321,  13743) |*******************+
+Info: [ 13743,  14165) |************************+
+Info: [ 14165,  14587) |***************************+
+Info: [ 14587,  15009) |*************************+
+Info: [ 15009,  15431) |**********************+
+Info: [ 15431,  15853) |**********************+
+Info: [ 15853,  16275) |********************************+
+Info: [ 16275,  16697) |********************************************************+
+Info: [ 16697,  17119) |**********************************************************+
+Info: [ 17119,  17541) |************************************************************ 
+Info: [ 17541,  17963) |****************************************+
+Info: [ 17963,  18385) |*******************+
+Info: [ 18385,  18807) |****+
+Info: [ 18807,  19229) |*+
+Info: Running post-routing legalisation...
+Info:     15401 permuted LUT inputs re-bound to the identity pip of their physical pin (0 without one, 0 sharing one, 0 held by another net)
+Info: Timing after re-mapping permuted LUT inputs:
+
+Info: Max frequency for clock 'u_scan.bscan_drck': 736.38 MHz (PASS at 50.00 MHz)
+Info: Max frequency for clock         'u_lpu.clk': 108.57 MHz (PASS at 50.00 MHz)
+
+Info: Clock '$PACKER_VCC_NET' has no interior paths
+
+Info: Max delay posedge u_lpu.clk         -> posedge u_scan.bscan_drck: 8.77 ns
+Info: Max delay posedge u_scan.bscan_drck -> posedge u_lpu.clk        : 2.33 ns
+
+3 warnings, 0 errors
+
+Info: Program finished normally.

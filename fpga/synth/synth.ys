@@ -1,0 +1,44 @@
+# ===========================================================================
+# synth.ys -- yosys synthesis for the Chipotle NPU on xc7z010.
+#
+# The design is small (an 8x8 INT8 systolic array, two small files, a
+# register file and the scan path), so it needs no special attributes:
+# yosys infers the arithmetic and the clock enable from the description.
+#
+# The Zynq's PS is NOT part of this design.  The PL is programmed on its
+# own over JTAG; the PS (if the operator boots one) talks to the PL over
+# AXI.
+#
+# The top level is chipotle_top_jtag_x, the bare-board one: the clock, the
+# reset and two status LEDs, with the NPU reached over the BSCANE2 scan
+# path.  It has four pins instead of the AXI variant's forty-three, which
+# matters because nextpnr will not place an unconstrained IO.
+#
+# BSCANE2 is the Xilinx primitive that gives user logic access to the JTAG
+# TAP.  It is not a synthesizable function: it is a black box that the
+# FPGA fabric implements.  yosys ships the declaration in
+# xilinx/cells_xtra.v but does not read it automatically, so it is read
+# here as a library.  The `(* keep *)` attribute on the cell stops yosys
+# from optimising it away.
+# ===========================================================================
+
+read_verilog -sv rtl/chipotle_core_x.v
+read_verilog -sv rtl/chipotle_scan_x.v
+read_verilog -sv rtl/chipotle_top_jtag_x.v
+
+# The Xilinx cell library, from the OSS CAD Suite.
+read_verilog -sv -lib /home/piotro/jtag-work/oss/oss-cad-suite/share/yosys/xilinx/cells_xtra.v
+
+hierarchy -top chipotle_top_jtag_x
+check -assert
+
+# The Xilinx cell library, from the OSS CAD Suite.
+synth_xilinx -family xc7 -top chipotle_top_jtag_x -flatten
+
+opt -full
+
+# The netlist for nextpnr.
+write_json build/chipotle.json
+write_verilog build/chipotle_synth.v
+
+stat

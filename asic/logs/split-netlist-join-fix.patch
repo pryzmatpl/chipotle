@@ -1,0 +1,19 @@
+--- templates/full-die/split-netlist.py	2026-12-08 10:03:06.215586175 +0000
++++ runs/int8npu-fit/harden/split-netlist.py	2026-12-17 20:58:45.166949132 +0000
+@@ -345,6 +345,16 @@
+             continue
+         cell_text = top_instances.get(cell_name.strip())
+         if cell_text is None:
++            # The ASSEMBLER namespaces every cell it writes: the cell's
++            # name in the die's netlist is `<cell>__<block>`, because two
++            # blocks that both number from zero would otherwise carry the
++            # same names into one Verilog namespace. The ownership map is
++            # written BEFORE the rename, so its key is the cell's
++            # pre-rename name.
++            #
++            # So the join is on the RENAMED name.
++            cell_text = top_instances.get(cell_name.strip() + "__" + owner)
++        if cell_text is None:
+             # A cell the netlist does not declare: there is no cell
+             # text to record.
+             continue

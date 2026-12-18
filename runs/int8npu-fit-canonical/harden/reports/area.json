@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "photonip.area/v1",
+  "cells": 50184,
+  "cellAreaMm2": 2.3566,
+  "placementDensity": 0.4,
+  "placeableAreaMm2": 5.891,
+  "macroAreaMm2": 1.88,
+  "coreAreaMm2": 8.692,
+  "dieWidthMm": 3.2,
+  "dieHeightMm": 3.763,
+  "die": {
+    "x": 0.0,
+    "y": 0.0,
+    "widthMm": 3.2,
+    "heightMm": 3.763
+  },
+  "core": {
+    "x": 0.26,
+    "y": 0.26,
+    "widthMm": 2.68,
+    "heightMm": 3.243
+  },
+  "unknownMasters": {
+    "RM_IHPSG13_1P_8192x32_c4": 2
+  }
+}

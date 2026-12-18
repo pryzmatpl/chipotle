@@ -1,0 +1,78 @@
+# ===========================================================================
+# pryzm_lpu.ys — yosys synthesis for the PRYZM LPU on xc7z010.
+#
+# The flow is the same open one the CORDIC uses (fpga-jtag/synth/synth.ys):
+# yosys reads the sources, the Xilinx cell library is read as a library,
+# the design is synthesised for the xc7 family and written out as a JSON
+# netlist for nextpnr-xilinx.
+#
+# WHAT IS DIFFERENT FROM THE CORDIC'S SCRIPT, AND WHY
+#
+#   * the top is `pryzm_lpu_top_jtag_x`, not `cordic_top_jtag_x`: the LPU's
+#     bare-board top carries the BSCANE2 scan path and the 16-word LPU
+#     register file;
+#   * the LPU's own sources are read: the MAC array, the two-backend SRAM
+#     wrapper, the block top and the new FPGA top;
+#   * the IHP SRAM shadow is read as a LIBRARY, because the FPGA backend
+#     must leave no trace of the ASIC macro: the macro's declaration is
+#     needed for the design to elaborate with BACKEND=0 in the shadow
+#     build, and it must not be instantiated in the FPGA build.
+#     The `select -assert-none t:RM_IHPSG13_1P_8192x32_c4` after the
+#     synthesis is what PROVES the FPGA build carries no macro instance.
+#
+# BSCANE2 is the Xilinx primitive that gives user logic access to the JTAG
+# TAP.  It is not a synthesizable function: it is a black box that the
+# FPGA fabric implements.  yosys ships the declaration in
+# xilinx/cells_xtra.v but does not read it automatically, so it is read
+# here as a library.  The `(* keep *)` attribute on the cell stops yosys
+# from optimising it away.
+#
+# THE XDC IS NOT READ HERE.  nextpnr-xilinx reads the pin and timing
+# constraints with `-o xdc=`, which is what the build script passes; the
+# XDC is NOT a yosys input.
+#
+# The run is executed on the HOST, where yosys 0.71+220 and the Xilinx
+# cell library live:
+#   ssh -F /dev/null -i ~/.ssh/jaisiu_host_ed25519 -o IdentitiesOnly=yes \
+#       piotro@host.docker.internal \
+#       'export PATH=/home/piotro/jtag-work/oss/oss-cad-suite/bin:$PATH; \
+#        yosys -q -p "script synth/pryzm_lpu.ys"'
+#
+# The paths are RELATIVE to the directory the script is run from, which is
+# the LPU's own directory (the one that holds the `.sv` sources, `synth/`
+# and `build/`).
+# ===========================================================================
+
+# The IHP SRAM shadow, as a LIBRARY: the macro must be declared so the
+# design elaborates, and it must not be INSTANTIATED in the FPGA build.
+read_verilog -sv -lib pryzm_lpu_ihp_sram_shadow.v
+
+# The LPU's own sources.
+read_verilog -sv pryzm_lpu_mac.sv
+read_verilog -sv pryzm_lpu_sram.sv
+read_verilog -sv pryzm_lpu_block.sv
+read_verilog -sv pryzm_lpu_top_jtag_x.v
+
+# The Xilinx cell library, from the OSS CAD Suite.  BSCANE2 is declared
+# HERE and not in cells_sim.v, so it must be read explicitly or yosys
+# fails on the primitive.
+read_verilog -sv -lib /home/piotro/jtag-work/oss/oss-cad-suite/share/yosys/xilinx/cells_xtra.v
+
+hierarchy -check -top pryzm_lpu_top_jtag_x -chparam BACKEND 1
+check -assert
+
+synth_xilinx -family xc7 -top pryzm_lpu_top_jtag_x -flatten
+
+opt -full
+
+# The netlist for nextpnr.
+write_json build/pryzm_lpu.json
+write_verilog build/pryzm_lpu_synth.v
+
+# The pre-PnR cell census.  This is the FIRST place the DSP48E1 count is
+# visible, and the count is what settles the "how many INT8 multipliers
+# per DSP" question the microarchitecture spec leaves open (§8.3.1).
+stat
+
+# The FPGA build must carry NO ASIC macro instance.
+select -assert-none t:RM_IHPSG13_1P_8192x32_c4

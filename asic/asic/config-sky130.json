@@ -1,0 +1,81 @@
+{
+  "DESIGN_NAME": "pryzm_lpu_top_sky130",
+  "PDK": "sky130A",
+  "STD_CELL_LIBRARY": "sky130_fd_sc_hd",
+  "VERILOG_FILES": [
+    "dir::rtl/sky130_sram_blackbox.sv",
+    "dir::rtl/pryzm_lpu_mac_asic.sv",
+    "dir::rtl/pryzm_lpu_top_sky130.sv"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20.0,
+  "FP_SIZING": "absolute",
+  "DIE_AREA": "0 0 1400 900",
+  "CORE_AREA": "60 60 1340 840",
+  "PL_TARGET_DENSITY": 0.45,
+  "SYNTH_STRATEGY": "AREA 0",
+  "MACROS": {
+    "sky130_sram_1kbyte_1rw1r_32x256_8": {
+      "gds": [
+        "pdk_dir::libs.ref/sky130_sram_macros/gds/sky130_sram_1kbyte_1rw1r_32x256_8.gds"
+      ],
+      "lef": [
+        "pdk_dir::libs.ref/sky130_sram_macros/lef/sky130_sram_1kbyte_1rw1r_32x256_8.lef"
+      ],
+      "lib": {
+        "nom_*": [
+          "pdk_dir::libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_32x256_8_TT_1p8V_25C.lib"
+        ]
+      },
+      "instances": {
+        "u_weight_store": {
+          "location": [
+            100.0,
+            100.0
+          ],
+          "orientation": "N"
+        },
+        "u_act_store": {
+          "location": [
+            100.0,
+            300.0
+          ],
+          "orientation": "N"
+        }
+      }
+    }
+  },
+  "PDN_MACRO_CONNECTIONS": [
+    "u_.* VPWR VGND vccd1 vssd1"
+  ],
+  "PDN_CFG": "dir::pdn_cfg_sky130.tcl",
+  "EXTRA_LEFS": [
+    "pdk_dir::libs.ref/sky130_sram_macros/lef/sky130_sram_1kbyte_1rw1r_32x256_8.lef"
+  ],
+  "EXTRA_GDS": [
+    "pdk_dir::libs.ref/sky130_sram_macros/gds/sky130_sram_1kbyte_1rw1r_32x256_8.gds"
+  ],
+  "EXTRA_LIBS": [
+    "pdk_dir::libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_32x256_8_TT_1p8V_25C.lib"
+  ],
+  "RUN_HEURISTIC": false,
+  "FP_PDN_ENABLE_RAILS": 1,
+  "FP_PDN_MULTILAYER": 1,
+  "FP_PDN_VERTICAL_LAYER": "met5",
+  "FP_PDN_HORIZONTAL_LAYER": "met6",
+  "FP_PDN_VWIDTH": 0.5,
+  "FP_PDN_VSPACING": 0.5,
+  "FP_PDN_VPITCH": 30,
+  "FP_PDN_VOFFSET": 15,
+  "FP_PDN_HWIDTH": 0.5,
+  "FP_PDN_HSPACING": 0.5,
+  "FP_PDN_HPITCH": 30,
+  "FP_PDN_HOFFSET": 15,
+  "FP_PDN_CORE_RING": 1,
+  "_note_die": "DIE_AREA 1400 x 900 um. The two sky130 SRAM macros are 479.78 x 397.50 um each (MEASURED: libs.ref/sky130_sram_macros/lef/sky130_sram_1kbyte_1rw1r_32x256_8.lef, 'SIZE 479.78 BY 397.5'). Stacked vertically they need 479.78 x 795.00 um, which leaves 860 x 780 um of core area for the 32-lane MAC datapath and its registers. The die area is a MODELLED floorplan, not a measured one: it is sized from the measured macro dimensions plus the area the yosys-only sweep measured for the MAC array. This is the ALTERNATIVE-PDK run: the same compute core on a different foundry, so the block is shown not to be tied to one PDK's macro family.",
+  "_note_macro_model": "The sky130 macro is 1RW1R DUAL-PORT (port 0 = 1RW, port 1 = 1R), so the fill phase uses port 0 and the compute-phase read uses port 1. No time-multiplexing of a single port is needed, unlike the IHP 1P variant. The macro's Verilog model (libs.ref/sky130_sram_macros/verilog/sky130_sram_1kbyte_1rw1r_32x256_8.v) is legal for yosys, but the flow reads the macro's PORTS from the LIBERTY view and generates its own blackbox stub, so a hand-written shadow is supplied in VERILOG_FILES only (for the Verilator lint step) and is deliberately NOT in EXTRA_VERILOG_MODELS: listing it there makes verilator's MODDUP check fire because the macro would be declared twice.",
+  "_note_power_pins": "The sky130 macro's supply pins are named `vccd1` (USE POWER) and `vssd1` (USE GROUND), NOT `VDD!`/`VSS!` (MEASURED: the LEF's PIN list is vccd1/vssd1; the IHP macro's is VDD!/VSS!). PDN_MACRO_CONNECTIONS therefore names vccd1/vssd1. Both pins sit on met3 AND met4 (MEASURED from the LEF PORT records), so the macro grid is defined over met4 with a met3 connection - the same construction as the IHP run's pdn_cfg.tcl.",
+  "_note_clock": "CLOCK_PERIOD 20.0 ns (50 MHz) is a MODELLED first-run choice, NOT a measured constraint, and it is the SAME modelled period the IHP run uses so the two PDK runs are comparable. The specification's ASIC target is not clock-bound yet (pryzm-lpu-microarchitecture-spec.md section 8.2, 'LPU's area, fmax, power: absent'). The MEASURED consequence is reported as the setup/hold slack at this period.",
+  "_note_image": "Image: ghcr.io/efabless/openlane2:2.0.4, entry point `openlane` (OpenLane v2.0.4). The sky130A PDK's own libs.tech/openlane/config.tcl already declares the OpenLane-2 variable names (MEASURED: VDD_PIN_VOLTAGE present), so NO overlay clone is needed for this PDK and the provisioned tree is used unmodified.",
+  "_note_pdn_layers": "MEASURED (this unit), the sky130 lane: with FP_PDN_VERTICAL_LAYER/FP_PDN_HORIZONTAL_LAYER on the layers at or below the macro's own met4 supply rings, the macro grid's via path lands inside the macro's OBS block (which covers those layers over the whole bbox) and pdngen fails with PDN-0233. The core grid is therefore on met5/met6, above the macro's rings, and the macro's rings are served by a met4 grid whose stripe FOLLOWS the pg-pin shapes. The sky130 macro's supply is a PERIMETER RING with the two nets separated in X (vssd1 at x 1.36..3.10, vccd1 at x 4.76..6.50), NOT the IHP macro's interleaved band lattice, so the IHP lane's two-explicitly-netted-stripe construction does not apply here."
+}

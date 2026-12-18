@@ -1,0 +1,10 @@
+===== STEP 3: the budget gate, by hand =====
+P&R budget for a 11.10 mm2 die cut into 3 x 2 partitions:
+  per partition         1.25 h, 3618 MB
+  boundary              1.0 min, 256 MB, 47 crossing(s)
+  concurrency           6 (concurrency 6 of 6 partition(s): memory allows 10 (38608 MB / 3618 MB per partition), cores allow 24 (24 cores / 1 thread(s) per partition); peak memory 21964 MB)
+  estimated wall time   7.5 h
+  estimated peak memory 21964 MB of 38608 MB
+  whole die (why cut)  60 h, 56951 MB - refused: True
+  VERDICT               within budget
+BUDGET_EXIT=0

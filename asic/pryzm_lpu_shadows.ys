@@ -1,0 +1,68 @@
+# PRYZM LPU — ASIC-backend synthesis (verification run V2).
+#
+# The criterion this run proves (the IR §5.1 and §5.3):
+#   * `check -assert` passes;
+#   * the design holds NO behavioural memory at all — the inferred array is
+#     in the UNTKEN `generate` branch, so it must not exist in the
+#     elaborated design;
+#   * the `stat` cell list shows ONLY `RM_IHPSG13_1P_*` instances and no
+#     `RAMB*E1` — this is the "select cleanly by parameter" half of the
+#     criterion, and it is its own check because a build containing BOTH
+#     backends would pass the memory assertion and fail only this one.
+#
+# WHY THE MEMORY ASSERTION IS IN TWO PLACES, AND WHY IT IS NOT `t:$mem`
+#
+# The IR §5.3 names `select -assert-none t:$mem` as the check for "no
+# behavioural memory leaked".  MEASURED: that assertion is VACUOUS.
+#
+# After `synth`, yosys's `memory_map` has already converted every memory
+# into `$memrd` + `$memwr_v2` and then into flip-flops or BRAMs, so a
+# `t:$mem` selection matches ZERO objects on EVERY design — including one
+# that holds an unpacked array.  The negative control proves it: the same
+# assertion PASSES on a module with a live `logic [7:0] mem [0:15]`.
+#
+# So the assertion is made where it has teeth, in TWO places:
+#
+#   1. Right after `proc` — where the memory cells still exist — the
+#      selection must be EMPTY.  This is the real test: the array is in the
+#      untaken generate branch, so it must not be there at all.  The
+#      negative control FAILS this assertion, which is what proves it can
+#      fail.
+#   2. After `synth` — the design must hold no `RAMB*E1`, because the ASIC
+#      backend uses the macro, not an inferred block RAM.
+#
+# The macro is read from the SHADOW (pryzm_lpu_ihp_sram_shadow.v), not from
+# the vendor model: the vendor model's `specify` block uses a 7-argument
+# $setuphold with empty positional arguments, which the yosys 0.71 Verilog
+# frontend rejects outright ("syntax error, unexpected ','" — the IR §2.2).
+# The shadow is a black box with the vendor model's exact port list, so
+# synthesis keeps the instance and cannot model the array.
+#
+# The run is executed on the HOST, where yosys 0.71+220 lives:
+#   ssh -F /dev/null -i ~/.ssh/jaisiu_host_ed25519 -o IdentitiesOnly=yes \
+#       piotro@host.docker.internal \
+#       'export PATH=/home/piotro/jtag-work/oss/oss-cad-suite/bin:$PATH; \
+#        yosys -p "script pryzm_lpu_shadows.ys"'
+
+read_verilog -sv -lib pryzm_lpu_ihp_sram_shadow.v
+read_verilog -sv pryzm_lpu_mac.sv
+read_verilog -sv pryzm_lpu_sram.sv
+read_verilog -sv pryzm_lpu_block.sv
+
+hierarchy -check -top pryzm_lpu_block -chparam BACKEND 0
+check -assert
+
+# ── the discriminating memory assertion ──
+# At this point the array would still be a memory cell if the generate
+# branch had been taken.  The selection must be EMPTY.
+proc
+opt_clean
+select -assert-none t:$mem t:$mem_v2 t:$memrd t:$memwr_v2
+# And no inferred block RAM: the ASIC backend uses the macro.
+select -assert-none t:RAMB18E1 t:RAMB36E1
+
+synth -top pryzm_lpu_block -flatten
+opt -full
+select -assert-none t:$mem
+check -assert
+stat

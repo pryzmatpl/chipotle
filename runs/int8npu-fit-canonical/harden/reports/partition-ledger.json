@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "photonip.partition-ledger/v1",
+  "stages": {
+    "p0_1/detail": {
+      "artifacts": [],
+      "exitCode": 0,
+      "partition": "p0_1",
+      "recordedAt": "2026-12-17T22:48:44Z",
+      "stage": "detail",
+      "status": "pass"
+    },
+    "p0_1/place": {
+      "artifacts": [],
+      "exitCode": 0,
+      "partition": "p0_1",
+      "recordedAt": "2026-12-17T22:44:34Z",
+      "stage": "place",
+      "status": "pass"
+    },
+    "p0_1/route": {
+      "artifacts": [],
+      "exitCode": 0,
+      "partition": "p0_1",
+      "recordedAt": "2026-12-17T22:44:49Z",
+      "stage": "route",
+      "status": "pass"
+    },
+    "p2_0/place": {
+      "artifacts": [],
+      "exitCode": 0,
+      "partition": "p2_0",
+      "recordedAt": "2026-12-17T22:44:49Z",
+      "stage": "place",
+      "status": "pass"
+    },
+    "p2_1/detail": {
+      "artifacts": [],
+      "exitCode": 0,
+      "partition": "p2_1",
+      "recordedAt": "2026-12-17T22:45:36Z",
+      "stage": "detail",
+      "status": "pass"
+    },
+    "p2_1/place": {
+      "artifacts": [],
+      "exitCode": 0,
+      "partition": "p2_1",
+      "recordedAt": "2026-12-17T22:44:47Z",
+      "stage": "place",
+      "status": "pass"
+    },
+    "p2_1/route": {
+      "artifacts": [],
+      "exitCode": 0,
+      "partition": "p2_1",
+      "recordedAt": "2026-12-17T22:44:53Z",
+      "stage": "route",
+      "status": "pass"
+    },
+    "split/split": {
+      "artifacts": [],
+      "exitCode": 0,
+      "partition": "split",
+      "recordedAt": "2026-12-17T22:43:58Z",
+      "stage": "split",
+      "status": "pass"
+    }
+  }
+}

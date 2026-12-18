@@ -1,0 +1,718 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+UNITS
+  DATABASE MICRONS 1000 ;
+END UNITS
+MACRO photonip_granit_npu_fit
+  CLASS BLOCK ;
+  ORIGIN 0 0 ;
+  FOREIGN photonip_granit_npu_fit 0 0 ;
+  SIZE 3200.000 BY 3470.000 ;
+  SYMMETRY X Y ;
+  PIN gpio
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 217.000 2903.000 297.000 2983.000 ;
+    END
+  END gpio
+  PIN gpio
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 467.000 2903.000 547.000 2983.000 ;
+    END
+  END gpio
+  PIN gpio
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 717.000 2903.000 797.000 2983.000 ;
+    END
+  END gpio
+  PIN gpio
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 967.000 2903.000 1047.000 2983.000 ;
+    END
+  END gpio
+  PIN vdd_core
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1217.000 2903.000 1297.000 2983.000 ;
+    END
+  END vdd_core
+  PIN gpio
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1467.000 2903.000 1547.000 2983.000 ;
+    END
+  END gpio
+  PIN gpio
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1717.000 2903.000 1797.000 2983.000 ;
+    END
+  END gpio
+  PIN gpio
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1967.000 2903.000 2047.000 2983.000 ;
+    END
+  END gpio
+  PIN gpio
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2217.000 2903.000 2297.000 2983.000 ;
+    END
+  END gpio
+  PIN vss_core
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2467.000 2903.000 2547.000 2983.000 ;
+    END
+  END vss_core
+  PIN gpio
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2717.000 2903.000 2797.000 2983.000 ;
+    END
+  END gpio
+  PIN gpio
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2903.000 217.000 2983.000 297.000 ;
+    END
+  END gpio
+  PIN gpio
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2903.000 467.000 2983.000 547.000 ;
+    END
+  END gpio
+  PIN gpio
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2903.000 717.000 2983.000 797.000 ;
+    END
+  END gpio
+  PIN vss_core
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2903.000 967.000 2983.000 1047.000 ;
+    END
+  END vss_core
+  PIN gpio
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2903.000 1217.000 2983.000 1297.000 ;
+    END
+  END gpio
+  PIN gpio
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2903.000 1467.000 2983.000 1547.000 ;
+    END
+  END gpio
+  PIN gpio
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2903.000 1717.000 2983.000 1797.000 ;
+    END
+  END gpio
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2903.000 1967.000 2983.000 2047.000 ;
+    END
+  END ddr_dq0
+  PIN vdd_core
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2903.000 2217.000 2983.000 2297.000 ;
+    END
+  END vdd_core
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2903.000 2467.000 2983.000 2547.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2903.000 2717.000 2983.000 2797.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 217.000 217.000 297.000 297.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 467.000 217.000 547.000 297.000 ;
+    END
+  END ddr_dq0
+  PIN vdd_core
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 717.000 217.000 797.000 297.000 ;
+    END
+  END vdd_core
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 967.000 217.000 1047.000 297.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1217.000 217.000 1297.000 297.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1467.000 217.000 1547.000 297.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1717.000 217.000 1797.000 297.000 ;
+    END
+  END ddr_dq0
+  PIN vss_core
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1967.000 217.000 2047.000 297.000 ;
+    END
+  END vss_core
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2217.000 217.000 2297.000 297.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2467.000 217.000 2547.000 297.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2717.000 217.000 2797.000 297.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 217.000 217.000 297.000 297.000 ;
+    END
+  END ddr_dq0
+  PIN vss_core
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 217.000 467.000 297.000 547.000 ;
+    END
+  END vss_core
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 217.000 717.000 297.000 797.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 217.000 967.000 297.000 1047.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 217.000 1217.000 297.000 1297.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 217.000 1467.000 297.000 1547.000 ;
+    END
+  END ddr_dq0
+  PIN vdd_core
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 217.000 1717.000 297.000 1797.000 ;
+    END
+  END vdd_core
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 217.000 1967.000 297.000 2047.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 217.000 2217.000 297.000 2297.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 217.000 2467.000 297.000 2547.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 217.000 2717.000 297.000 2797.000 ;
+    END
+  END ddr_dq0
+  PIN vss_core
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 217.000 2783.000 297.000 2863.000 ;
+    END
+  END vss_core
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 467.000 2783.000 547.000 2863.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 717.000 2783.000 797.000 2863.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 967.000 2783.000 1047.000 2863.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1217.000 2783.000 1297.000 2863.000 ;
+    END
+  END ddr_dq0
+  PIN vdd_core
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1467.000 2783.000 1547.000 2863.000 ;
+    END
+  END vdd_core
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1717.000 2783.000 1797.000 2863.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1967.000 2783.000 2047.000 2863.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2217.000 2783.000 2297.000 2863.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2467.000 2783.000 2547.000 2863.000 ;
+    END
+  END ddr_dq0
+  PIN vss_core
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2717.000 2783.000 2797.000 2863.000 ;
+    END
+  END vss_core
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2783.000 217.000 2863.000 297.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2783.000 467.000 2863.000 547.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_dq0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2783.000 717.000 2863.000 797.000 ;
+    END
+  END ddr_dq0
+  PIN ddr_clk0
+    DIRECTION INPUT ;
+    USE CLOCK ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2783.000 967.000 2863.000 1047.000 ;
+    END
+  END ddr_clk0
+  PIN vss_core
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2783.000 1217.000 2863.000 1297.000 ;
+    END
+  END vss_core
+  PIN ddr_cke0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2783.000 1467.000 2863.000 1547.000 ;
+    END
+  END ddr_cke0
+  PIN ddr_cs0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2783.000 1717.000 2863.000 1797.000 ;
+    END
+  END ddr_cs0
+  PIN irq
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2783.000 1967.000 2863.000 2047.000 ;
+    END
+  END irq
+  PIN irq
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2783.000 2217.000 2863.000 2297.000 ;
+    END
+  END irq
+  PIN vdd_core
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2783.000 2467.000 2863.000 2547.000 ;
+    END
+  END vdd_core
+  PIN irq
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2783.000 2717.000 2863.000 2797.000 ;
+    END
+  END irq
+  PIN irq
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 217.000 337.000 297.000 417.000 ;
+    END
+  END irq
+  PIN irq
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 467.000 337.000 547.000 417.000 ;
+    END
+  END irq
+  PIN irq
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 717.000 337.000 797.000 417.000 ;
+    END
+  END irq
+  PIN vdd_core
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 967.000 337.000 1047.000 417.000 ;
+    END
+  END vdd_core
+  PIN irq
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1217.000 337.000 1297.000 417.000 ;
+    END
+  END irq
+  PIN irq
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1467.000 337.000 1547.000 417.000 ;
+    END
+  END irq
+  PIN irq
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1717.000 337.000 1797.000 417.000 ;
+    END
+  END irq
+  PIN irq
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1967.000 337.000 2047.000 417.000 ;
+    END
+  END irq
+  PIN vss_core
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2217.000 337.000 2297.000 417.000 ;
+    END
+  END vss_core
+  PIN irq
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2467.000 337.000 2547.000 417.000 ;
+    END
+  END irq
+  PIN irq
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 2717.000 337.000 2797.000 417.000 ;
+    END
+  END irq
+  PIN irq
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 337.000 217.000 417.000 297.000 ;
+    END
+  END irq
+  PIN irq
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 337.000 467.000 417.000 547.000 ;
+    END
+  END irq
+  PIN vss_core
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 337.000 717.000 417.000 797.000 ;
+    END
+  END vss_core
+  PIN irq
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 337.000 967.000 417.000 1047.000 ;
+    END
+  END irq
+  PIN irq
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 337.000 1217.000 417.000 1297.000 ;
+    END
+  END irq
+  PIN uart
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 337.000 1467.000 417.000 1547.000 ;
+    END
+  END uart
+  PIN spi
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 337.000 1717.000 417.000 1797.000 ;
+    END
+  END spi
+  PIN vdd_core
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 337.000 1967.000 417.000 2047.000 ;
+    END
+  END vdd_core
+  PIN debug
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 337.000 2217.000 417.000 2297.000 ;
+    END
+  END debug
+  PIN clk
+    DIRECTION INPUT ;
+    USE CLOCK ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 337.000 2467.000 417.000 2547.000 ;
+    END
+  END clk
+  PIN reset_n
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 337.000 2717.000 417.000 2797.000 ;
+    END
+  END reset_n
+END photonip_granit_npu_fit
+END LIBRARY

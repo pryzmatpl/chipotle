@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PhotonIP INT8 NPU — 32x32 INT8 systolic accelerator die, sized to fit one router — PhotonIP device blueprint</title>
+<style>
+  :root {
+    --paper: #faf9f7; --ink: #14120f; --muted: #6b6560;
+    --line: rgba(20,18,15,0.12); --accent: #a8451c; --ok: #2f5d3a;
+    --panel: #fffcf8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); }
+  body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 14px; }
+  header { display: flex; align-items: baseline; gap: 1rem; padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header h1 { font-family: "Instrument Serif", Georgia, serif; font-size: 1.3rem; font-weight: 400; margin: 0; letter-spacing: -0.02em; }
+  header .meta { color: var(--muted); font-family: ui-monospace, monospace; font-size: 12px; }
+  header .verdict { margin-left: auto; font-variant: small-caps; letter-spacing: 0.08em; }
+  header .verdict.ok { color: var(--ok); } header .verdict.bad { color: var(--accent); }
+  nav { display: flex; gap: 0.35rem; padding: 0.6rem 1.2rem; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  nav button { font: inherit; background: transparent; color: var(--ink); border: 1px solid var(--line); padding: 0.4rem 0.75rem; cursor: pointer; }
+  nav button.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  main { display: grid; grid-template-columns: 1fr 360px; min-height: calc(100vh - 120px); }
+  section { padding: 1rem 1.2rem 2rem; min-width: 0; }
+  aside { border-left: 1px solid var(--line); background: var(--panel); padding: 1rem 1.1rem 1.5rem; overflow: auto; }
+  h2 { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 0.45rem; color: var(--muted); }
+  .panel { display: none; } .panel.active { display: block; }
+  #blueprint svg { width: 100%; height: auto; display: block; background: #f1ede6; border: 1px solid var(--line); }
+  #view3d { width: 100%; height: 68vh; background: #ece8e2; border: 1px solid var(--line); display: block; }
+  .hint { color: var(--muted); font-size: 11px; margin-top: 0.35rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { text-align: left; padding: 0.28rem 0.35rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-family: ui-monospace, monospace; font-size: 11px; }
+  code { font-family: ui-monospace, monospace; font-size: 11px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.7rem; margin: 0; }
+  dt { color: var(--muted); font-family: ui-monospace, monospace; font-size: 11px; }
+  dd { margin: 0; }
+  .metric { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0.55rem; margin-bottom: 0.8rem; }
+  .metric div { border: 1px solid var(--line); padding: 0.55rem 0.65rem; background: #fff; }
+  .metric b { display: block; font-size: 1.05rem; font-weight: 600; }
+  .metric span { color: var(--muted); font-size: 11px; }
+  .warn { color: var(--accent); } .ok { color: var(--ok); }
+  ul.notes { padding-left: 1.1rem; color: var(--muted); font-size: 12px; }
+  .swatch { display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.3rem; vertical-align: middle; }
+  .dslink { margin-left: auto; font-size: 12px; font-family: ui-monospace, monospace; color: var(--accent); text-decoration: none; border: 1px solid var(--line); padding: 0.3rem 0.6rem; white-space: nowrap; }
+  .dslink:hover { border-color: var(--accent); }
+  footer { border-top: 1px solid var(--line); padding: 0.7rem 1.2rem; color: var(--muted); font-size: 12px; }
+
+  /* The embedded datasheet.
+     The datasheet is a complete, self-contained document. When it is shown
+     inside the dashboard, only its BODY is taken: the page chrome, the
+     masthead and the table of contents are re-drawn by the dashboard, so
+     the reader sees one document rather than two nested ones. The
+     datasheet's own rules are scoped under #datasheet-body so they cannot
+     leak into the dashboard, and the dashboard's rules are not overridden
+     by the datasheet's. */
+  #datasheet-body { margin: 0 -1.2rem -2rem; padding: 0; }
+  #datasheet-body .ds-doc { background: var(--panel); border: 1px solid var(--line); border-radius: 3px; }
+  #datasheet-body section { padding: 1rem 1.2rem; border-bottom: 1px solid var(--line); }
+  #datasheet-body section:last-child { border-bottom: none; }
+  #datasheet-body h2 { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--line); padding-bottom: 0.35rem; margin-bottom: 0.6rem; }
+  #datasheet-body h3 { font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: var(--muted); margin: 0.9rem 0 0.35rem; }
+  #datasheet-body table { font-size: 12px; margin-bottom: 0.5rem; }
+  #datasheet-body th, #datasheet-body td { padding: 0.32rem 0.4rem; }
+  #datasheet-body .callout { border: 1px solid var(--line); border-left: 3px solid var(--accent); background: rgba(168,69,28,0.04); padding: 0.6rem 0.75rem; margin: 0.6rem 0; }
+  #datasheet-body .callout h3 { margin-top: 0; }
+  #datasheet-body .ok { color: var(--ok); font-weight: 600; }
+  #datasheet-body .bad { color: var(--accent); font-weight: 600; }
+  #datasheet-body .warn { color: #8a6d1f; font-weight: 600; }
+  #datasheet-body .muted-note { color: var(--muted); font-size: 12px; }
+  #datasheet-body code { background: rgba(20,18,15,0.05); padding: 0 3px; border-radius: 2px; }
+  #datasheet-body p { margin: 0.4rem 0; }
+  #datasheet-body ul { margin: 0.3rem 0; padding-left: 1.1rem; }
+
+  /* The parameter summary.
+     This is the block a customer reads first: the headline parameters of
+     the design, on the screen, without opening a tab. It is the same
+     numbers the datasheet carries, surfaced here so that "what are this
+     part's parameters?" is answered by looking at the page. */
+  .params { border: 1px solid var(--line); border-radius: 3px; background: var(--panel); margin-bottom: 1rem; overflow: hidden; }
+  .params > h2 { margin: 0; padding: 0.5rem 0.7rem; background: rgba(20,18,15,0.04); border-bottom: 1px solid var(--line); }
+  .params .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr)); }
+  .params .cell { min-width: 0; padding: 0.55rem 0.7rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .params .cell b { display: block; font-size: 1.02rem; font-weight: 600; font-family: ui-monospace, monospace; letter-spacing: -0.02em; overflow-wrap: anywhere; word-break: break-word; }
+  .params .cell span { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; }
+  .params .cell.wide { grid-column: 1 / -1; }
+  .params .cell.wide b { font-size: 0.82rem; font-family: inherit; font-weight: 500; }
+  .params .missing { padding: 0.7rem; color: var(--muted); font-size: 12px; }
+  @media (max-width: 980px) { main { grid-template-columns: 1fr; } aside { border-left: 0; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>PhotonIP INT8 NPU — 32x32 INT8 systolic accelerator die, sized to fit one router</h1>
+  <div class="meta">photonip.granit.npu-fit · RV64IM + Zicsr · 600 MHz · 3.2 × 3.2 mm</div>
+  <div class="verdict" id="verdict">loading…</div>
+  <a class="dslink" href="datasheet.html">Datasheet ↗</a>
+</header>
+<nav>
+  <button data-tab="blueprint" class="active">Blueprint</button>
+  <button data-tab="stack">3-D device</button>
+  <button data-tab="blocks">Blocks</button>
+  <button data-tab="wiring">Wiring</button>
+  <button data-tab="bench">Bench</button>
+  <button data-tab="sim">Simulation</button>
+  <button data-tab="tapeout">Tape-out</button>
+  <button data-tab="datasheet">Datasheet</button>
+  <button data-tab="manual">Manual</button>
+</nav>
+<main>
+  <section>
+    <div id="params"></div>
+    <div class="panel active" id="panel-blueprint">
+      <h2>Top view</h2>
+      <div id="blueprint">loading blueprint.svg…</div>
+      <div class="hint">Click a block to inspect it. Lines are logical routes; the GDS is a floorplan, not placed-and-routed metal.</div>
+    </div>
+    <div class="panel" id="panel-stack">
+      <h2>3-D device view</h2>
+      <iframe data-layered-3d="1" id="view3d-frame" src="layout3d.html" title="3-D device — triangulated layout and simulation layers" style="width:100%;height:68vh;min-height:420px;border:1px solid var(--line);background:#ece8e2;display:block"></iframe>
+      <div class="hint" id="scene-provenance">loading scene…</div>
+      <div class="hint">Each simulated dataset is its own layer. Drag to orbit · wheel to zoom · triangulated from the design's own layout.</div>
+    </div>
+    <div class="panel" id="panel-blocks">
+      <h2>Blocks</h2>
+      <table id="blocks"><thead><tr><th>id</th><th>kind</th><th>domain</th><th>mm²</th><th>mW</th><th>base</th><th>size</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="panel" id="panel-wiring">
+      <h2>Logical wiring</h2>
+      <table id="wires"><thead><tr><th>id</th><th>from</th><th>to</th><th>kind</th><th>layer</th><th>width</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="panel" id="panel-bench">
+      <h2>Bench</h2>
+      <div class="metric" id="bench-metrics"></div>
+      <table id="bench"><thead><tr><th>vector</th><th>expected</th><th>actual</th><th>max err</th><th>verdict</th></tr></thead><tbody></tbody></table>
+      <h2 style="margin-top:1rem">Notes</h2>
+      <ul class="notes" id="bench-notes"></ul>
+    </div>
+    <div class="panel" id="panel-sim">
+      <h2>Simulation</h2>
+      <div class="metric" id="sim-metrics"></div>
+      <h2>Power</h2>
+      <table id="power"><tbody></tbody></table>
+      <h2 style="margin-top:1rem">Memory</h2>
+      <table id="memory"><tbody></tbody></table>
+      <h2 style="margin-top:1rem">Notes</h2>
+      <ul class="notes" id="sim-notes"></ul>
+    </div>
+    <div class="panel" id="panel-datasheet">
+      <h2>Datasheet</h2>
+      <div class="hint" style="margin-bottom:0.7rem">Every parameter this design reports, read from its own run artefacts.</div>
+      <div id="datasheet-body"><p class="hint">loading datasheet…</p></div>
+      <p class="hint" style="margin-top:1rem"><a href="datasheet.html" style="color:var(--accent)">Open the datasheet as a standalone page ↗</a></p>
+    </div>
+    <div class="panel" id="panel-manual">
+      <h2>Programming manual</h2>
+      <div class="hint" style="margin-bottom:0.7rem">The instruction set, registers, memory map and worked example for this part. Generated from the toolchain that exists for it.</div>
+      <div id="manual-body"><p class="hint">loading programming manual…</p></div>
+      <p class="hint" style="margin-top:1rem"><a href="programming-manual.html" style="color:var(--accent)">Open the programming manual as a standalone page ↗</a></p>
+    </div>
+    <div class="panel" id="panel-tapeout">
+      <h2>Tape-out readiness</h2>
+      <div class="metric" id="tapeout-metrics"></div>
+      <table id="tapeout-gates"><thead><tr><th>gate</th><th>dimension</th><th>outcome</th><th>reason</th></tr></thead><tbody></tbody></table>
+      <h2 style="margin-top:1rem">Blockers</h2>
+      <ul class="notes" id="tapeout-blockers"></ul>
+      <h2 style="margin-top:1rem">Missing evidence</h2>
+      <ul class="notes" id="tapeout-missing"></ul>
+      <h2 style="margin-top:1rem">Next evidence</h2>
+      <ul class="notes" id="tapeout-next"></ul>
+    </div>
+  </section>
+  <aside>
+    <h2>Inspector</h2>
+    <div id="inspector"><p class="hint">Select a block in the blueprint or blocks table.</p></div>
+    <h2 style="margin-top:1.2rem">Device</h2>
+    <dl id="device-summary"></dl>
+    <h2 style="margin-top:1.2rem">Readiness</h2>
+    <ul class="notes" id="readiness"></ul>
+    <h2 style="margin-top:1.2rem">Tape-out</h2>
+    <ul class="notes" id="tapeout"></ul>
+  </aside>
+</main>
+<footer>
+  PhotonIP · generated from one deterministic device spec · functional ISS/NPU bench, not RTL or gate-level simulation · floorplan, not a tape-out sign-off
+</footer>
+<script>
+const $ = function (id) { return document.getElementById(id); };
+const state = { device: null, bench: null, sim: null, readiness: null, tapeout: null, scene: null, sceneSource: null, datasheetLoaded: false, manualLoaded: false };
+
+function el(tag, text, cls) {
+  const n = document.createElement(tag);
+  if (text !== undefined) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+}
+function row(cells) {
+  const tr = document.createElement('tr');
+  for (const c of cells) {
+    const td = document.createElement('td');
+    if (c && typeof c === 'object' && c.html) td.innerHTML = c.html; else td.textContent = c;
+    tr.append(td);
+  }
+  return tr;
+}
+function bytes(n) {
+  if (n >= 1024 * 1024) return (n / (1024 * 1024)).toFixed(1) + ' MiB';
+  if (n >= 1024) return (n / 1024).toFixed(0) + ' KiB';
+  return n + ' B';
+}
+function hex(n) { return '0x' + (n >>> 0).toString(16).padStart(8, '0'); }
+
+async function loadJson(name) {
+  try { const r = await fetch('./' + name); if (!r.ok) return null; return await r.json(); }
+  catch (e) { return null; }
+}
+
+function sceneProvenanceText() {
+  if (!state.scene) return 'no 3-D scene for this design';
+  const p = state.scene.provenance;
+  if (!p) return 'scene source: ' + state.sceneSource + ' · cell ' + state.scene.cellName;
+  const parts = [];
+  parts.push(p.derived ? 'derived from ' + (p.sourceArtifact || 'the layout') : 'floorplan view of ' + (p.designId || 'the spec'));
+  if (p.sourceClass) parts.push(p.sourceClass);
+  if (p.layoutCell) parts.push('cell ' + p.layoutCell);
+  // The render mode is part of the claim: a picture reduced into a grid is a
+  // density map, and calling it one prism per shape would be a lie.
+  if (p.renderMode === 'per-shape') parts.push('one prism per shape');
+  else if (p.renderMode === 'occupancy-grid') parts.push('density grid');
+  if (p.grid) parts.push(p.grid.width + '×' + p.grid.height + ' grid');
+  if (typeof p.shapes === 'number') {
+    parts.push(p.shapes + (p.renderMode === 'per-shape' ? ' shapes drawn' : ' shapes aggregated'));
+  }
+  return parts.join(' · ');
+}
+
+function renderSceneProvenance() {
+  const node = $('scene-provenance');
+  if (!node) return;
+  node.textContent = sceneProvenanceText();
+}
+
+function showTab(name) {
+  for (const b of document.querySelectorAll('nav button')) b.classList.toggle('active', b.dataset.tab === name);
+  for (const p of document.querySelectorAll('.panel')) p.classList.toggle('active', p.id === 'panel-' + name);
+  if (name === 'stack') start3d();
+  // The die view draws only while it is the active panel. Waking it on
+  // activation and sleeping it on leave keeps an idle tab from holding a
+  // core busy painting a picture nobody is looking at.
+  if (typeof window.__die3dSetVisible === 'function') window.__die3dSetVisible(name === 'stack');
+  // The two documents are fetched the first time their tab is opened, and
+  // not before: opening the page must not pay for documents the reader has
+  // not asked to see.
+  if (name === 'datasheet' && !state.datasheetLoaded) {
+    state.datasheetLoaded = true;
+    renderDatasheet();
+  }
+  if (name === 'manual' && !state.manualLoaded) {
+    state.manualLoaded = true;
+    renderManual().catch(function () {});
+  }
+  if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
+}
+
+function inspect(block) {
+  const box = $('inspector');
+  box.innerHTML = '';
+  const title = el('h2', block.name);
+  box.append(title);
+  const dl = el('dl');
+  const add = function (k, v) { dl.append(el('dt', k), el('dd', v)); };
+  add('id', block.id); add('kind', block.kind); add('domain', block.domain);
+  add('bus', block.bus); add('clock', block.clock); add('reset', block.reset);
+  add('area', block.areaMm2.toFixed(3) + ' mm²'); add('power', block.powerMw.toFixed(1) + ' mW');
+  if (block.baseAddress !== undefined) add('base', hex(block.baseAddress));
+  if (block.sizeBytes !== undefined) add('size', bytes(block.sizeBytes));
+  if (block.rtlModule) {
+    // The block's RTL is a real, served artefact when the harden package is
+    // present. Link it, but do not pretend: a missing file falls back to the
+    // module name rather than leaving a dead link in the inspector.
+    const href = 'harden/rtl/' + block.rtlModule + '.sv';
+    const dd = el('dd');
+    const link = el('a', block.rtlModule);
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    dd.append(link);
+    dl.append(el('dt', 'rtl'), dd);
+    fetch(href, { method: 'HEAD' })
+      .then(function (response) {
+        if (!response.ok) dd.textContent = block.rtlModule;
+      })
+      .catch(function () {
+        dd.textContent = block.rtlModule;
+      });
+  } else {
+    add('rtl', '—');
+  }
+  add('ip', block.ipSource); add('license', block.license);
+  box.append(dl);
+  const p = el('p', block.description);
+  p.style.color = 'var(--muted)'; p.style.fontSize = '12px'; p.style.marginTop = '0.7rem';
+  box.append(p);
+}
+
+/**
+ * The parameter summary — the block a customer reads first.
+ *
+ * It answers "what are this part's parameters?" without opening a tab or
+ * a second page. Every value is read from the run's own artefacts, and a
+ * value the run never measured is printed as an em dash, never estimated.
+ *
+ * The order is deliberate: identity, then the numbers that define the
+ * part, then the electrical envelope, then the compatibility boundary. A
+ * reader who stops after the first two rows has already learned what the
+ * design is.
+ */
+function renderParams(d, sim, bench, tapeout) {
+  const host = $('params');
+  host.innerHTML = '';
+  const box = el('div', undefined, 'params');
+  box.append(el('h2', 'Parameters'));
+  const grid = el('div', undefined, 'grid');
+
+  const cell = function (label, value, wide) {
+    const c = el('div', undefined, wide ? 'cell wide' : 'cell');
+    c.append(el('b', value), el('span', label));
+    grid.append(c);
+  };
+  const dash = function (v) { return v === undefined || v === null || v === '' ? '—' : String(v); };
+
+  // Identity.
+  cell('Part', d.title, true);
+  cell('Profile', d.profile.id);
+  cell('ISA / ABI', d.compatibility.isa + ' / ' + d.compatibility.abi);
+  cell('Bus', d.compatibility.bus);
+  cell('Clock', dash(d.profile.clockMHz) + ' MHz');
+  cell('PDK', d.compatibility.pdk);
+
+  // The numbers that define the part.
+  cell('Die', d.floorplan.die.widthMm.toFixed(2) + ' × ' + d.floorplan.die.heightMm.toFixed(2) + ' mm');
+  cell('Core utilisation', (d.floorplan.utilization * 100).toFixed(1) + '%');
+  cell('Blocks', String(d.blocks.length));
+  cell('Pads', String(d.pads.length));
+  cell('Peak compute', dash(d.estimates.peakGops === undefined ? undefined : d.estimates.peakGops.toFixed(1)) + ' GOPS');
+  cell('Power (est.)', dash(d.estimates.powerMw.total.toFixed(1)) + ' mW');
+  cell('SRAM', sim && sim.memory ? bytes(sim.memory.sramBytes) : undefined);
+  cell('NPU tile SRAM', sim && sim.memory ? bytes(sim.memory.npuSramBytes) : undefined);
+
+  // The measured results, when the run carries them.
+  cell('Bench verdict', bench ? (bench.allPassed ? 'PASS' : 'FAIL') : undefined);
+  cell('Bench vectors', bench ? (bench.vectors.filter(function (v) { return v.passed; }).length + ' / ' + bench.vectors.length) : undefined);
+  cell('IPC', sim ? sim.ipc.toFixed(3) : undefined);
+  cell('GOPS/W', sim && sim.npu ? sim.npu.gopsPerW.toFixed(2) : undefined);
+  cell('Tape-out', tapeout ? tapeout.state : undefined);
+
+  // The compatibility boundary: what this part is NOT.
+  cell('Not claimed', (d.compatibility.notClaimed || []).join(' · '), true);
+
+  box.append(grid);
+  host.append(box);
+}
+
+/**
+ * The embedded datasheet.
+ *
+ * The datasheet is a self-contained document with no scripts. It is
+ * fetched and its BODY is adopted into the panel, so the reader sees the
+ * real datasheet — the same one the standalone link serves — rather than a
+ * re-rendering of it that could drift.
+ */
+async function renderDatasheet() {
+  const host = $('datasheet-body');
+  let html = null;
+  try {
+    const r = await fetch('./datasheet.html');
+    if (r.ok) html = await r.text();
+  } catch (e) { html = null; }
+  if (!html) {
+    host.innerHTML = '<p class="hint">This run carries no datasheet.</p>';
+    return;
+  }
+  // Take the document body, not the whole document: the page chrome and
+  // the masthead are re-drawn by the dashboard.
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const body = doc.body;
+  if (!body) { host.innerHTML = html; return; }
+  // The datasheet's own stylesheet travels with it, so the embedded
+  // document looks the way the standalone page looks.
+  //
+  // The CSS TEXT is taken, not the parsed rules: a style element in a
+  // document that was parsed but never attached has no sheet, so reading
+  // cssRules would silently drop every rule and leave the datasheet
+  // unstyled. The raw text is read from the ORIGINAL markup instead, where
+  // it is still there verbatim.
+  const styleText = (html.match(/<style[^>]*>([\s\S]*?)<\/style>/gi) || []).map(function (m) {
+    return m.replace(/<style[^>]*>/i, '').replace(/<\/style>/i, '');
+  }).join('\n');
+  const wrap = el('div', undefined, 'ds-doc');
+  if (styleText.trim()) {
+    const style = document.createElement('style');
+    style.textContent = styleText;
+    wrap.append(style);
+  }
+  while (body.firstChild) wrap.append(body.firstChild);
+  host.innerHTML = '';
+  host.append(wrap);
+}
+
+/**
+ * Embed a standalone document into a dashboard panel.
+ *
+ * Both the datasheet and the programming manual are full documents with
+ * their own stylesheet. The dashboard adopts their body and carries their
+ * CSS text across, so the embedded copy looks like the standalone page.
+ *
+ * The CSS is taken as TEXT, not as parsed rules: a style element in a
+ * document that was parsed but never attached has no sheet, so reading
+ * cssRules would silently drop every rule and leave the page unstyled.
+ *
+ * ## Why this function carries NO type annotations
+ *
+ * The script body below is emitted VERBATIM into a plain script block of
+ * the generated page. TypeScript annotations are therefore not stripped
+ * before the browser sees them — they are shipped as they are written.
+ *
+ * A parameter list carrying an annotation — async function embedDocument
+ * (hostId: string, ...) — parsed as JavaScript raises SyntaxError:
+ * Unexpected token ':'. A SyntaxError in a script block aborts the WHOLE
+ * block: not this one function, every function on the page. So the page
+ * still rendered — the HTML, the CSS and the tab chrome all appeared — but
+ * main() never ran, the verdict stayed on "loading…", no tab was wired,
+ * and the 3-D device view never initialised. Clicking "3-D device" did
+ * nothing, with no visible error: the console carried one line that said
+ * nothing about which feature was broken.
+ *
+ * The dashboard is a generated artefact and the reader has no way to tell
+ * that its script failed to parse, so this must be checked rather than
+ * assumed. tests/device.test.ts parses the emitted script and fails if it
+ * is not valid JavaScript.
+ */
+async function embedDocument(hostId, href, absent) {
+  const host = $(hostId);
+  let html = null;
+  try {
+    const r = await fetch(href);
+    if (r.ok) html = await r.text();
+  } catch (e) { html = null; }
+  if (!html) {
+    host.innerHTML = '<p class="hint">' + absent + '</p>';
+    return;
+  }
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const body = doc.body;
+  if (!body) { host.innerHTML = html; return; }
+  const styleText = (html.match(/<style[^>]*>([\s\S]*?)<\/style>/gi) || []).map(function (m) {
+    return m.replace(/<style[^>]*>/i, '').replace(/<\/style>/i, '');
+  // The join separator is a BACKSLASH-n, doubled so that the template
+  // literal carries it through to the browser as the two characters  and n.
+  //
+  // A single backslash-n here would be consumed by the template literal and
+  // reach the page as a REAL newline, which breaks the string literal it
+  // sits in: the browser sees a string that ends at the line break, and the
+  // whole script block fails to parse with
+  //
+  //     SyntaxError: Invalid or unexpected token
+  //
+  // The same failure as the annotation above, with the same consequence:
+  // the page renders and no JavaScript runs. The sibling line above, which
+  // joins the same way, is spelled '\n' — that is the correct spelling,
+  // and the two must match.
+  }).join('\n');
+  const wrap = el('div', undefined, 'ds-doc');
+  if (styleText.trim()) {
+    const style = document.createElement('style');
+    style.textContent = styleText;
+    wrap.append(style);
+  }
+  while (body.firstChild) wrap.append(body.firstChild);
+  host.innerHTML = '';
+  host.append(wrap);
+}
+
+async function renderManual() {
+  await embedDocument('manual-body', './programming-manual.html', 'This part carries no programming manual: it has no processor to programme.');
+}
+
+function renderDevice(d) {
+  state.device = d;
+  const summary = $('device-summary');
+  const add = function (k, v) { summary.append(el('dt', k), el('dd', v)); };
+  add('profile', d.profile.id); add('variant', d.profile.variant); add('use case', d.profile.useCase);
+  add('ISA', d.compatibility.isa); add('ABI', d.compatibility.abi); add('bus', d.compatibility.bus);
+  add('PDK', d.compatibility.pdk); add('blocks', String(d.blocks.length)); add('wires', String(d.wires.length));
+  add('pads', String(d.pads.length)); add('die', d.floorplan.die.widthMm.toFixed(1) + ' × ' + d.floorplan.die.heightMm.toFixed(1) + ' mm');
+  add('core util', (d.floorplan.utilization * 100).toFixed(1) + '%');
+  add('peak', d.estimates.peakGops.toFixed(1) + ' GOPS'); add('power est.', d.estimates.powerMw.total.toFixed(1) + ' mW');
+
+  const tb = $('blocks').querySelector('tbody');
+  for (const b of d.blocks) {
+    const tr = row([b.id, b.kind, b.domain, b.areaMm2.toFixed(3), b.powerMw.toFixed(1), b.baseAddress === undefined ? '—' : hex(b.baseAddress), b.sizeBytes === undefined ? '—' : bytes(b.sizeBytes)]);
+    tr.style.cursor = 'pointer';
+    tr.onclick = function () { inspect(b); };
+    tb.append(tr);
+  }
+  const wb = $('wires').querySelector('tbody');
+  for (const w of d.wires) {
+    wb.append(row([w.id, w.from.block + '.' + w.from.port, w.to.block + '.' + w.to.port, w.kind, w.layer, String(w.width)]));
+  }
+}
+
+function renderBlueprint(svg) {
+  const box = $('blueprint');
+  box.innerHTML = svg;
+  for (const g of box.querySelectorAll('.block[data-block]')) {
+    g.style.cursor = 'pointer';
+    g.addEventListener('click', function () {
+      const id = g.getAttribute('data-block');
+      const b = state.device.blocks.find(function (x) { return x.id === id; });
+      if (b) inspect(b);
+    });
+  }
+}
+
+function renderBench(b) {
+  state.bench = b;
+  const m = $('bench-metrics');
+  const add = function (label, value) { const d = el('div'); d.append(el('b', value), el('span', label)); m.append(d); };
+  add('instructions', String(b.run.instructions));
+  add('cycles', String(b.run.cycles));
+  add('IPC', b.run.ipc.toFixed(2));
+  add('NPU busy cycles', String(b.run.npuBusyCycles));
+  add('NPU utilisation', (b.run.npuUtilization * 100).toFixed(1) + '%');
+  add('verdict', b.allPassed ? 'PASS' : 'FAIL');
+  const tb = $('bench').querySelector('tbody');
+  for (const v of b.vectors) {
+    tb.append(row([v.id, hex(v.expectedChecksum), hex(v.actualChecksum), String(v.maxAbsError), v.passed ? 'pass' : 'FAIL']));
+  }
+  const notes = $('bench-notes');
+  for (const n of b.notes) notes.append(el('li', n));
+}
+
+function renderSim(s) {
+  state.sim = s;
+  const m = $('sim-metrics');
+  const add = function (label, value) { const d = el('div'); d.append(el('b', value), el('span', label)); m.append(d); };
+  add('clock', s.clockMHz + ' MHz');
+  add('cycles', String(s.cycles));
+  add('instructions', String(s.instructions));
+  add('IPC', s.ipc.toFixed(2));
+  add('peak NPU', s.npu.peakGops.toFixed(1) + ' GOPS');
+  add('achieved', s.npu.achievedGops.toFixed(2) + ' GOPS');
+  add('GOPS/W', s.npu.gopsPerW.toFixed(2));
+  add('MACs', String(s.npu.macs));
+  const pb = $('power').querySelector('tbody');
+  pb.append(row(['dynamic', s.power.dynamic.toFixed(1) + ' mW']));
+  pb.append(row(['leakage', s.power.leakage.toFixed(1) + ' mW']));
+  pb.append(row(['total', s.power.total.toFixed(1) + ' mW']));
+  const mb = $('memory').querySelector('tbody');
+  mb.append(row(['system SRAM', bytes(s.memory.sramBytes)]));
+  mb.append(row(['NPU tile SRAM', bytes(s.memory.npuSramBytes)]));
+  mb.append(row(['boot ROM', bytes(s.memory.romBytes)]));
+  const notes = $('sim-notes');
+  for (const n of s.notes) notes.append(el('li', n));
+}
+
+function renderReadiness(r) {
+  state.readiness = r;
+  $('verdict').textContent = r.verdict;
+  $('verdict').className = 'verdict ' + (r.verdict === 'blocked' ? 'bad' : 'ok');
+  const ul = $('readiness');
+  for (const b of r.blockers) ul.append(el('li', 'blocked: ' + b, 'warn'));
+  for (const w of r.warnings) ul.append(el('li', w));
+}
+
+function renderTapeout(t) {
+  state.tapeout = t;
+  const summary = $('tapeout');
+  summary.append(el('li', 'state: ' + t.state.toUpperCase()));
+  summary.append(el('li', t.summary.pass + ' pass · ' + t.summary.fail + ' fail · ' + t.summary.inconclusive + ' inconclusive'));
+  for (const b of t.blockers) summary.append(el('li', b.gate_id + ': ' + b.reason, 'warn'));
+  if (t.missing_evidence.length) summary.append(el('li', t.missing_evidence.length + ' gate(s) have no evidence yet'));
+
+  const metrics = $('tapeout-metrics');
+  const add = function (label, value) { const d = el('div'); d.append(el('b', value), el('span', label)); metrics.append(d); };
+  add('state', t.state);
+  add('pass', String(t.summary.pass));
+  add('fail', String(t.summary.fail));
+  add('inconclusive', String(t.summary.inconclusive));
+
+  const tb = $('tapeout-gates').querySelector('tbody');
+  for (const g of t.gates) {
+    const tr = row([g.gate_id, g.dimension, g.outcome.toUpperCase(), g.reason]);
+    if (g.outcome === 'fail') tr.lastChild.className = 'warn';
+    tb.append(tr);
+  }
+  const blockers = $('tapeout-blockers');
+  for (const b of t.blockers) blockers.append(el('li', b.gate_id + (b.reason_code ? ' [' + b.reason_code + ']' : '') + ': ' + b.reason));
+  if (!t.blockers.length) blockers.append(el('li', 'none'));
+  const missing = $('tapeout-missing');
+  for (const m of t.missing_evidence) missing.append(el('li', m.gate_id + ': ' + m.reason));
+  if (!t.missing_evidence.length) missing.append(el('li', 'none'));
+  const next = $('tapeout-next');
+  for (const n of t.next_evidence) next.append(el('li', n));
+}
+
+/* ── minimal WebGL scene renderer ─────────────────────────────────────── */
+let glState = null;
+// Whether the artefact batch has settled — i.e. whether "there is no scene"
+// is a fact rather than "the scene has not arrived yet".
+let sceneSettled = false;
+function start3d() {
+  // The picture is the layered viewer in #view3d-frame: the layout's own
+  // triangles, with every simulated dataset as a layer. The box raster this
+  // function used to build is not that picture.
+  const frame = $('view3d-frame');
+  if (frame) return;
+  if (glState) return;
+  if (!state.scene) {
+    // The scene may simply not have arrived yet — main() starts the tab
+    // from the hash before its artefact batch resolves. Destroying the
+    // canvas here made that a PERMANENT loss: the reader who clicked the
+    // 3-D tab (or followed a #stack link) a moment early got a paragraph
+    // where the canvas had been, and the renderer could never start
+    // afterwards because the element it draws into was gone. That is
+    // exactly "the simulated 3-D views do not show".
+    //
+    // So: a scene that is still loading is WAITED FOR, and only a scene
+    // that definitively does not exist replaces the canvas.
+    if (!sceneSettled) {
+      const p = $('panel-stack');
+      if (p && !p.dataset.waiting) {
+        p.dataset.waiting = '1';
+        const note = el('p', 'the scene is still loading — the 3-D view will draw as soon as it arrives', 'hint');
+        note.id = 'scene-wait';
+        const canvas = $('view3d');
+        if (canvas && canvas.parentNode) canvas.parentNode.insertBefore(note, canvas);
+      }
+      return;
+    }
+    // Degrade with a reason, never an empty canvas: a blank 3-D panel and a
+    // design with no geometry must never look the same to a reader.
+    const canvas = $('view3d');
+    if (canvas && !canvas.dataset.reported) {
+      canvas.dataset.reported = '1';
+      canvas.replaceWith(el('p', sceneProvenanceText(), 'warn'));
+    }
+    return;
+  }
+  // The scene arrived after a reader had already asked for the view: clear
+  // the waiting note and drop the stub markup, if any.
+  const waiting = $('scene-wait');
+  if (waiting && waiting.parentNode) waiting.parentNode.removeChild(waiting);
+  const panel = $('panel-stack');
+  if (panel) delete panel.dataset.waiting;
+  const scene = state.scene;
+  const canvas = $('view3d');
+  if (!canvas) return;          // a previous run replaced it; nothing to draw into
+  const gl = canvas.getContext('webgl');
+  if (!gl) { canvas.replaceWith(el('p', 'WebGL unavailable', 'warn')); return; }
+
+  function compile(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+  const vs = compile(gl.VERTEX_SHADER, 'attribute vec3 aPos, aNrm, aCol; uniform mat4 uMVP; varying vec3 vCol; void main() { float light = 0.35 + 0.65 * max(dot(normalize(aNrm), normalize(vec3(0.4,0.8,0.3))), 0.0); vCol = aCol * light; gl_Position = uMVP * vec4(aPos, 1.0); }');
+  const fs = compile(gl.FRAGMENT_SHADER, 'precision mediump float; varying vec3 vCol; void main() { gl_FragColor = vec4(vCol, 1.0); }');
+  const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog); gl.useProgram(prog);
+  const loc = { pos: gl.getAttribLocation(prog, 'aPos'), nrm: gl.getAttribLocation(prog, 'aNrm'), col: gl.getAttribLocation(prog, 'aCol'), mvp: gl.getUniformLocation(prog, 'uMVP') };
+  const hexRgb = function (h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; };
+  // The 3-D pipeline's matrices, all in GL's column-major layout: the
+  // element at (column c, row r) lives at m[c*4+r], and the shader applies
+  // them as gl_Position = uMVP * vec4(aPos, 1).
+  //
+  // The same defect that left the photonic catalogue pages blank lived
+  // here: mul() took the row-major product of two column-major matrices,
+  // so the composed matrix's w-row came out as (0, 0, -1, 0) — w tracked
+  // the world z axis and ignored the camera rotation. On a large routed
+  // die the error mis-framed the model; on a small photonic block it
+  // pushed the whole scene outside the clip volume and the canvas stayed
+  // empty. One convention, three functions.
+  function mul(a, b) { const r = new Float32Array(16); for (let c=0;c<4;c++) for (let r0=0;r0<4;r0++) { let s=0; for (let k=0;k<4;k++) s += a[k*4+r0]*b[c*4+k]; r[c*4+r0]=s; } return r; }
+  function persp(fovy, aspect, near, far) { const f=1/Math.tan(fovy/2), nf=1/(near-far), m=new Float32Array(16); m[0]=f/aspect; m[5]=f; m[10]=(far+near)*nf; m[11]=-1; m[14]=2*far*near*nf; return m; }
+  function look(eye, c, up) { const zx=eye[0]-c[0],zy=eye[1]-c[1],zz=eye[2]-c[2]; const zl=Math.hypot(zx,zy,zz)||1; const z0=zx/zl,z1=zy/zl,z2=zz/zl; let xx=up[1]*z2-up[2]*z1,xy=up[2]*z0-up[0]*z2,xz=up[0]*z1-up[1]*z0; const xl=Math.hypot(xx,xy,xz)||1; xx/=xl;xy/=xl;xz/=xl; const y0=z1*xz-z2*xy,y1=z2*xx-z0*xz,y2=z0*xy-z1*xx; const m=new Float32Array(16); m[0]=xx;m[1]=y0;m[2]=z0;m[3]=0;m[4]=xy;m[5]=y1;m[6]=z1;m[7]=0;m[8]=xz;m[9]=y2;m[10]=z2;m[11]=0;m[12]=-(xx*eye[0]+xy*eye[1]+xz*eye[2]);m[13]=-(y0*eye[0]+y1*eye[1]+y2*eye[2]);m[14]=-(z0*eye[0]+z1*eye[1]+z2*eye[2]);m[15]=1; return m; }
+
+  const xy = Math.max(scene.bounds.widthMm, scene.bounds.depthMm, 0.01);
+  const ys = scene.bounds.heightMm > 0 ? Math.max(1, (0.35 * xy) / scene.bounds.heightMm) : 1;
+  // The vertices are written STRAIGHT INTO a typed array.
+  //
+  // This loop used to build an array of vertex OBJECTS and then splat them
+  // in with tris.push.apply(tris, box(b, rgb, ys)). Function.prototype.apply
+  // passes its arguments one at a time, and the engine's limit on the number
+  // of arguments is around 125 000. A routed die has far more than that in a
+  // single layer: the APM32F035's metal5 slab alone is 127 728 vertices, the
+  // XR64's is 237 312. The call threw
+  //
+  //     RangeError: Maximum call stack size exceeded
+  //
+  // and it threw SYNCHRONOUSLY inside start3d(), so the 3-D panel never
+  // initialised: the reader clicked "3-D device" and got nothing, with no
+  // error on the page. Six of the twenty designs with a scene hit it — and
+  // they were exactly the ones with a real routed die, because the derived
+  // scene only carries real geometry once the layout has been hardened.
+  //
+  // A routed die is 111–348 MB and hundreds of thousands of shapes, so the
+  // vertex count is in the hundreds of thousands. The array is sized from the
+  // box count, each box contributes its 36 vertices, and the faces are
+  // emitted in place. No intermediate objects, no argument-count limit, and
+  // one pass instead of two.
+  //
+  // The pass is also CHUNKED. A routed die is 20 671 boxes and 744 156
+  // vertices (the XR64), which is a 25 MB Float32Array; building that in one
+  // synchronous pass froze the main thread for seconds on the very click that
+  // was supposed to show the picture. The reader saw a dead click, and a
+  // slower machine saw a dead tab. The build now yields every ~12 ms and
+  // reports how far it has got, so the panel paints its progress instead of
+  // painting nothing.
+  const VERTICES_PER_BOX = 36;
+  const boxCount = scene.slabs.reduce(function (n, slab) { return n + slab.boxes.length; }, 0);
+  const buf = new Float32Array(boxCount * VERTICES_PER_BOX * 9);
+  const stride = 36;
+  let o = 0;
+
+  // The panel says what it is doing. A canvas that stays blank for several
+  // seconds is indistinguishable from a renderer that failed.
+  let buildNote = document.getElementById('scene-build');
+  if (!buildNote) {
+    buildNote = el('p', '', 'hint');
+    buildNote.id = 'scene-build';
+    if (canvas.parentNode) canvas.parentNode.insertBefore(buildNote, canvas);
+  }
+  function say(text) { if (buildNote) buildNote.textContent = text; }
+  say('building ' + boxCount.toLocaleString() + ' boxes…');
+
+  function emitBox(b, rgb) {
+    const x0 = b.x, x1 = b.x + b.width, y0 = b.y * ys, y1 = (b.y + b.height) * ys, z0 = b.z, z1 = b.z + b.depth;
+    const faces = [[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],[0,0,1]],[[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[0,0,-1]],[[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],[-1,0,0]],[[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[1,0,0]],[[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],[0,1,0]],[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[0,-1,0]]];
+    for (const f of faces) {
+      const n = f[4];
+      for (const p of [f[0],f[1],f[2],f[0],f[2],f[3]]) {
+        buf[o++]=p[0]; buf[o++]=p[1]; buf[o++]=p[2];
+        buf[o++]=n[0]; buf[o++]=n[1]; buf[o++]=n[2];
+        buf[o++]=rgb[0]; buf[o++]=rgb[1]; buf[o++]=rgb[2];
+      }
+    }
+  }
+
+  function clock() {
+    return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+  }
+
+  let slabI = 0, boxI = 0;
+  let running = false;      // a step is scheduled
+  let wantRun = true;       // the panel wants the build to proceed
+
+  function step() {
+    running = false;
+    if (!wantRun) return;   // the reader left; drain() will resume it
+    const started = clock();
+    while (slabI < scene.slabs.length) {
+      const slab = scene.slabs[slabI];
+      const rgb = hexRgb(slab.colour);
+      const boxes = slab.boxes;
+      while (boxI < boxes.length) {
+        emitBox(boxes[boxI], rgb);
+        boxI++;
+        // Checking the clock every box would cost more than the work; every
+        // 256 boxes is fine-grained enough to stay under the frame budget.
+        if ((boxI & 255) === 0 && clock() - started > 12) break;
+      }
+      if (boxI < boxes.length) break;       // the budget ran out mid-slab
+      slabI++;
+      boxI = 0;
+      if (clock() - started > 12) break;
+    }
+    if (slabI < scene.slabs.length) {
+      const built = o / 9 / VERTICES_PER_BOX;
+      const pct = boxCount ? Math.min(99, Math.round((built / boxCount) * 100)) : 0;
+      say('building ' + boxCount.toLocaleString() + ' boxes… ' + pct + '%');
+      running = true;
+      requestAnimationFrame(step);
+      return;
+    }
+    say('');
+    finish();
+  }
+
+  /**
+   * Resume a build that was paused because the reader left the panel.
+   *
+   * A parked build is neither finished nor abandoned: the buffer is
+   * half-written and says so in the panel, which is a state the reader can
+   * read. Coming back picks up exactly where it stopped.
+   */
+  function drain() {
+    if (running || slabI >= scene.slabs.length) return;
+    wantRun = true;
+    running = true;
+    requestAnimationFrame(step);
+  }
+
+  function finish() {
+  const vertexCount = o / 9;
+  const vbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferData(gl.ARRAY_BUFFER, buf, gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(loc.pos); gl.vertexAttribPointer(loc.pos, 3, gl.FLOAT, false, stride, 0);
+  gl.enableVertexAttribArray(loc.nrm); gl.vertexAttribPointer(loc.nrm, 3, gl.FLOAT, false, stride, 12);
+  gl.enableVertexAttribArray(loc.col); gl.vertexAttribPointer(loc.col, 3, gl.FLOAT, false, stride, 24);
+  gl.enable(gl.DEPTH_TEST); gl.clearColor(0.925, 0.91, 0.886, 1);
+
+  let yaw = 0.85, pitch = 0.45, radius = xy * 1.8, drag = false, lx = 0, ly = 0;
+  canvas.addEventListener('pointerdown', function (e) { drag = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointerup', function () { drag = false; });
+  canvas.addEventListener('pointermove', function (e) { if (!drag) return; yaw += (e.clientX - lx) * 0.008; pitch = Math.min(1.4, Math.max(0.08, pitch + (e.clientY - ly) * 0.008)); lx = e.clientX; ly = e.clientY; });
+  canvas.addEventListener('wheel', function (e) { e.preventDefault(); radius *= e.deltaY > 0 ? 1.08 : 0.92; }, { passive: false });
+
+  glState = true;
+  // The frame loop DRAWS ON DEMAND, not on a fixed 60 Hz cadence.
+  //
+  // A render loop that reschedules itself unconditionally keeps the GPU and
+  // the compositor busy forever, on a panel that may not even be on screen
+  // — the dashboard opens on the blueprint tab, and the die view sits in a
+  // hidden panel behind it. On a laptop that is a hot core and a spinning
+  // fan for a picture nobody is looking at, and it competes with the paint
+  // of the tab the reader actually opened.
+  //
+  // Each input (drag, wheel, resize, tab activation) calls invalidate,
+  // which schedules exactly one frame. Nothing redraws until something
+  // changes.
+  let queued = false;
+  let visible = false;
+  function draw() {
+    queued = false;
+    if (!visible) return;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (w === 0 || h === 0) return;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h);
+    }
+    const eye = [Math.sin(yaw)*Math.cos(pitch)*radius, Math.sin(pitch)*radius, Math.cos(yaw)*Math.cos(pitch)*radius];
+    const proj = persp(0.7, w / Math.max(h, 1), xy * 0.02, xy * 20);
+    const view = look(eye, [0, scene.bounds.heightMm * ys * 0.5, 0], [0, 1, 0]);
+    gl.uniformMatrix4fv(loc.mvp, false, mul(view, proj));
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES, 0, vertexCount);
+  }
+  function invalidate() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(draw);
+  }
+  // Draw only while this panel is the active one. The panel's id is
+  // 'panel-stack' (see the markup). This guard used to test 'panel-die',
+  // which does not exist, so 'visible' silently evaluated true and the
+  // wake/sleep contract below was never actually honoured.
+  visible = $('panel-stack') ? $('panel-stack').classList.contains('active') : true;
+  invalidate();
+  // A drag or a wheel changes the view: schedule one frame for it.
+  const onInput = function () { invalidate(); };
+  canvas.addEventListener('pointermove', onInput);
+  canvas.addEventListener('wheel', onInput, { passive: true });
+  window.addEventListener('resize', onInput);
+  // The dashboard's tab switch calls this so the loop wakes when the panel
+  // becomes visible and stays asleep when it is hidden.
+  window.__die3dSetVisible = function (on) {
+    visible = !!on;
+    if (visible) {
+      drain();      // resume a half-built buffer when the reader comes back
+      invalidate();
+    } else {
+      wantRun = false;
+    }
+  };
+  }
+
+  // Build the buffer in chunks, then hand over to the renderer. The click
+  // returns immediately and the panel reports its progress.
+  step();
+}
+
+async function main() {
+  const [device, blueprint, bench, sim, readiness, tapeout, scene, derived] = await Promise.all([
+    loadJson('device.json'), fetch('./blueprint.svg').then(function (r) { return r.ok ? r.text() : null; }).catch(function () { return null; }),
+    loadJson('bench-report.json'), loadJson('simulation.json'), loadJson('readiness.json'), loadJson('tapeout-readiness.json'), loadJson('scene.json'),
+    loadJson('__scene-3d.json')
+  ]);
+  if (!device) { $('blueprint').textContent = 'no device.json in this directory'; return; }
+  renderDevice(device);
+  if (blueprint) renderBlueprint(blueprint); else $('blueprint').textContent = 'no blueprint.svg';
+  if (bench) renderBench(bench);
+  if (sim) renderSim(sim);
+  if (readiness) renderReadiness(readiness);
+  if (tapeout) {
+    renderTapeout(tapeout);
+    $('verdict').textContent = (readiness ? readiness.verdict + ' · ' : '') + tapeout.state;
+  }
+  // The DERIVED scene is the picture of the layout the design owns; the
+  // committed scene.json is a block view of the spec. Prefer the derived
+  // one, and say which one is on screen — a reader must never have to guess
+  // whether they are looking at the die or at its floorplan.
+  if (derived && derived.slabs) {
+    state.scene = derived;
+    state.sceneSource = derived.provenance ? (derived.provenance.sourceArtifact || 'derived') : 'derived';
+  } else if (scene && scene.slabs) {
+    state.scene = scene;
+    state.sceneSource = 'scene.json (floorplan view)';
+  }
+  renderSceneProvenance();
+  renderParams(device, sim, bench, tapeout);
+  // The batch has settled: from here on, "no scene" is a fact, not a wait.
+  sceneSettled = true;
+  // A reader who opened the 3-D tab before the batch landed left a waiting
+  // note behind; now that the scene is known, start the renderer for them.
+  if (state.scene && $('panel-stack') && $('panel-stack').classList.contains('active')) start3d();
+  for (const b of document.querySelectorAll('nav button')) b.onclick = function () { showTab(b.dataset.tab); };
+  if (location.hash) showTab(location.hash.slice(1));
+}
+main().catch(function (e) { $('verdict').textContent = String(e); });
+</script>
+</body>
+</html>

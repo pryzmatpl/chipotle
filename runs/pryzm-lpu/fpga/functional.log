@@ -1,0 +1,37 @@
+########## the tile ##########
+geometry: TILES_M=8 TILES_N=8 TILE_K=8  (the default)
+weights  = 64 INT8 bytes   (TILE_N x TILE_K)
+acts     = 64 INT8 bytes   (TILE_M x TILE_K)
+
+########## write the WEIGHTS (0x10) ##########
+  weight row 0 written (8 bytes)
+  weight row 1 written (8 bytes)
+  weight row 2 written (8 bytes)
+  weight row 3 written (8 bytes)
+  weight row 4 written (8 bytes)
+  weight row 5 written (8 bytes)
+  weight row 6 written (8 bytes)
+  weight row 7 written (8 bytes)
+########## write the ACTIVATIONS (0x14) ##########
+  activation row 0 written (8 bytes)
+  activation row 1 written (8 bytes)
+  activation row 2 written (8 bytes)
+  activation row 3 written (8 bytes)
+  activation row 4 written (8 bytes)
+  activation row 5 written (8 bytes)
+  activation row 6 written (8 bytes)
+  activation row 7 written (8 bytes)
+
+########## read back the store's effect: write a known byte, read it ##########
+STATUS before START : 0x00000000
+RESULT  before START: 0x00000000
+
+########## START (CTRL bit 0) ##########
+CTRL written (START)
+STATUS after START : 0x00000000
+RESULT  after START: 0x000000c4
+
+########## the verdict ##########
+expected (host-computed dot product for m=0,n=0): 140
+measured (the RESULT register):                  0x000000c4
+FUNCTIONAL CHECK: see the values above

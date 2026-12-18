@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "photonip.decks/v1",
+  "pdk": "ihp-sg13g2",
+  "design": "pryzm-lpu",
+  "note": "Every deck is not_run: there is no LPU GDS to check. A deck that reads not_run is not a pass. The status and evidenceTier vocabularies are reused verbatim from packages/photonip/src/tapeout/decks-cli.ts:257 and packages/photonip/src/evidence/tiers.ts:63.",
+  "decks": [
+    {
+      "deck": "drc",
+      "status": "not_run",
+      "evidence": null,
+      "reason": "no LPU GDS exists - the IHP run stopped at step 79 (RSZ-0060, packages/photonip/docs/design/pryzm-lpu-asic-lanes.md:242)",
+      "evidenceTier": "absent",
+      "gate": "inconclusive"
+    },
+    {
+      "deck": "lvs",
+      "status": "not_run",
+      "evidence": null,
+      "reason": "no LPU GDS exists - the IHP run stopped before GDS",
+      "evidenceTier": "absent",
+      "gate": "inconclusive"
+    },
+    {
+      "deck": "antenna",
+      "status": "not_run",
+      "evidence": null,
+      "reason": "no LPU GDS exists - the IHP run stopped before GDS",
+      "evidenceTier": "absent",
+      "gate": "inconclusive"
+    },
+    {
+      "deck": "erc",
+      "status": "not_run",
+      "evidence": null,
+      "reason": "no LPU GDS exists - the IHP run stopped before GDS",
+      "evidenceTier": "absent",
+      "gate": "inconclusive"
+    },
+    {
+      "deck": "density",
+      "status": "not_run",
+      "evidence": null,
+      "reason": "no LPU GDS to measure - the IHP run stopped before GDS",
+      "evidenceTier": "absent",
+      "gate": "inconclusive"
+    }
+  ],
+  "ok": false,
+  "notes": [
+    "photonip signoff density and photonip signoff decks were not run for the LPU: the lane is driven directly against the OpenLane flow, which does not provide the run directory layout those commands take (packages/photonip/docs/design/pryzm-lpu-asic-lanes.md:389).",
+    "The one real decks.json in the repository is the sky130A antenna not_run of the CORDIC Tiny Tapeout run (runs/ttsky26e-pryzm-cordic/harden/tapeout/decks.json:1); this file takes its shape.",
+    "The ASIC lane probe reached real deck outputs (KLayout DRC 219 rules, 0 violations) but that is subject: lpu-asic-probe, a 6-line 8-bit accumulator (runs/lpu-asic-probe/probe.v:1), not the LPU."
+  ]
+}

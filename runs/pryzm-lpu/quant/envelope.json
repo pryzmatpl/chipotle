@@ -1,0 +1,7 @@
+{
+  "tool": "photonip-lpu-quantizer",
+  "toolVersion": "1.0.0",
+  "toolVersionSource": "packages/photonip/src/devices/pryzm-lpu-quantizer.ts — LPU_QUANTIZER_VERSION",
+  "generatedAt": "2026-12-16T15:49:59.309Z",
+  "checkpointSha256": "c63e7ecbbcfaa775a6563b0b6dfa528a72d724e6694cb8d9b13858e36349c209"
+}

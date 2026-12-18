@@ -1,0 +1,8 @@
+MACHINE {"availableMemoryMb":29681,"availableCores":24}
+DIE 3.400000000000001 x 3.400000000000001 mm  area 11.5600 mm2
+PROFILE photonip.granit.npu-fit  npu 32x32
+WHOLE {"partitions":1,"perPartitionMemoryMb":60957,"perPartitionSeconds":232872,"fits":false,"reason":"the flow is predicted to need about 60957 MB and the machine has 29679 MB; a 11.6 mm² die with 161079 cells is over this machine's budget"}
+EDGE 4 {"gridRows":1,"gridColumns":1,"partitions":1,"partitionWidthMm":3.400000000000001,"partitionHeightMm":3.400000000000001,"perPartitionMemoryMb":60957,"perPartitionSeconds":232872,"peakMemoryMb":60957,"fits":false,"reason":"the flow is predicted to need about 60957 MB and the machine has 29676 MB; a 11.6 mm² die with 161079 cells is over this machine's budget"}
+EDGE 2 {"gridRows":2,"gridColumns":2,"partitions":4,"partitionWidthMm":1.7000000000000004,"partitionHeightMm":1.7000000000000004,"perPartitionMemoryMb":7983,"perPartitionSeconds":16255,"peakMemoryMb":7983,"fits":true}
+EDGE 1 {"gridRows":4,"gridColumns":4,"partitions":16,"partitionWidthMm":0.8500000000000002,"partitionHeightMm":0.8500000000000002,"perPartitionMemoryMb":2386,"perPartitionSeconds":1863,"peakMemoryMb":2386,"fits":true}
+EDGE 0.75 {"gridRows":5,"gridColumns":5,"partitions":25,"partitionWidthMm":0.6800000000000002,"partitionHeightMm":0.6800000000000002,"perPartitionMemoryMb":1920,"perPartitionSeconds":1205,"peakMemoryMb":1920,"fits":true}

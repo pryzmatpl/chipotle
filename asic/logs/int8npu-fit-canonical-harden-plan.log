@@ -1,0 +1,17 @@
+===== STEP 2: photonip harden --out runs/int8npu-fit-canonical --partition-edge 2.0 =====
+
+PhotonIP harden — photonip.granit.npu-fit
+  top         photonip_granit_npu_fit_flat
+  die         3.2 × 3.47 mm
+  macros      2 × RM_IHPSG13_1P_8192x32_c4
+  pins        139
+  plan        /home/node/.jaisiu/workspace/jaisiu/packages/photonip/runs/int8npu-fit-canonical/harden/hardening-plan.json
+  stages      bash harden/run.sh synth | bash harden/run.sh place | bash harden/run.sh route | bash harden/run.sh detail | bash harden/run.sh finish | bash harden/run.sh signoff | bash harden/run.sh assemble
+  partition   3 × 2 = 6 partition(s) at 1.34 × 0.983333 mm
+  boundary    47 crossing(s)
+  concurrency concurrency 1 of 6 partition(s) — the partitions run one at a time, so the peak memory is one partition's footprint
+  plan file   /home/node/.jaisiu/workspace/jaisiu/packages/photonip/runs/int8npu-fit-canonical/harden/partition-plan.json
+
+  dry run: nothing executed. Re-run with --run to execute the flow.
+
+PLAN_EXIT=0

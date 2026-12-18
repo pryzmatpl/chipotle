@@ -1,0 +1,224 @@
+{
+  "planId": "64b56206-3414-4c76-8c59-fe9986bdd083",
+  "goal": "Design a Groq-Jalapeño-style AI inference chip (\"PRYZM LPU\"): an SRAM-resident, deterministic INT8 tiled MAC accelerator. Two deliverables: (A) a single block proven on real silicon on the ALINX AX7010 Zynq-7000 (xc7z010clg400) FPGA over JTAG, running an actual neural-network inference; (B) a large ASIC version of the same block in an open PDK (IHP SG13G2 130nm with SRAM macros, sky130A as alternative) with synthesis, place-and-route and signoff evidence.\n\nEnvironment facts already established (do not re-derive):\n- Board: ALINX AX7010, Zynq-7000 xc7z010clg400-1, JTAG IDCODE 0x3722093 (index1) + ARM Cortex-A9 0x4ba00477 (index0). Cable: Digilent JTAG-HS2, FT232H 0403:6014, TCK=ADBUS0 TDI=ADBUS1 TDO=ADBUS2 TMS=ADBUS3, openFPGALoader cable \"digilent_hs2\", board profile \"zybo_z7_10\" (same silicon+package).\n- Toolchain lives on HOST at /home/piotro/jtag-work (oss-cad-suite: yosys 0.71+220, openFPGALoader; oxc7: nextpnr-xilinx 15176c33, fasm2frames, xc7frames2bit, prjxray db zynq7/xc7z010clg400-1). Host access: ssh -F /dev/null -i ~/.ssh/jaisiu_host_ed25519 -o IdentitiesOnly=yes piotro@host.docker.internal\n- USB passthrough WORKS from a gateway-launched container: docker run --rm --privileged -v /dev/bus/usb:/dev/bus/usb ... openFPGALoader -c digilent_hs2 --detect reads the chain. Set LD_LIBRARY_PATH to a dir holding ONLY libftdi1.so.2 (copy from oss-cad-suite/lib) — the full suite lib dir breaks glibc.\n- Prior working FPGA project + JTAG read-back harness to reuse: /home/node/.jaisiu/workspace/fpga-jtag (rtl/cordic_top_x.v with AXI-Lite register file + BSCANE2 scan path, server/jtag_master.c, server/cordic_jtag.cpp, build/cordic.bit). Host copy at /home/piotro/.jaisiu/workspace/fpga-jtag.\n- FPGA budget (measured from nextpnr utilisation of the CORDIC build): 17600 SLICE_LUTX, 35200 SLICE_FFX, 4400 CARRY4, 120 RAMB18E1 (360 KB), 60 RAMB36E1 (720 KB), 80 DSP48E1, 32 BUFG, 2 MMCME2_ADV, 4 BSCAN, 100 PAD.\n- ASIC: IHP SG13G2 PDK at /workspace/IHP-Open-PDK/ihp-sg13g2 (SRAM macros RM_IHPSG13_1P_64x16 .. 8192x32, stdcell); sky130A at /workspace/.volare/sky130A (libs.ref incl sky130_sram_macros, libs.tech/openlane). openlane2 images: ghcr.io/efabless/openlane2:2.0.4 (pulled), ghcr.io/tinytapeout/openlane2:ihp-v3.0.0.dev23, photonip/openlane2:ihp-v3.0.0.dev23-klayout. The repo's own photonip flow (packages/photonip/src/flow/openlane.ts) is the proven path for ihp-sg13g2.\n- Existing predecessor run: jaisiu/runs/int8npu-class (photonip.int8npu-class.lp, 64x64 INT8 systolic, RV64IM, behavioral only — hardening never executed). New design must supersede it, not repeat it.\n- Repo conventions: work lands in packages/photonip + runs/<design>/ (runs/ is gitignored; committed evidence goes to packages/photonip/runs/<design>/). The repo has a strong honesty rule: never report a check as passed if it did not run; declare tiers (measured/modelled/derived/absent).\n\nRules for every unit: cite the exact artefact for every number; state the tool that produced it; if a gate cannot close, name WHO must close it (designer/toolchain/foundry/signoff). Never fabricate a pass.",
+  "status": "published",
+  "units": [
+    {
+      "unitId": "f532af15-6094-435a-984c-fb717c06c8f1",
+      "title": "extract: PRYZM LPU microarchitecture spec + register map",
+      "phase": "extract",
+      "status": "done",
+      "steps": 72,
+      "toolCalls": 122,
+      "tokensIn": 99928,
+      "tokensOut": 0,
+      "tokensEstimated": true,
+      "wallMs": 1498098,
+      "hasMetrics": true
+    },
+    {
+      "unitId": "b28012f1-2867-415d-82c6-9252d9cc2ba3",
+      "title": "synthesize: implement PRYZM LPU microarchitecture spec + register map",
+      "phase": "synthesize",
+      "status": "done",
+      "steps": 0,
+      "toolCalls": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "tokensEstimated": false,
+      "wallMs": 0,
+      "hasMetrics": false
+    },
+    {
+      "unitId": "94655e0b-266a-4baf-8ab1-35fbf4c0c93d",
+      "title": "extract: RTL: tiled INT8 MAC array + SRAM macro wrappers",
+      "phase": "extract",
+      "status": "done",
+      "steps": 205,
+      "toolCalls": 259,
+      "tokensIn": 204125,
+      "tokensOut": 0,
+      "tokensEstimated": true,
+      "wallMs": 3046803,
+      "hasMetrics": true
+    },
+    {
+      "unitId": "d53dc866-5583-4c1d-912b-738cac9e1b9b",
+      "title": "synthesize: implement RTL: tiled INT8 MAC array + SRAM macro wrappers",
+      "phase": "synthesize",
+      "status": "done",
+      "steps": 292,
+      "toolCalls": 322,
+      "tokensIn": 192063,
+      "tokensOut": 0,
+      "tokensEstimated": true,
+      "wallMs": 1963253,
+      "hasMetrics": true
+    },
+    {
+      "unitId": "ac7960ef-4104-47ef-81d0-7eb786bdc035",
+      "title": "extract: INT8 quantizer + golden fixture for NN tile set",
+      "phase": "extract",
+      "status": "done",
+      "steps": 57,
+      "toolCalls": 94,
+      "tokensIn": 85789,
+      "tokensOut": 0,
+      "tokensEstimated": true,
+      "wallMs": 1334585,
+      "hasMetrics": true
+    },
+    {
+      "unitId": "327e7e1b-5b04-4921-ac32-4e028e458968",
+      "title": "synthesize: implement INT8 quantizer + golden fixture for NN tile set",
+      "phase": "synthesize",
+      "status": "done",
+      "steps": 220,
+      "toolCalls": 251,
+      "tokensIn": 174234,
+      "tokensOut": 0,
+      "tokensEstimated": true,
+      "wallMs": 2641728,
+      "hasMetrics": true
+    },
+    {
+      "unitId": "2b6f925e-72ac-431f-9bbb-9babf0cc07b4",
+      "title": "extract: FPGA build: oxc7 bitstream within AX7010 budget",
+      "phase": "extract",
+      "status": "done",
+      "steps": 145,
+      "toolCalls": 171,
+      "tokensIn": 139325,
+      "tokensOut": 0,
+      "tokensEstimated": true,
+      "wallMs": 2756111,
+      "hasMetrics": true
+    },
+    {
+      "unitId": "d22c8306-3c72-445c-b93f-b91ff59c34eb",
+      "title": "synthesize: implement FPGA build: oxc7 bitstream within AX7010 budget",
+      "phase": "synthesize",
+      "status": "done",
+      "steps": 76,
+      "toolCalls": 100,
+      "tokensIn": 69045,
+      "tokensOut": 0,
+      "tokensEstimated": true,
+      "wallMs": 304991,
+      "hasMetrics": true
+    },
+    {
+      "unitId": "90613135-d16e-43e8-8aff-11170239ab96",
+      "title": "extract: JTAG on-board inference harness + evidence",
+      "phase": "extract",
+      "status": "done",
+      "steps": 167,
+      "toolCalls": 215,
+      "tokensIn": 147043,
+      "tokensOut": 0,
+      "tokensEstimated": true,
+      "wallMs": 1706888,
+      "hasMetrics": true
+    },
+    {
+      "unitId": "780f31fb-b087-4a04-b991-80c4ebdb0ae8",
+      "title": "synthesize: implement JTAG on-board inference harness + evidence",
+      "phase": "synthesize",
+      "status": "done",
+      "steps": 42,
+      "toolCalls": 47,
+      "tokensIn": 57782,
+      "tokensOut": 0,
+      "tokensEstimated": true,
+      "wallMs": 268844,
+      "hasMetrics": true
+    },
+    {
+      "unitId": "ebb91d8d-df97-4e12-adc8-ddcc55189878",
+      "title": "extract: IHP SG13G2 PnR + sky130A alt of LPU block",
+      "phase": "extract",
+      "status": "done",
+      "steps": 281,
+      "toolCalls": 392,
+      "tokensIn": 208063,
+      "tokensOut": 0,
+      "tokensEstimated": true,
+      "wallMs": 2436660,
+      "hasMetrics": true
+    },
+    {
+      "unitId": "4fbcd031-19c6-4e75-ab98-34b7288e72e8",
+      "title": "synthesize: implement IHP SG13G2 PnR + sky130A alt of LPU block",
+      "phase": "synthesize",
+      "status": "done",
+      "steps": 7,
+      "toolCalls": 9,
+      "tokensIn": 10511,
+      "tokensOut": 0,
+      "tokensEstimated": true,
+      "wallMs": 30885,
+      "hasMetrics": true
+    },
+    {
+      "unitId": "ed67f8a9-6680-4d9f-bf30-c002ebe5a053",
+      "title": "extract: Signoff evidence pack with declared tiers",
+      "phase": "extract",
+      "status": "done",
+      "steps": 94,
+      "toolCalls": 136,
+      "tokensIn": 125755,
+      "tokensOut": 0,
+      "tokensEstimated": true,
+      "wallMs": 888007,
+      "hasMetrics": true
+    },
+    {
+      "unitId": "3c76dbb9-9a63-4cd0-8810-b97e21330c77",
+      "title": "synthesize: implement Signoff evidence pack with declared tiers",
+      "phase": "synthesize",
+      "status": "running",
+      "steps": 0,
+      "toolCalls": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "tokensEstimated": false,
+      "wallMs": 0,
+      "hasMetrics": false
+    }
+  ],
+  "totals": {
+    "steps": 1658,
+    "toolCalls": 2118,
+    "tokensIn": 1513663,
+    "tokensOut": 0,
+    "tokens": 1513663,
+    "wallMs": 18876853,
+    "unitsWithMetrics": 12,
+    "unitsWithoutMetrics": 2
+  },
+  "budget": {
+    "maxSteps": 250,
+    "maxToolCalls": 350,
+    "maxTokens": 400000,
+    "maxWallMs": 1800000
+  },
+  "withinBudget": false,
+  "findings": [
+    {
+      "code": "steps_over_budget",
+      "message": "run used 1658 steps; budget is 250"
+    },
+    {
+      "code": "tool_calls_over_budget",
+      "message": "run used 2118 tool calls; budget is 350"
+    },
+    {
+      "code": "tokens_over_budget",
+      "message": "run used 1513663 tokens; budget is 400000"
+    },
+    {
+      "code": "wall_over_budget",
+      "message": "run took 315 min; budget is 30 min"
+    }
+  ]
+}

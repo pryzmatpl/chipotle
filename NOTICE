@@ -1,0 +1,20 @@
+chipotle
+Copyright 2026 PRIZM Piotr Slupski
+
+This product includes software developed at PRIZM (https://pryzm.at).
+
+Licensed under the GNU General Public License, Version 3. See LICENSE for the
+full text, and https://www.gnu.org/licenses/gpl-3.0.txt for the canonical copy.
+
+---
+
+LICENCE BOUNDARY
+
+This repository is GPL-3.0 as a whole. The fpga/ sub-tree is Apache-2.0 and
+carries its own LICENSE and NOTICE files inside it; those terms govern that
+sub-tree, and they are compatible with GPL-3.0 when the work is distributed
+as a whole under GPL-3.0.
+
+See THIRD-PARTY-LICENSES.md for the full boundary, including the attribution
+required for the Apache-2.0 sub-tree and the list of what was NOT copied into
+this repository.

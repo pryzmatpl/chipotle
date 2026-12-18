@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "photonip.ip-manifest/v1",
+  "deviceId": "photonip.granit.npu-fit",
+  "generatedAt": "deterministic",
+  "core": {
+    "module": "rv32imc_core",
+    "isa": "RV32IMC",
+    "abi": "ilp32",
+    "bus": "AXI4-Lite",
+    "debug": "RISC-V Debug 0.13 abstract-command subset",
+    "source": "external-open-source",
+    "pinned": false,
+    "note": "Select and pin a core (for example a permissively licensed RV32IMC AXI4-Lite core) before elaboration. The wrapper contract is in rtl/<top>_rv32imc_wrapper.sv."
+  },
+  "memories": [
+    {
+      "id": "sram",
+      "kind": "SRAM",
+      "bytes": 32768,
+      "ports": 2,
+      "note": "Port A is AXI4-Lite; port B is the NPU tile port."
+    },
+    {
+      "id": "rom",
+      "kind": "ROM",
+      "bytes": 32768,
+      "ports": 1,
+      "note": "Mask ROM; generated as a behavioral AXI memory model."
+    }
+  ],
+  "pdk": {
+    "id": "ihp-sg13g2",
+    "nodeNm": 130,
+    "note": "IHP SG13G2 open PDK. PDK files are not redistributed here."
+  },
+  "licenses": {
+    "generatedRtl": "Apache-2.0",
+    "core": "choose a permissively licensed core and record it here",
+    "memories": "memory-compiler dependent"
+  }
+}

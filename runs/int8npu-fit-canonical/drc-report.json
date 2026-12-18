@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "photonip.drc/v1",
+  "pdkId": "ihp-sg13g2",
+  "cellName": "photonip_granit_npu_fit",
+  "passed": true,
+  "violations": [],
+  "rulesChecked": [
+    "min_width",
+    "min_space",
+    "min_area",
+    "pin_containment"
+  ],
+  "coverage": {
+    "covered": [
+      "min width per routed layer (M*.a)",
+      "min space / notch between shapes on the same layer (M*.b)",
+      "min area per shape (M1.d, M2–M5 area rule)",
+      "via cut size and via-to-via spacing (TV1.a/b, TV2.a/b, Via LEF width/space)",
+      "metal enclosure of via, including endcap (M*.c, M*.c1)",
+      "pin layer containment inside its drawing layer (Pin.*)",
+      "global density per routed layer (M*.j/k, TM*.c/d)"
+    ],
+    "notCovered": [
+      "device rules (transistor, resistor, MIM, inductor recognition layers)",
+      "well and implant rules (NWell, pBuLay, nSD, pSD)",
+      "antenna rules",
+      "45-degree and notch-specific corner rules",
+      "latch-up, ESD and seal-ring rules"
+    ],
+    "note": "A green local check means the geometry is self-consistent with the subset above. It is not a tape-out sign-off: run the PDK's KLayout DRC deck before submitting."
+  },
+  "checkedAt": "2026-12-17T22:33:34.336Z"
+}

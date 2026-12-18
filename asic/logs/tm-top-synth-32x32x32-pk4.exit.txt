@@ -1,0 +1,2 @@
+yosys_exit: 124
+elapsed_s: 1802

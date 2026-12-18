@@ -1,0 +1,66 @@
+PRYZM LPU
+Copyright 2026 PRIZM Piotr Slupski
+
+This product includes software developed at PRIZM (https://pryzm.at).
+
+Licensed under the Apache License, Version 2.0.  See LICENSE for the full
+text, and https://www.apache.org/licenses/LICENSE-2.0 for the canonical copy.
+
+--------------------------------------------------------------------------------
+THIRD-PARTY MATERIAL
+--------------------------------------------------------------------------------
+
+1. BSCANE2 behavioural stub and the shared TAP model
+   Files: tb/bscan_stub.v, tb/bscan_tap.v
+
+   These two files are the behavioural BSCANE2 primitive and the shared TAP
+   model used by the scan-path testbench.  They were written for this project
+   and are covered by the Apache-2.0 licence above.
+
+   They implement the same interface as Xilinx's BSCANE2 primitive, which is
+   itself covered by Xilinx's own licence and is NOT redistributed here.  The
+   scan-path protocol these two files implement was measured on a physical
+   board with a Digilent JTAG-HS2 probe; see docs/CHIP-DESIGN.md, section 3.
+
+2. The Xilinx BSCANE2 primitive itself
+   NOT included.  The FPGA build uses the vendor's own primitive, which comes
+   from the openXC7 / Project X-Ray cell library at build time:
+
+       https://github.com/YosysHQ/nextpnr-xilinx
+       https://github.com/f4pga/prjxray
+
+   Both are licensed under permissive terms (BSD-2-Clause / Apache-2.0
+   respectively) and are fetched by the build, not shipped in this tree.
+
+3. The IHP SG13G2 PDK and the sky130A PDK
+   NOT included.  The ASIC lane mounts the provider's own PDK tree.  Both
+   PDKs are open and are downloaded separately:
+
+       https://github.com/IHP-GmbH/IHP-Open-PDK          (IHP SG13G2)
+       https://github.com/google/skywater-pdk             (sky130A)
+
+4. openFPGALoader
+   NOT included.  The host driver links against openFPGALoader's own Jtag
+   class, because that is the code that already drives this board's chain:
+
+       https://github.com/trabucayre/openFPGALoader
+
+   Licensed under GPL-2.0-or-later.  It is used as a library and linked at
+   build time; no openFPGALoader source is copied into this tree.  If you
+   redistribute a binary that links against it, that binary inherits the
+   GPL's terms -- see host/build_chipotle_jtag.sh.
+
+5. The reference model
+   The TinyStories-1M checkpoint used to produce the test vectors is NOT
+   included.  It is a third-party model with its own licence:
+
+       https://huggingface.co/roneneldan/TinyStories-1M
+
+   The VECTORS derived from it are included (evidence/*.hex), so the hardware
+   test can be reproduced without the checkpoint: the expected accumulators
+   are committed, and the hardware is compared against them.
+
+6. The Python model tools
+   tools/*.py need numpy.  They read a torch checkpoint WITHOUT torch, by
+   walking the pickle opcode stream -- no object from the checkpoint is ever
+   instantiated, so no code from the checkpoint is executed.

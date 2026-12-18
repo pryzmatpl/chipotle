@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "photonip.bench/v1",
+  "deviceId": "photonip.granit.npu-fit",
+  "workload": "16×16×16 matrix multiplication with ReLU activation, four seeds",
+  "run": {
+    "instructions": 1404,
+    "cycles": 1969,
+    "ipc": 0.713052310817674,
+    "busTransactions": 1708,
+    "busWaitCycles": 1708,
+    "npuBusyCycles": 48,
+    "npuUtilization": 0.3333333333333333,
+    "elapsedMs": 4
+  },
+  "vectors": [
+    {
+      "id": "vec0",
+      "inputChecksum": 2682265664,
+      "weightChecksum": 1604313088,
+      "expectedChecksum": 543178816,
+      "actualChecksum": 543178816,
+      "passed": true,
+      "maxAbsError": 0
+    },
+    {
+      "id": "vec1",
+      "inputChecksum": 3760217984,
+      "weightChecksum": 543137728,
+      "expectedChecksum": 1075863616,
+      "actualChecksum": 1075863616,
+      "passed": true,
+      "maxAbsError": 0
+    },
+    {
+      "id": "vec2",
+      "inputChecksum": 543137728,
+      "weightChecksum": 3760217984,
+      "expectedChecksum": 1077944416,
+      "actualChecksum": 1077944416,
+      "passed": true,
+      "maxAbsError": 0
+    },
+    {
+      "id": "vec3",
+      "inputChecksum": 1604313088,
+      "weightChecksum": 2682265664,
+      "expectedChecksum": 1614823456,
+      "actualChecksum": 1614823456,
+      "passed": true,
+      "maxAbsError": 0
+    }
+  ],
+  "allPassed": true,
+  "result": {
+    "checksum": 16843008,
+    "expectedChecksum": 16843008,
+    "outputWords": 256
+  },
+  "notes": [
+    "Functional RV32I + NPU model, not an RTL or gate-level simulation.",
+    "CPU halted normally via ECALL.",
+    "Matrices were preloaded by the host at 20000000; the CPU programmed the NPU and read the results.",
+    "NPU cycles include an 8-cycle DMA/setup overhead per inference."
+  ]
+}
