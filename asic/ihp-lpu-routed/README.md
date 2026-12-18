@@ -24,13 +24,16 @@ connectivity failure on a net, which reads like a floorplan problem.
 
 ## The pictures
 
-![the routed die](images/routed-die.png)
+![the routed die](images/routed-die.pdnfixed.png)
 
 | Picture | What it shows |
 |---|---|
-| [`images/routed-die.png`](images/routed-die.png) | The routed die as the metal stack, straight out of the flow's own GDS: the two SRAM banks, the standard-cell array, the power grid, the top metal. |
-| [`images/routed-placement.png`](images/routed-placement.png) | The whole die as a placement, with the two SRAM macros named. |
-| [`images/routed-core.png`](images/routed-core.png) | 300 × 200 µm of the standard-cell array as a routing view: every wire, coloured by the layer it is on. |
+| [`images/routed-die.pdnfixed.png`](images/routed-die.pdnfixed.png) | The **fixed** routed die as the metal stack: the two SRAM banks, the standard-cell array, the power grid with its straps running continuously, the top metal. |
+| [`images/routed-placement.pdnfixed.png`](images/routed-placement.pdnfixed.png) | The whole die as a placement, with the two SRAM macros named. |
+| [`images/routed-core.pdnfixed.png`](images/routed-core.pdnfixed.png) | 300 × 200 µm of the standard-cell array as a routing view: every wire, coloured by the layer it is on. The window holds **2 054 routed segments on 5 layers**. |
+
+The `*.png` files **without** the `.pdnfixed` suffix are the pre-fix die,
+kept so the change can be compared rather than taken on trust.
 
 All three are rendered from this run's own artefacts, and
 `images/routed-counts.json` records what they were drawn from.

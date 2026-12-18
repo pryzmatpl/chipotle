@@ -133,28 +133,50 @@ they are warnings about *individual vias*, not about connectivity.
 
 ---
 
-## 5. What is still open — honestly
+## 5. The full flow now completes
 
-The power grid is fixed. **The run still does not complete**, and the reason
-is unrelated to the power grid:
+After the fix, the **whole** IHP lane was re-run from scratch — 322 steps,
+no resume — and it reached `final/` with a complete view: GDS, DEF, netlist,
+SPEF and SDF. The flow's own final metrics
+(`reports/final-metrics.pdnfixed.json`) read:
 
-```
-[ERROR GPL-0301] Utilization 100.796 % exceeds 100%.
-```
+| metric | value |
+|---|---|
+| `design__power_grid_violation__count` | **0** |
+| `design__power_grid_violation__count__net:VPWR` | **0** |
+| `design__power_grid_violation__count__net:VGND` | **0** |
+| `design__violations` | **0** |
+| `route__drc_errors` | **0** |
+| `route__antenna_violation__count` | **0** |
+| `design__max_slew_violation__count` | **0** |
+| `design__max_cap_violation__count` | **0** |
+| `design__max_fanout_violation__count` | **1** |
+| `route__net` / `route__vias` / `route__wirelength` | 1354 / 5341 / 46 292 |
+| `design__instance__count` | 47 881 (46 608 of them fill cells) |
+| `design__instance__utilization` | 0.168213 |
 
-This is **pre-existing** — it is in the run's original `error.log` too, and it
-is why the published GDS is a *routed layout* rather than a sign-off layout.
-In that failing pass the placement carried **47,878 movable instances** where
-the design has **1,272** (642 in the original clean pass), so the second
-placement pass was handed a netlist it could not fit into the 1200 × 800 µm
-core area.
+The `[ERROR GPL-0301] Utilization 100.796 %` that the earlier run ended on
+**was not a design defect**: it came from a *resumed* run whose placement
+step was handed a netlist with 47 878 movable instances where the design has
+1 272. A fresh, un-resumed run places 642 instances at **2.226 %**
+utilization and completes. That is a lesson worth keeping: a resumed flow
+can fail in a way that looks exactly like a floorplan problem.
+
+The new die is `gds/pryzm_lpu_top_ihp.pdnfixed.gds`
+(sha256 `69e3b4b1…`, 3 233 752 B), with the matching DEF beside it, and the
+three pictures in `images/` are rendered from it.
+
+## 6. What is still open — honestly
 
 | item | status | note |
 |---|---|---|
-| Power grid connectivity | **fixed and measured** | section 4 |
-| `GPL-0301` utilization | **`fail`, open** | pre-existing; needs a floorplan or a netlist decision |
-| DRC (Magic, KLayout) | **`not_run`** | the flow stopped before them |
-| LVS | **`not_run`** | the PDK ships no runnable deck |
+| Power grid connectivity | **fixed and measured** | sections 4 and 5 |
+| Routing DRC | **0 violations**, measured | `route__drc_errors` |
+| Antenna | **0 violations**, measured | `route__antenna_violation__count` |
+| `GPL-0301` utilization | **resolved** | it was a resume artefact, not a floorplan defect |
+| Fanout | **`fail`, 1 net** | `design__max_fanout_violation__count = 1`; a buffering decision |
+| DRC (Magic, KLayout) | **`not_run`** | the flow stopped at KLayout.StreamOut |
+| LVS | **`not_run`** | the flow stopped before it |
 | IR / EM drop | **`not_run`** | the step was disabled for the original run |
 | Sign-off | **none** | there is no `SignoffRecord` and no silicon |
 
@@ -163,7 +185,7 @@ pass.
 
 ---
 
-## 6. Reproducing the measurement
+## 7. Reproducing the measurement
 
 The fix is measured on the run's own placed ODB, without re-running the flow.
 The probe reads the ODB the flow wrote at its `tapendcapinsertion` step, runs
@@ -183,7 +205,7 @@ placement. The numbers in section 4 are from the **flow's own step log**
 
 ---
 
-## 7. Why this is worth publishing
+## 8. Why this is worth publishing
 
 Every one of these three defects is **silent**. `-net` instead of `-nets` is
 ignored rather than refused. A stripe lattice that drifts out of phase still

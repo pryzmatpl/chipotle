@@ -1,0 +1,20 @@
+{
+  "design": "pryzm_lpu_top_ihp",
+  "dieUm": {
+    "height": 800.0,
+    "width": 1200.0
+  },
+  "drawableInstances": 47881,
+  "macros": 33,
+  "nets": 1356,
+  "placedInstances": 47881,
+  "routedSegments": 5379,
+  "segmentsByLayer": {
+    "Metal2": 3878,
+    "Metal3": 1439,
+    "Metal4": 32,
+    "Metal5": 25,
+    "TopMetal1": 5
+  },
+  "vias": 5284
+}
