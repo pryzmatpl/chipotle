@@ -167,6 +167,8 @@ fpga/                     the chipotle FPGA project (Apache-2.0)
 asic/                     the PRYZM LPU ASIC lane
   asic/rtl/               the LPU block: the MAC, the scheduler, the IHP and sky130 tops
   ihp-lpu-routed/         the routed GDS + its evidence: manifest, DEF, DRC, power-grid report
+                         DIE.md is the die document; images/ holds the die shots
+                         rendered from this run's own GDS and DEF
   golden/                 the golden vectors (activations, weights, expected outputs)
   synth/                  the yosys scripts
   logs/                   the overnight run's logs and the measured verdict

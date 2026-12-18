@@ -79,12 +79,46 @@
       "producer": "OpenROAD.GeneratePDN",
       "tier": "measured",
       "meaning": "Empty: zero VGND grid errors."
+    },
+    {
+      "path": "images/routed-die.png",
+      "bytes": 820015,
+      "sourceFingerprint": "820015:178141073b6652b82f94e3317f9282a8aa01a6d08c806b5e3fdffd7db77b97f8",
+      "producer": "scripts/photonip-shots (routed-gds.py + def2svg.py + shoot.mjs)",
+      "shows": "the routed die as the metal stack, rendered from the flow's own GDS",
+      "tier": "measured",
+      "drawnFrom": "gds/pryzm_lpu_top_ihp.gds"
+    },
+    {
+      "path": "images/routed-placement.png",
+      "bytes": 89867,
+      "sourceFingerprint": "89867:32f19cfa7ef14e8660976873a1e9c93ae375a6f8494d47f54a4ea3f50db95b21",
+      "producer": "scripts/photonip-shots (routed-gds.py + def2svg.py + shoot.mjs)",
+      "shows": "the whole die as a placement, with the two SRAM macros named",
+      "tier": "measured",
+      "drawnFrom": "def/pryzm_lpu_top_ihp.def"
+    },
+    {
+      "path": "images/routed-core.png",
+      "bytes": 643676,
+      "sourceFingerprint": "643676:7991bb8fe9877e05ab68a3932dc6e25310f5f5b64633be5d3f3e7dbfdfa4a544",
+      "producer": "scripts/photonip-shots (routed-gds.py + def2svg.py + shoot.mjs)",
+      "shows": "300 x 200 um of the standard-cell array as a routing view",
+      "tier": "measured",
+      "drawnFrom": "def/pryzm_lpu_top_ihp.def"
     }
   ],
   "routing": {
     "tier": "measured",
     "route__drc_errors": 0,
-    "route__drc_errors_per_iteration": [240, 45, 71, 2, 2, 0],
+    "route__drc_errors_per_iteration": [
+      240,
+      45,
+      71,
+      2,
+      2,
+      0
+    ],
     "design__violations": 0,
     "route__net": 1354,
     "route__vias": 5401,
@@ -101,7 +135,7 @@
   },
   "powerGrid": {
     "tier": "measured",
-    "status": "OPEN DEFECT — NOT SIGNED OFF",
+    "status": "OPEN DEFECT \u2014 NOT SIGNED OFF",
     "design__power_grid_violation__count": 74,
     "design__power_grid_violation__count__net:VPWR": 74,
     "design__power_grid_violation__count__net:VGND": 0,
@@ -133,8 +167,33 @@
       "Checker.MaxCapViolations",
       "Misc.ReportManufacturability"
     ],
-    "reason": "The flow was stopped at KLayout.StreamOut (the GDS producer). OpenROAD.IRDropReport was additionally disabled because its [PSM-0069] 'Check connectivity failed on VPWR' failure is fatal to the whole flow — LibreLane writes final/ only after the step loop ends, so one failing optional report would otherwise block the GDS from ever being written. A check that reads not_run is not a pass."
+    "reason": "The flow was stopped at KLayout.StreamOut (the GDS producer). OpenROAD.IRDropReport was additionally disabled because its [PSM-0069] 'Check connectivity failed on VPWR' failure is fatal to the whole flow \u2014 LibreLane writes final/ only after the step loop ends, so one failing optional report would otherwise block the GDS from ever being written. A check that reads not_run is not a pass."
   },
   "verdict": "routed-not-signed-off",
-  "verdictMeaning": "The design is placed, routed and streamed to GDSII with zero routing DRC violations and zero antenna violations. It is NOT taped out: the power grid has 74 open VPWR violations, and no DRC/LVS/XOR/IR-drop signoff has been run."
+  "verdictMeaning": "The design is placed, routed and streamed to GDSII with zero routing DRC violations and zero antenna violations. It is NOT taped out: the power grid has 74 open VPWR violations, and no DRC/LVS/XOR/IR-drop signoff has been run.",
+  "dieShots": {
+    "tier": "measured",
+    "count": 3,
+    "note": "Every picture is rendered from this run's own GDS and DEF. The counts in images/routed-counts.json are counted out of the DEF that was rendered.",
+    "counts": {
+      "design": "pryzm_lpu_top_ihp",
+      "dieUm": {
+        "height": 800.0,
+        "width": 1200.0
+      },
+      "drawableInstances": 1272,
+      "macros": 28,
+      "nets": 1356,
+      "placedInstances": 1272,
+      "routedSegments": 5480,
+      "segmentsByLayer": {
+        "Metal2": 3954,
+        "Metal3": 1474,
+        "Metal4": 30,
+        "Metal5": 18,
+        "TopMetal1": 4
+      },
+      "vias": 5347
+    }
+  }
 }

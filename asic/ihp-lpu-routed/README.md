@@ -9,8 +9,24 @@ Read `manifest.json` for the machine-readable version of everything below, and
 
 ```sh
 python3 verify-manifest.py
-# declared 8, verified 8, mismatch 0, missing 0
+# declared 11, verified 11, mismatch 0, missing 0
 ```
+
+**[`DIE.md`](DIE.md)** is the die document: what was built, what the pictures
+show, and — explicitly — what is **not** proven.
+
+## The pictures
+
+![the routed die](images/routed-die.png)
+
+| Picture | What it shows |
+|---|---|
+| [`images/routed-die.png`](images/routed-die.png) | The routed die as the metal stack, straight out of the flow's own GDS: the two SRAM banks, the standard-cell array, the power grid, the top metal. |
+| [`images/routed-placement.png`](images/routed-placement.png) | The whole die as a placement, with the two SRAM macros named. |
+| [`images/routed-core.png`](images/routed-core.png) | 300 × 200 µm of the standard-cell array as a routing view: every wire, coloured by the layer it is on. |
+
+All three are rendered from this run's own artefacts, and
+`images/routed-counts.json` records what they were drawn from.
 
 ## What was produced
 
