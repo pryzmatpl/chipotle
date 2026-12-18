@@ -133,11 +133,22 @@ This is the part that matters. Nothing below is claimed as done.
    script passed `-net`, which the argument parser *ignores rather than
    refuses*, so every strap was built carrying both nets at once.
 
-   Still open: the GDS in that directory is the **pre-fix** die, because the
-   flow still stops at a pre-existing `[ERROR GPL-0301] Utilization 100.796 %`
-   before it re-streams; DRC, LVS, XOR and IR-drop are all `not_run`. The
-   INT8 NPU die in `runs/` is a different design and is still only
-   floorplanned.
+   The **new die** is published beside it —
+   `asic/ihp-lpu-routed/gds/pryzm_lpu_top_ihp.pdnfixed.gds` — from a fresh,
+   un-resumed 322-step run whose final metrics read 0 power-grid violations,
+   0 routing DRC violations, 0 antenna violations, 0 slew and 0 cap
+   violations. One fanout violation is unrepaired.
+
+   The `[ERROR GPL-0301] Utilization 100.796 %` that ended the earlier run
+   **was not a design defect**: it came from a *resumed* run whose placement
+   step was handed a netlist with 47,878 movable instances where the design
+   has 1,272. A fresh run places 642 instances at 2.226 % utilization and
+   completes.
+
+   Still open: DRC (Magic, KLayout), LVS, XOR and IR-drop are all
+   `not_run` on the new die — the flow stopped at KLayout.StreamOut, and a
+   deck that reads `not_run` is not a pass. The INT8 NPU die in `runs/` is a
+   different design and is still only floorplanned.
 2. **0 of 10 release gates are closed.** The design's tape-out verdict is
    BLOCKED and the manufacturing package is REFUSED.
 3. **The chips are locally verified, not tape-out ready.** Gates
